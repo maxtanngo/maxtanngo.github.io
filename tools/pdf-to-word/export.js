@@ -1,0 +1,68 @@
+importScripts('./vendor/docx.js');
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType}=docx;
+const twip = value => Math.round(value*20);
+const caption = text => new Paragraph({children:[new TextRun({text,italics:true,size:18})],spacing:{after:80}});
+function textRuns(text,options={}) {
+  return text.split('\n').map((line,i)=>new TextRun({text:line,break:i?1:undefined,...options}));
+}
+function img(data,type,w,h,maxWidth,maxHeight,indent=0,before=0) {
+  const scale=Math.min(1,maxWidth/w,maxHeight/h);
+  return new Paragraph({indent:{left:indent},spacing:{before,after:0},children:[new ImageRun({data,type,transformation:{
+    width:Math.max(1,Math.round(w*scale*4/3)),height:Math.max(1,Math.round(h*scale*4/3)),
+  }})]});
+}
+function section(page) {
+  const {width,height,blocks}=page;
+  const w=Math.max(144,Math.min(1440,width));
+  const h=Math.max(144,Math.min(1440,height));
+  const margin=Math.min(32,w*.075,h*.075);
+  const inner=w-margin*2;
+  const children=[];
+  let previous=margin;
+  for (const block of blocks) {
+    const before=twip(Math.min(26,Math.max(0,block.y-previous)));
+    if(block.type==='text'){
+      children.push(new Paragraph({children:textRuns(block.text,{size:Math.round(Math.max(12,Math.min(84,block.h*2))),
+        bold:block.bold,highlight:block.uncertain?'yellow':undefined}),
+        alignment:block.align==='center'?AlignmentType.CENTER:AlignmentType.LEFT,
+        indent:block.align==='center'?undefined:{left:twip(Math.max(0,Math.min(inner*.45,block.x-margin)))},
+        spacing:{before,after:0}}));
+    } else if(block.type==='table'){
+      const tableWidth=Math.min(block.w,inner);
+      children.push(new Table({width:{size:twip(tableWidth),type:WidthType.DXA},
+        indent:{size:twip(Math.max(0,Math.min(inner-tableWidth,block.x-margin))),type:WidthType.DXA},
+        columnWidths:block.columns.map(value=>twip(tableWidth*value)),rows:block.rows.map((row,r)=>{
+          let offset=0;
+          return new TableRow({children:row.map((cell,c)=>{
+            const span=block.spans[r][c];
+            const fraction=block.columns.slice(offset,offset+span).reduce((sum,value)=>sum+value,0);
+            offset+=span;
+            return new TableCell({columnSpan:span>1?span:undefined,width:{size:twip(tableWidth*fraction),type:WidthType.DXA},
+              children:[new Paragraph({children:textRuns(cell,{size:20})})]});
+          })});
+        })}));
+
+    } else {
+      const indent=Math.max(0,Math.min(inner-Math.min(inner,block.w),block.x-margin));
+      const p=img(block.data,'png',block.w,block.h,inner-indent,h-margin*2-20,twip(indent),before);
+      children.push(p);
+      if(block.transcription) children.push(caption('Chữ viết tay · cần kiểm tra: '+block.transcription));
+    }
+    previous=block.y+block.h;
+  }
+  if(!children.length) children.push(new Paragraph(''));
+  const properties={page:{size:{width:twip(Math.min(w,h)),height:twip(Math.max(w,h)),orientation:w>h?'landscape':'portrait'},
+    margin:{top:twip(margin),bottom:twip(margin),left:twip(margin),right:twip(margin)}}};
+  const sections=[{properties,children}];
+  if(page.original) sections.push({properties,children:[caption('Ảnh đối chiếu · trang PDF '+page.number),
+    img(page.original,'jpg',width,height,inner,h-margin*2-30)]});
+  return sections;
+}
+self.onmessage=async ({data})=>{
+  try {
+    const word=new Document({creator:'PDF to Word MaxNgo',styles:{default:{document:{run:{font:'Arial',size:22}}}},
+      sections:data.flatMap(section)});
+    const buffer=await Packer.toArrayBuffer(word);
+    self.postMessage({buffer},[buffer]);
+  } catch(error) {self.postMessage({error:error.message});}
+};

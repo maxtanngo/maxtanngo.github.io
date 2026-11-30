@@ -1,0 +1,5 @@
+eng.traineddata.gz and vie.traineddata.gz are the 4.0.0_best_int files
+from @tesseract.js-data/eng@1.0.0 and @tesseract.js-data/vie@1.0.0.
+Package distribution metadata: MIT. Source: https://github.com/naptha/tessdata
+Upstream training data: https://github.com/tesseract-ocr/tessdata_best
+Upstream license: Apache License 2.0. A copy is in tesseract.js-core.txt.
