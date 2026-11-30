@@ -34,3 +34,8 @@ thị bản chỉnh sửa bên cạnh ảnh gốc. Nội dung nhập vào dòng 
 dùng cho cả Xuất Word và Xuất PDF. Word chứa đoạn chữ và bảng thực. PDF chứa
 chữ có thể chọn/tìm kiếm và các vùng ảnh gốc. Chế độ giữ nguyên khổ xuất ảnh
 toàn trang. PDF chỉnh sửa dùng DejaVu Sans và phông được nhúng theo tập ký tự.
+
+Dùng “Chỉ sửa trang này” khi xem trang muốn chỉnh. Khi bật giữ trang gốc,
+bản PDF lấy các trang chưa sửa trực tiếp từ đầu vào; trang có sửa là bản
+tái tạo. Mục lục, biểu mẫu liên trang và chữ ký số của toàn tài liệu có thể
+không được chuyển sang PDF mới. Word xuất các trang đã phân tích.

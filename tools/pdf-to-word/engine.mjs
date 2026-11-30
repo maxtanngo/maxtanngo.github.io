@@ -154,6 +154,52 @@ function groupImages(images, pageWidth, words) {
   return rows;
 }
 
+// Estimate skew from horizontal text alignment on a small grayscale sample.
+function deskew(source){
+  const sample=document.createElement('canvas');
+  const factor=Math.min(1,360/Math.max(source.width,source.height));
+  sample.width=Math.max(1,Math.round(source.width*factor));
+  sample.height=Math.max(1,Math.round(source.height*factor));
+  const ctx=sample.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(source,0,0,sample.width,sample.height);
+  const {data}=ctx.getImageData(0,0,sample.width,sample.height);
+  const points=[];
+  for(let y=2;y<sample.height-2;y++) for(let x=2;x<sample.width-2;x++){
+    if(data[(y*sample.width+x)*4]<110) points.push([x-sample.width/2,y]);
+  }
+  const bins=new Uint32Array(sample.height+100);
+  const score=angle=>{
+    bins.fill(0);
+    const slope=Math.tan(angle*Math.PI/180);
+    for(const [x,y] of points) bins[Math.round(y-x*slope)+50]++;
+    return bins.reduce((sum,n)=>sum+n*n,0);
+  };
+  let best=0, baseline=score(0), peak=baseline;
+  if(points.length>=100) for(let angle=-6;angle<=6;angle+=.5){
+    if(!angle) continue;
+    const candidate=score(angle);
+    if(candidate>peak){best=angle;peak=candidate;}
+  }
+  sample.width=sample.height=0;
+  if(Math.abs(best)<.5||peak<baseline*1.04) return {canvas:source,restore:word=>word,angle:0};
+  const angle=best*Math.PI/180;
+  const canvas=document.createElement('canvas');
+  canvas.width=source.width;
+  canvas.height=source.height;
+  const rotated=canvas.getContext('2d');
+  rotated.fillStyle='white';
+  rotated.fillRect(0,0,canvas.width,canvas.height);
+  rotated.translate(canvas.width/2,canvas.height/2);
+  rotated.rotate(-angle);
+  rotated.drawImage(source,-canvas.width/2,-canvas.height/2);
+  return {canvas,angle:best,restore:(word,scale)=>{
+    const cx=canvas.width/(2*scale),cy=canvas.height/(2*scale);
+    const x=word.x+word.w/2-cx,y=word.y+word.h/2-cy;
+    return {...word,x:cx+x*Math.cos(angle)-y*Math.sin(angle)-word.w/2,
+      y:cy+x*Math.sin(angle)+y*Math.cos(angle)-word.h/2};
+  }};
+}
+
 export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}) {
   const {width,height}=page.getViewport({scale:1});
   if(mode==='exact') {
@@ -190,18 +236,40 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
       grids=detectGrid(source,scale);
       if(needsOcr) {
         const prepared=mode==='advanced'?prepareOcr(source):source;
+        const straight=mode==='advanced'?deskew(prepared):{canvas:prepared,angle:0,restore:word=>word};
         try {
-          const recognized=await ocr.recognize(prepared);
-          const candidates=ocrWords(recognized.blocks,scale);
+          const recognized=await ocr.recognize(straight.canvas);
+          const candidates=ocrWords(recognized.blocks,scale).map(word=>straight.restore(word,scale));
+          if(straight.angle) warnings.push('Đã căn nghiêng ảnh dành cho OCR khoảng '+straight.angle+'°.');
           if (type==='mixed') {
             words=[...native,...candidates.filter(w=>!native.some(n=>overlaps(w,n)>w.w*w.h*.25))];
           } else words=candidates;
           if (words.length) warnings.push('Trang có chữ nhận diện tự động. Hãy kiểm tra dấu tiếng Việt, tên riêng và số liệu.');
           if (!words.length) warnings.push('OCR không tìm thấy chữ để chỉnh sửa.');
           if (recognized.confidence<80 || words.some(w=>w.confidence<70)) warnings.push('Có chữ OCR độ tin cậy thấp. Hãy đối chiếu với PDF gốc.');
-        } finally {if(prepared!==source) prepared.width=prepared.height=0;}
+        } finally {
+          if(straight.canvas!==prepared) straight.canvas.width=straight.canvas.height=0;
+          if(prepared!==source) prepared.width=prepared.height=0;
+        }
       }
-      const manual=marked.map(r=>({...r,x:r.x*width,y:r.y*height,w:r.w*width,h:r.h*height,manual:true}));
+      const requested=marked.map(r=>({...r,x:r.x*width,y:r.y*height,w:r.w*width,h:r.h*height,manual:true}));
+      const manual=requested.filter(rect=>rect.kind!=='ocr');
+      for(const rect of requested.filter(rect=>rect.kind==='ocr')){
+        check(signal);
+        const crop=cropped(source,rect,scale);
+        const prepared=prepareOcr(crop);
+        try {
+          const read=await ocr.recognize(prepared,true);
+          const candidates=ocrWords(read.blocks,crop.width/rect.w);
+          if(!candidates.length){
+            warnings.push('Vùng nhận diện lại không tìm thấy chữ. Giữ kết quả ban đầu.');
+            continue;
+          }
+          words=words.filter(word=>overlaps(word,rect)<word.w*word.h*.55);
+          words.push(...candidates.map(word=>({...word,x:word.x+rect.x,y:word.y+rect.y})));
+          warnings.push('Đã nhận diện lại một vùng. Hãy đối chiếu chữ và số với ảnh gốc.');
+        } finally {crop.width=crop.height=prepared.width=prepared.height=0;}
+      }
       const art=embedded.filter(r=>r.w*r.h<width*height*.5);
       const auto=[...groupImages(art,width,words),...authenticity(source,scale),...formulaRects(words,width,height)];
       regions=[...manual,...auto.filter((r,i)=>![...manual,...auto.slice(0,i)].some(a=>overlaps(r,a)>.6*Math.min(r.w*r.h,a.w*a.h)))].slice(0,20);

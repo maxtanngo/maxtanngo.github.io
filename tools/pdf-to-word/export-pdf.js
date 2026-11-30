@@ -1,5 +1,5 @@
 importScripts('./vendor/pdf-lib.min.js','./vendor/fontkit.umd.min.js');
-const {PDFDocument,rgb}=PDFLib;
+const {PDFDocument,rgb,degrees}=PDFLib;
 const ink=rgb(.1,.12,.16);
 const asset=name=>fetch(new URL('vendor/standard_fonts/'+name,self.location)).then(response=>{
   if(!response.ok) throw new Error('Không đọc được phông chữ PDF.');
@@ -132,15 +132,47 @@ async function addSheet(doc,sheet,fonts) {
 }
 self.onmessage=async ({data})=>{
   try{
+    const {pages,source,order,rotations}=data;
     const doc=await PDFDocument.create();
     doc.setCreator('PDF to Word MaxNgo');
     doc.registerFontkit(fontkit);
-    const needsText=data.some(sheet=>!sheet.pageImage);
+    const needsText=pages.some(sheet=>!sheet.pageImage);
     const fonts=needsText?await Promise.all(['DejaVuSans.ttf','DejaVuSans-Bold.ttf'].map(async name=>{
       const font=await doc.embedFont(await asset(name),{subset:true});
       return {font,charset:new Set(font.getCharacterSet())};
     })):[];
-    for(const sheet of data) await addSheet(doc,sheet,fonts);
+    const angles=new Map(rotations);
+    const rotate=(page,number)=>{
+      const angle=angles.get(number);
+      if(angle) page.setRotation(degrees((page.getRotation().angle+angle)%360));
+    };
+    if(source){
+      const original=await PDFDocument.load(source);
+      const changes=new Map(pages.map(sheet=>[sheet.number-1,sheet]));
+      const untouched=order.filter(number=>!changes.has(number-1));
+      const copies=await doc.copyPages(original,untouched.map(number=>number-1));
+      const kept=new Map(untouched.map((number,i)=>[number,copies[i]]));
+      for(const number of order){
+        const i=number-1;
+        const replacement=changes.get(i);
+        if(replacement){
+          const previous=doc.getPageCount();
+          await addSheet(doc,{...replacement,original:null},fonts);
+          rotate(doc.getPage(previous),number);
+          if(doc.getPageCount()!==previous+1) throw new Error('Trang '+(i+1)+' bị tràn khi xuất. Hãy rút gọn nội dung hoặc tắt giữ trang gốc.');
+        }else{
+          const page=kept.get(number);
+          rotate(page,number);
+          doc.addPage(page);
+        }
+      }
+    }else{
+      for(const sheet of pages){
+        const start=doc.getPageCount();
+        await addSheet(doc,sheet,fonts);
+        for(let i=start;i<doc.getPageCount();i++) rotate(doc.getPage(i),sheet.number);
+      }
+    }
     const bytes=await doc.save();
     self.postMessage({buffer:bytes.buffer},[bytes.buffer]);
   }catch(error){self.postMessage({error:error.message});}
