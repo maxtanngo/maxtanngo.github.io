@@ -136,6 +136,19 @@ function authenticity(canvas, scale) {
 
 export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}) {
   const {width,height}=page.getViewport({scale:1});
+  if(mode==='exact') {
+    if(Math.min(width,height)<72 || Math.max(width,height)>1584) {
+      throw new Error('Khổ trang vượt giới hạn 1–22 inch của chế độ giữ nguyên khổ.');
+    }
+    const canvas=document.createElement('canvas');
+    try {
+      await render(page,canvas,Math.max(width,height)*240/72,signal);
+      const data=await encode(canvas,'image/png');
+      check(signal);
+      charge(data.byteLength);
+      return {width,height,blocks:[],pageImage:data,warnings:[]};
+    } finally {canvas.width=canvas.height=0;page.cleanup();}
+  }
   const vp=page.getViewport({scale:1});
   const content=await page.getTextContent();
   check(signal);

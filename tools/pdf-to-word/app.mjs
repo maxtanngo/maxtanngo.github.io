@@ -48,6 +48,10 @@ function refreshResult() {
     img.alt=alt;
     return img;
   };
+  if(result.pageImage) {
+    ui.result.append(image(result.pageImage,'image/png','Trang Word toàn khổ'));
+    return;
+  }
   for(const block of result.blocks) {
     if(block.type==='table') {
       const table=node('table'), body=node('tbody');
@@ -80,6 +84,8 @@ function refreshResult() {
 function invalidated() {results.clear();clearDownload();refreshResult();}
 function showRegions() {
   ui.source.querySelectorAll('.mark').forEach(el=>el.remove());
+  ui.regions.replaceChildren();
+  if(ui.mode.value==='exact') return;
   const rects=selections.get(current)||[];
   const box=(rect)=>{
     const mark=node('div');
@@ -87,7 +93,6 @@ function showRegions() {
     for(const [key,value] of Object.entries({left:rect.x,top:rect.y,width:rect.w,height:rect.h})) mark.style[key]=100*value+'%';
     ui.source.append(mark);
   };
-  ui.regions.replaceChildren();
   rects.forEach((rect,i)=>{
     box(rect);
     const item=node('li'), button=node('button','Xóa');
@@ -305,7 +310,15 @@ async function convert() {
 ui.file.addEventListener('change',()=>void load(ui.file.files[0]));
 ui.convert.addEventListener('click',()=>void convert());
 ui.cancel.addEventListener('click',()=>running?.abort());
-for(const input of [ui.range,ui.mode,ui.reference]) input.addEventListener('input',invalidated);
+for(const input of [ui.range,ui.reference]) input.addEventListener('input',invalidated);
+ui.mode.addEventListener('input',()=>{
+  const exact=ui.mode.value==='exact';
+  ui.exactHint.hidden=!exact;
+  for(const control of [ui.referenceOption,ui.regionActions,ui.regionCoordinates,ui.hint,ui.regions]) control.hidden=exact;
+  stopSelection();
+  showRegions();
+  invalidated();
+});
 ui.prev.addEventListener('click',()=>navigate(current-1));
 ui.next.addEventListener('click',()=>navigate(current+1));
 ui.page.addEventListener('change',()=>navigate(Number(ui.page.value)||current));

@@ -1,5 +1,5 @@
 importScripts('./vendor/docx.js');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType,VerticalAlign,HeightRule}=docx;
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType,VerticalAlign,HeightRule,HorizontalPositionRelativeFrom,VerticalPositionRelativeFrom,TextWrappingType}=docx;
 const twip = value => Math.round(value*20);
 const caption = text => new Paragraph({children:[new TextRun({text,italics:true,size:18})],spacing:{after:80}});
 function textRuns(text,options={}) {
@@ -11,8 +11,25 @@ function img(data,type,w,h,maxWidth,maxHeight,indent=0,before=0) {
     width:Math.max(1,Math.round(w*scale*4/3)),height:Math.max(1,Math.round(h*scale*4/3)),
   }})]});
 }
+function fullPage({width,height,pageImage}) {
+  const w=twip(width), h=twip(height);
+  const image=new ImageRun({
+    data:pageImage,type:'png',transformation:{width:w/15,height:h/15},
+    floating:{
+      horizontalPosition:{relative:HorizontalPositionRelativeFrom.PAGE,offset:0},
+      verticalPosition:{relative:VerticalPositionRelativeFrom.PAGE,offset:0},
+      allowOverlap:true,lockAnchor:true,wrap:{type:TextWrappingType.NONE},
+    },
+  });
+  return {properties:{page:{
+    size:{width:Math.min(w,h),height:Math.max(w,h),orientation:w>h?'landscape':'portrait'},
+    margin:{top:0,bottom:0,left:0,right:0,header:0,footer:0,gutter:0},
+  }},children:[new Paragraph({spacing:{line:20,lineRule:'exact',before:0,after:0},children:[image]})]};
+}
+
 function section(page) {
   const {width,height,blocks}=page;
+  if(page.pageImage) return [fullPage(page)];
   const w=Math.max(144,Math.min(1440,width));
   const h=Math.max(144,Math.min(1440,height));
   const margin=Math.min(32,w*.075,h*.075);
