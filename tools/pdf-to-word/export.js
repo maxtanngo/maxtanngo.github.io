@@ -1,9 +1,12 @@
 importScripts('./vendor/docx.js');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType,VerticalAlign,HeightRule,HorizontalPositionRelativeFrom,VerticalPositionRelativeFrom,TextWrappingType}=docx;
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType,VerticalAlign,HeightRule,HorizontalPositionRelativeFrom,VerticalPositionRelativeFrom,TextWrappingType,Tab,TabStopType}=docx;
 const twip = value => Math.round(value*20);
 const caption = text => new Paragraph({children:[new TextRun({text,italics:true,size:18})],spacing:{after:80}});
 function textRuns(text,options={}) {
-  return text.split('\n').map((line,i)=>new TextRun({text:line,break:i?1:undefined,...options}));
+  return text.split('\n').map((line,i)=>new TextRun({
+    children:line.split('\t').flatMap((part,j)=>j?[new Tab(),part]:[part]),
+    break:i?1:undefined,...options,
+  }));
 }
 function img(data,type,w,h,maxWidth,maxHeight,indent=0,before=0) {
   const scale=Math.min(1,maxWidth/w,maxHeight/h);
@@ -42,13 +45,14 @@ function section(page) {
       children.push(new Paragraph({children:textRuns(block.text,{size:Math.round(Math.max(12,Math.min(84,block.h*2))),
         bold:block.bold,highlight:block.uncertain?'yellow':undefined}),
         alignment:block.align==='center'?AlignmentType.CENTER:AlignmentType.LEFT,
+        tabStops:block.stops?.map(x=>({type:TabStopType.LEFT,position:twip(Math.max(0,x-margin))})),
         indent:block.align==='center'?undefined:{left:twip(Math.max(0,Math.min(inner*.45,block.x-margin)))},
         spacing:{before,after:0}}));
     } else if(block.type==='table'){
       const gap=Math.min(130,Math.max(0,block.y-previous));
       if(gap>8) children.push(new Paragraph({spacing:{line:twip(gap),lineRule:'exact',before:0,after:0}}));
       const tableWidth=Math.min(block.w,inner);
-      children.push(new Table({width:{size:twip(tableWidth),type:WidthType.DXA},
+      children.push(new Table({margins:{left:55,right:55,top:35,bottom:35},width:{size:twip(tableWidth),type:WidthType.DXA},
         indent:{size:twip(Math.max(0,Math.min(inner-tableWidth,block.x-margin))),type:WidthType.DXA},
         columnWidths:block.columns.map(value=>twip(tableWidth*value)),rows:block.rows.map((row,r)=>{
           let offset=0;
@@ -57,7 +61,7 @@ function section(page) {
             const fraction=block.columns.slice(offset,offset+span).reduce((sum,value)=>sum+value,0);
             offset+=span;
             return new TableCell({columnSpan:span>1?span:undefined,verticalAlign:VerticalAlign.CENTER,width:{size:twip(tableWidth*fraction),type:WidthType.DXA},
-              children:[new Paragraph({children:textRuns(cell,{size:Math.round(Math.max(18,Math.min(48,block.textSize*2)))})})]});
+              children:[new Paragraph({alignment:block.aligns?.[r]?.[c]=== 'center'?AlignmentType.CENTER:AlignmentType.LEFT,children:textRuns(cell,{size:Math.round(Math.max(18,Math.min(48,block.textSize*2)))})})]});
           })});
         })}));
 

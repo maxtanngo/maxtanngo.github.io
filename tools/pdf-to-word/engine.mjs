@@ -134,6 +134,26 @@ function authenticity(canvas, scale) {
   return result;
 }
 
+function groupImages(images, pageWidth, words) {
+  const rows=[];
+  for(const image of [...images].sort((a,b)=>a.x-b.x)) {
+    const row=rows.find(previous=>{
+      const overlap=Math.min(previous.y+previous.h,image.y+image.h)-Math.max(previous.y,image.y);
+      const gap=image.x-previous.x-previous.w;
+      const gapBox={x:previous.x+previous.w,y:Math.max(previous.y,image.y),w:gap,h:overlap};
+      return overlap>=Math.min(previous.h,image.h)*.35 && gap<=pageWidth*.24 &&
+        !words.some(word=>overlaps(word,gapBox)>word.w*word.h*.4);
+    });
+    if(!row){rows.push({...image});continue;}
+    const right=Math.max(row.x+row.w,image.x+image.w);
+    const bottom=Math.max(row.y+row.h,image.y+image.h);
+    row.y=Math.min(row.y,image.y);
+    row.w=right-row.x;
+    row.h=bottom-row.y;
+  }
+  return rows;
+}
+
 export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}) {
   const {width,height}=page.getViewport({scale:1});
   if(mode==='exact') {
@@ -160,6 +180,7 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
   const covers=embedded.some(r=>r.w*r.h>width*height*.5);
   const type=classify(native,covers);
   const warnings=[];
+  if(native.some(word=>word.text.includes('�'))) warnings.push('Một số ký tự trong lớp chữ PDF bị lỗi mã và được đánh dấu �. Hãy so với PDF gốc và sửa trước khi xuất.');
   const source=document.createElement('canvas');
   try {
     let words=native, grids=[], scale, regions=[];
@@ -182,7 +203,7 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
       }
       const manual=marked.map(r=>({...r,x:r.x*width,y:r.y*height,w:r.w*width,h:r.h*height,manual:true}));
       const art=embedded.filter(r=>r.w*r.h<width*height*.5);
-      const auto=[...art,...authenticity(source,scale),...formulaRects(words,width,height)];
+      const auto=[...groupImages(art,width,words),...authenticity(source,scale),...formulaRects(words,width,height)];
       regions=[...manual,...auto.filter((r,i)=>![...manual,...auto.slice(0,i)].some(a=>overlaps(r,a)>.6*Math.min(r.w*r.h,a.w*a.h)))].slice(0,20);
       for(const rect of regions) {
         check(signal);

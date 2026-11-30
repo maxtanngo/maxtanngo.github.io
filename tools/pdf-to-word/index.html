@@ -28,8 +28,8 @@
 <label>Chế độ<select id="mode"><option value="layout">Giữ bố cục · chỉnh sửa chữ</option><option value="exact">Giữ nguyên khổ trang và tỷ lệ</option><option value="fast">Nhanh · chỉ lớp chữ PDF</option><option value="advanced">Nhận diện nâng cao · quét lại ảnh</option></select></label>
 </div>
 <p id="exactHint" hidden>Mỗi trang được đưa vào Word dưới dạng ảnh toàn trang. Có thể chỉnh ảnh nhưng không sửa từng chữ hoặc từng ô bảng.</p>
-<label class="check" id="referenceOption"><input type="checkbox" id="reference" checked> Đính kèm ảnh đối chiếu của từng trang</label>
-<div class="actions"><button id="convert">Chuyển sang Word</button><button id="cancel" hidden>Hủy</button><a id="download" hidden>Tải DOCX</a></div>
+<label class="check" id="referenceOption"><input type="checkbox" id="reference"> Đính kèm ảnh đối chiếu của từng trang</label>
+<div class="actions"><button id="convert">Phân tích tài liệu</button><button id="cancel" hidden>Hủy</button><button id="word" hidden>Xuất Word</button><button id="pdf" hidden>Xuất PDF</button><a id="download" hidden>Tải tệp</a></div>
 </fieldset>
 <p id="status" role="status" aria-live="polite">Chọn một tệp để bắt đầu. Tệp và nội dung được xử lý trong trình duyệt.</p>
 <progress id="progress" hidden></progress>
@@ -46,7 +46,7 @@
 <ol id="regions" aria-label="Vùng đã chọn"></ol>
 <div class="comparison">
 <section><h2>PDF gốc <span id="type"></span></h2><div id="source"><canvas id="original" aria-label="Ảnh trang PDF"></canvas></div></section>
-<section><h2>Bố cục dự kiến trong Word</h2><div id="result" class="paper">Kết quả sẽ xuất hiện sau khi chuyển đổi.</div></section>
+<section><h2>Nội dung xuất</h2><div id="result" class="paper">Bấm Phân tích tài liệu để xem và sửa nội dung trước khi xuất.</div></section>
 </div>
 </section>
 </main>

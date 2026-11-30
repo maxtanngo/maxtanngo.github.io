@@ -31,7 +31,7 @@ function refreshResult() {
   const result=results.get(current);
   ui.result.replaceChildren();
   if(!result) {
-    ui.result.textContent='Kết quả sẽ xuất hiện sau khi chuyển đổi.';
+    ui.result.textContent='Bấm Phân tích tài liệu để xem và sửa nội dung trước khi xuất.';
     return;
   }
   if(result.warnings.length) {
@@ -52,27 +52,57 @@ function refreshResult() {
     ui.result.append(image(result.pageImage,'image/png','Trang Word toàn khổ'));
     return;
   }
-  for(const block of result.blocks) {
+  const editor=(value,label,onChange,rows=1)=>{
+    const input=node('textarea');
+    input.value=value;
+    input.setAttribute('aria-label',label);
+    input.rows=rows;
+    input.maxLength=12_000;
+    input.addEventListener('input',()=>{
+      onChange(input.value);
+      clearDownload();
+    });
+    return input;
+  };
+  if(result.blocks.some(block=>block.type==='text'||block.type==='table')) {
+    ui.result.append(node('p','Sửa trực tiếp trong các ô bên dưới. Cả Word và PDF sẽ dùng nội dung đã sửa.'));
+  }
+  for(const [i,block] of result.blocks.entries()) {
     if(block.type==='table') {
       const table=node('table'), body=node('tbody');
       for(const [r,row] of block.rows.entries()) {
         const tr=node('tr');
-        row.forEach((cell,c)=>{const td=node('td',cell);td.colSpan=block.spans[r][c];tr.append(td);});
+        row.forEach((cell,c)=>{
+          const td=node('td');
+          td.colSpan=block.spans[r][c];
+          const input=editor(cell,`Bảng ${i+1}, hàng ${r+1}, ô ${c+1}`,value=>{row[c]=value;},Math.max(1,cell.split('\n').length));
+          input.classList.toggle('warning',cell.includes('�'));
+          input.classList.toggle('center',block.aligns?.[r]?.[c]==='center');
+          td.append(input);
+          tr.append(td);
+        });
         body.append(tr);
       }
       table.append(body);
-      ui.result.append(table);
+      const frame=node('div');
+      frame.className='table-editor';
+      if(block.columns.length>4) table.className='wide-table';
+      frame.tabIndex=0;
+      frame.setAttribute('role','region');
+      frame.setAttribute('aria-label','Bảng chỉnh sửa '+(i+1));
+      frame.append(table);
+      ui.result.append(frame);
     } else if(block.type==='image') {
       const figure=node('figure');
       figure.append(image(block.data,'image/png',kinds[block.kind]),node('figcaption',kinds[block.kind]));
       if(block.transcription) figure.append(node('p','Chữ viết tay · cần kiểm tra: '+block.transcription));
       ui.result.append(figure);
     } else {
-      const p=node('p',block.text);
-      p.style.textAlign=block.align;
-      p.style.fontWeight=block.bold?'700':'400';
-      if(block.uncertain) p.className='warning';
-      ui.result.append(p);
+      const input=editor(block.text,`Dòng văn bản ${i+1}`,value=>{block.text=value;block.uncertain=value.includes('�');},block.text.length>95?2:1);
+      input.classList.toggle('center',block.align==='center');
+      input.classList.toggle('strong',block.bold);
+      input.classList.toggle('warning',block.uncertain);
+      ui.result.append(input);
     }
   }
   if(result.original) {
@@ -81,7 +111,12 @@ function refreshResult() {
     ui.result.append(details);
   }
 }
-function invalidated() {results.clear();clearDownload();refreshResult();}
+function invalidated() {
+  results.clear();
+  clearDownload();
+  ui.word.hidden=ui.pdf.hidden=true;
+  refreshResult();
+}
 function showRegions() {
   ui.source.querySelectorAll('.mark').forEach(el=>el.remove());
   ui.regions.replaceChildren();
@@ -188,6 +223,7 @@ async function load(file) {
     ui.settings.disabled=false;
     status('Đã mở '+pdf.numPages+' trang. Mỗi lượt chuyển tối đa 40 trang.');
     navigate(1);
+    if(pdf.numPages<=limits.batch) void convert();
   } catch(error) {
     if(token!==revision) return;
     await loading?.destroy().catch(()=>{});
@@ -228,10 +264,10 @@ function pointer(event) {
   const unit=value=>Math.max(0,Math.min(1,value));
   return {x:unit((event.clientX-b.left)/b.width),y:unit((event.clientY-b.top)/b.height)};
 }
-function exportWord(pages,signal) {
+function packPages(pages,signal,format) {
   return new Promise((resolve,reject)=>{
     signal.throwIfAborted();
-    const worker=new Worker(new URL('./export.js',import.meta.url));
+    const worker=new Worker(new URL(format==='docx'?'./export.js':'./export-pdf.js',import.meta.url));
     const done=(callback,value)=>{
       signal.removeEventListener('abort',abort);
       worker.terminate();
@@ -240,7 +276,7 @@ function exportWord(pages,signal) {
     const abort=()=>done(reject,signal.reason);
     signal.addEventListener('abort',abort,{once:true});
     worker.onmessage=({data})=>data.error?done(reject,new Error(data.error)):done(resolve,data.buffer);
-    worker.onerror=()=>done(reject,new Error('Không khởi tạo được bộ xuất Word.'));
+    worker.onerror=()=>done(reject,new Error('Không khởi tạo được bộ xuất tệp.'));
     try { worker.postMessage(pages); } catch(error) { done(reject,error); }
   });
 }
@@ -248,6 +284,8 @@ function busy(value) {
   for(const input of [ui.file,ui.range,ui.mode,ui.reference,ui.convert,ui.kind,ui.select,ui.add]) input.disabled=value;
   ui.select.disabled=ui.add.disabled=value||!ui.original.width;
   ui.cancel.hidden=!value;
+  ui.word.disabled=ui.pdf.disabled=value;
+  ui.result.inert=value;
   ui.progress.hidden=!value;
   showRegions();
 }
@@ -288,17 +326,11 @@ async function convert() {
       pages.push(record);
       ui.progress.value=++item;
     }
-    status('Đang đóng gói tệp Word…');
-    const bytes=await exportWord(pages,signal);
     for(const page of pages) results.set(page.number,page);
-    downloadUrl=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
-    ui.download.href=downloadUrl;
-    ui.download.download=(fileName||'tai-lieu')+'-MaxNgo.docx';
-    ui.download.hidden=false;
+    ui.word.hidden=ui.pdf.hidden=false;
     ui.progress.value=selected.length+1;
     if(!results.has(current)) navigate(selected[0]); else refreshResult();
-    const warningCount=pages.filter(page=>page.warnings.length).length;
-    status('Đã tạo Word từ '+pages.length+' trang PDF.'+(warningCount?' Có '+warningCount+' trang cần đối chiếu.':''));
+    status('Đã phân tích '+pages.length+' trang. Đối chiếu nội dung rồi chọn Xuất Word hoặc Xuất PDF.');
   } catch(error) {
     status(signal.aborted?'Đã hủy chuyển đổi.':'Không chuyển được tệp. '+error.message,!signal.aborted);
   } finally {
@@ -307,6 +339,36 @@ async function convert() {
     busy(false);
   }
 }
+async function exportDocument(format) {
+  if(running||!results.size) return;
+  const controller=running=new AbortController();
+  clearDownload();
+  busy(true);
+  ui.progress.removeAttribute('value');
+  const label=format==='docx'?'Word':'PDF';
+  status('Đang tạo '+label+'…');
+  try {
+    const pages=[...results.values()];
+    const length=pages.reduce((count,page)=>count+page.blocks.reduce((sum,block)=>sum+
+      (block.type==='text'?block.text.length:block.type==='table'?block.rows.flat().reduce((n,cell)=>n+cell.length,0):0),0),0);
+    if(length>limits.chars) throw new Error('Văn bản vượt hạn mức 1 triệu ký tự.');
+    const bytes=await packPages(pages,controller.signal,format);
+    const type=format==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/pdf';
+    downloadUrl=URL.createObjectURL(new Blob([bytes],{type}));
+    ui.download.href=downloadUrl;
+    ui.download.download=(fileName||'tai-lieu')+'-MaxNgo.'+format;
+    ui.download.textContent='Tải '+(format==='docx'?'DOCX':'PDF');
+    ui.download.hidden=false;
+    status('Đã tạo '+label+' từ nội dung hiện tại của '+pages.length+' trang PDF.');
+  } catch(error) {
+    status(controller.signal.aborted?'Đã hủy xuất tệp.':'Không xuất được '+label+'. '+error.message,!controller.signal.aborted);
+  } finally {
+    running=undefined;
+    busy(false);
+  }
+}
+ui.word.addEventListener('click',()=>void exportDocument('docx'));
+ui.pdf.addEventListener('click',()=>void exportDocument('pdf'));
 ui.file.addEventListener('change',()=>void load(ui.file.files[0]));
 ui.convert.addEventListener('click',()=>void convert());
 ui.cancel.addEventListener('click',()=>running?.abort());
