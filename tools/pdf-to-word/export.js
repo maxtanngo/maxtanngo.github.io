@@ -1,5 +1,5 @@
 importScripts('./vendor/docx.js');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType}=docx;
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,ImageRun,AlignmentType,WidthType,VerticalAlign,HeightRule}=docx;
 const twip = value => Math.round(value*20);
 const caption = text => new Paragraph({children:[new TextRun({text,italics:true,size:18})],spacing:{after:80}});
 function textRuns(text,options={}) {
@@ -28,17 +28,19 @@ function section(page) {
         indent:block.align==='center'?undefined:{left:twip(Math.max(0,Math.min(inner*.45,block.x-margin)))},
         spacing:{before,after:0}}));
     } else if(block.type==='table'){
+      const gap=Math.min(130,Math.max(0,block.y-previous));
+      if(gap>8) children.push(new Paragraph({spacing:{line:twip(gap),lineRule:'exact',before:0,after:0}}));
       const tableWidth=Math.min(block.w,inner);
       children.push(new Table({width:{size:twip(tableWidth),type:WidthType.DXA},
         indent:{size:twip(Math.max(0,Math.min(inner-tableWidth,block.x-margin))),type:WidthType.DXA},
         columnWidths:block.columns.map(value=>twip(tableWidth*value)),rows:block.rows.map((row,r)=>{
           let offset=0;
-          return new TableRow({children:row.map((cell,c)=>{
+          return new TableRow({height:{value:twip(Math.min(144,block.heights[r])),rule:HeightRule.ATLEAST},children:row.map((cell,c)=>{
             const span=block.spans[r][c];
             const fraction=block.columns.slice(offset,offset+span).reduce((sum,value)=>sum+value,0);
             offset+=span;
-            return new TableCell({columnSpan:span>1?span:undefined,width:{size:twip(tableWidth*fraction),type:WidthType.DXA},
-              children:[new Paragraph({children:textRuns(cell,{size:20})})]});
+            return new TableCell({columnSpan:span>1?span:undefined,verticalAlign:VerticalAlign.CENTER,width:{size:twip(tableWidth*fraction),type:WidthType.DXA},
+              children:[new Paragraph({children:textRuns(cell,{size:Math.round(Math.max(18,Math.min(48,block.textSize*2)))})})]});
           })});
         })}));
 

@@ -166,7 +166,9 @@ export function reconstruct(words, grids, regions, pageWidth) {
       spans.push(rowSpans);
       return row;
     });
-    blocks.push({...rect,type:'table',rows,spans,columns:xs.slice(0,-1).map((x,i)=>(xs[i+1]-x)/rect.w)});
+    const heights=ys.slice(0,-1).map((y,i)=>ys[i+1]-y);
+    const sizes=available.filter(word=>inside(word,rect)).map(word=>word.h).sort((a,b)=>a-b);
+    blocks.push({...rect,type:'table',rows,spans,heights,textSize:sizes[Math.floor(sizes.length/2)],columns:xs.slice(0,-1).map((x,i)=>(xs[i+1]-x)/rect.w)});
   }
   for (const row of lines([...unmatched])) {
     const x=row[0].x, y=Math.min(...row.map(w=>w.y)), h=Math.max(...row.map(w=>w.h));
