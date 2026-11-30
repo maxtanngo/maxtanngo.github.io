@@ -6,6 +6,7 @@
 <meta name="description" content="Chuyển PDF thành Word ngay trên thiết bị, hỗ trợ OCR tiếng Việt và tiếng Anh.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; font-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>PDF to Word MaxNgo</title>
+<link rel="canonical" href="https://maxngo.io.vn/tools/pdf-to-word/">
 <link rel="icon" href="../../favicon.svg">
 
 <link rel="stylesheet" href="style.css">
@@ -13,10 +14,10 @@
 </head>
 <body>
 <main>
-<nav><a href="../../">MaxNgo AI</a> <span aria-hidden="true">/</span> Tiện ích</nav>
+<nav><a href="../../">MaxNgo AI</a> <span aria-hidden="true">/</span> <a href="../../cong-cu-marketing/">Công cụ Marketing</a></nav>
 <header>
 <h1>PDF to Word MaxNgo</h1>
-<p>Chuyển PDF thành Word có thể chỉnh sửa, ngay trên thiết bị của bạn.</p>
+<p>Chuyển PDF thành Word có thể chỉnh sửa. Tệp và nội dung được xử lý trong trình duyệt.</p>
 </header>
 <section class="options" aria-label="Thiết lập chuyển đổi">
 <label for="file">Tệp PDF <small>Tối đa 50 MB, 300 trang</small></label>
@@ -37,7 +38,7 @@
 <div class="actions"><button id="prev" aria-label="Trang trước">‹</button><label>Trang <input id="page" type="number" min="1" step="1"></label><span id="count"></span><button id="next" aria-label="Trang sau">›</button></div>
 <div class="actions"><label>Giữ vùng gốc<select id="kind"><option value="image">Dấu, chữ ký, logo hoặc ảnh</option><option value="formula">Công thức</option><option value="handwriting">Chữ viết tay</option></select></label><button id="select">Khoanh vùng</button></div>
 </div>
-<p id="hint">Kéo để khoanh vùng gốc. Trên bàn phím, dùng bốn ô tọa độ bên dưới.</p>
+<p id="hint">Chọn loại nội dung, bấm Khoanh vùng rồi kéo trên PDF. Bạn cũng có thể nhập tọa độ bằng bàn phím.</p>
 <details><summary>Nhập vùng bằng tọa độ (%)</summary><div class="actions" id="coordinates">
 <label>Trái <input id="left" type="number" min="0" max="100" value="0"></label><label>Trên <input id="top" type="number" min="0" max="100" value="0"></label><label>Rộng <input id="width" type="number" min="1" max="100" value="50"></label><label>Cao <input id="height" type="number" min="1" max="100" value="20"></label><button id="add">Thêm vùng</button>
 </div></details>

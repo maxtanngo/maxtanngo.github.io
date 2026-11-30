@@ -141,6 +141,22 @@ export function imageRects(operations, transforms, viewport) {
   return images;
 }
 
+export function formulaRects(words, width, height) {
+  return lines(words.filter(word=>!word.angled)).flatMap(row=>{
+    const text=join(row);
+    if (text.length>110 || !/^[\s\dA-Za-zα-ωΑ-Ω∑∫√∞π²³⁰¹⁴-⁹⁺⁻⁼⁽⁾₀-₉₊₋+−–×÷*/^=≈≠≤≥<>()[\]{}.,|]+$/u.test(text)) return [];
+    const equation=/[=≈≠≤≥]/u.test(text) && /[+−×÷*/^²³⁴-⁹]/u.test(text);
+    if (!equation && !/[∑∫√]/u.test(text)) return [];
+    if (/[A-Za-z]{4,}/u.test(text)) return [];
+    const pad=Math.max(5,Math.max(...row.map(word=>word.h))*.35);
+    const x=Math.max(0,Math.min(...row.map(word=>word.x))-pad);
+    const y=Math.max(0,Math.min(...row.map(word=>word.y))-pad);
+    const right=Math.min(width,Math.max(...row.map(word=>word.x+word.w))+pad);
+    const bottom=Math.min(height,Math.max(...row.map(word=>word.y+word.h))+pad);
+    return right>x&&bottom>y ? [{x,y,w:right-x,h:bottom-y,kind:'formula',manual:true}] : [];
+  }).slice(0,8);
+}
+
 export function reconstruct(words, grids, regions, pageWidth) {
   const inside = (word, rect) => overlaps(word,rect) > area(word)*.55;
   const available = words.filter(w=>!w.angled && !regions.some(r=>r.manual && inside(w,r)));

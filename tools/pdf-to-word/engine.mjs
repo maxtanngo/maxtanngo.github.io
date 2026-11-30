@@ -1,6 +1,6 @@
 import * as pdfjs from './vendor/pdf.min.mjs';
 import Tesseract from './vendor/tesseract.esm.min.js';
-import {detectGrid,imageRects,ocrWords,overlaps,pdfWords,reconstruct} from './layout.mjs';
+import {detectGrid,formulaRects,imageRects,ocrWords,overlaps,pdfWords,reconstruct} from './layout.mjs';
 
 const {createWorker, PSM}=Tesseract;
 
@@ -169,7 +169,7 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
       }
       const manual=marked.map(r=>({...r,x:r.x*width,y:r.y*height,w:r.w*width,h:r.h*height,manual:true}));
       const art=embedded.filter(r=>r.w*r.h<width*height*.5);
-      const auto=[...art,...authenticity(source,scale)];
+      const auto=[...art,...authenticity(source,scale),...formulaRects(words,width,height)];
       regions=[...manual,...auto.filter((r,i)=>![...manual,...auto.slice(0,i)].some(a=>overlaps(r,a)>.6*Math.min(r.w*r.h,a.w*a.h)))].slice(0,20);
       for(const rect of regions) {
         check(signal);
