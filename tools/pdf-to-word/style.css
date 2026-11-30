@@ -42,3 +42,10 @@ h2{font-size:1rem;margin:.4rem 0 .65rem}h2 span{font-weight:400;color:#475678}.c
 .document-page .positioned img,.full-page-image{width:100%;height:100%;object-fit:fill}
 .document-page figure{pointer-events:none}
 #resultDetails{font-size:.9rem;color:#475678}
+.scan-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan-reference .positioned textarea:not(:focus),.scan-reference>textarea.positioned:not(:focus){
+ color:transparent;background:transparent;caret-color:transparent;
+}
+.scan-reference textarea:hover{border-color:#769aff;background:#edf4ff30}
+.scan-reference textarea:focus{color:#17203b;background:#fff;border-color:#335cbb}
+.scan-reference .table-editor td{border-color:transparent}

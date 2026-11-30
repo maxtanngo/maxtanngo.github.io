@@ -236,8 +236,15 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
       grids=detectGrid(source,scale);
       if(needsOcr) {
         const prepared=mode==='advanced'?prepareOcr(source):source;
-        const straight=mode==='advanced'?deskew(prepared):{canvas:prepared,angle:0,restore:word=>word};
+        const straight=deskew(prepared);
         try {
+          if(!grids.length&&straight.angle&&Math.abs(straight.angle)<=2.5){
+            grids=detectGrid(straight.canvas,scale).map(grid=>{
+              const x=(grid.xs[0]+grid.xs.at(-1))/2,y=(grid.ys[0]+grid.ys.at(-1))/2;
+              return {...grid,xs:grid.xs.map(value=>straight.restore({x:value,y,w:0,h:0},scale).x),
+                ys:grid.ys.map(value=>straight.restore({x,y:value,w:0,h:0},scale).y)};
+            });
+          }
           const recognized=await ocr.recognize(straight.canvas);
           const candidates=ocrWords(recognized.blocks,scale).map(word=>straight.restore(word,scale));
           if(straight.angle) warnings.push('Đã căn nghiêng ảnh dành cho OCR khoảng '+straight.angle+'°.');
@@ -271,7 +278,7 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
         } finally {crop.width=crop.height=prepared.width=prepared.height=0;}
       }
       const art=embedded.filter(r=>r.w*r.h<width*height*.5);
-      const auto=[...groupImages(art,width,words),...authenticity(source,scale),...formulaRects(words,width,height)];
+      const auto=[...groupImages(art,width,words),...authenticity(source,scale).map(rect=>({...rect,manual:needsOcr})),...formulaRects(words,width,height)];
       regions=[...manual,...auto.filter((r,i)=>![...manual,...auto.slice(0,i)].some(a=>overlaps(r,a)>.6*Math.min(r.w*r.h,a.w*a.h)))].slice(0,20);
       for(const rect of regions) {
         check(signal);
@@ -287,6 +294,7 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
           charge(rect.data.length);
         } finally {crop.width=crop.height=0;}
       }
+      if(needsOcr&&!grids.length) warnings.push('Chưa nhận ra bảng có đường kẻ đủ rõ. Nếu trang có bảng, hãy khoanh vùng và chọn giữ ảnh gốc để tránh xuất sai cấu trúc.');
       if (covers && !reference) warnings.push('Ảnh nền toàn trang có thể chứa dấu, chữ ký hoặc hình chìm. Bật ảnh đối chiếu để lưu toàn bộ.');
       if (native.some(w=>w.angled)) warnings.push('Có chữ xoay hoặc chữ chìm. Xem ảnh đối chiếu hoặc khoanh vùng để giữ riêng trong Word.');
     } else {

@@ -39,6 +39,8 @@ function refreshResult() {
   const aligned=!ui.listView.checked||!!result?.pageImage;
   ui.result.classList.toggle('document-page',aligned);
   ui.result.classList.toggle('empty-page',!result);
+  const scanReference=aligned&&!result?.pageImage&&['scan','empty','mixed'].includes(result?.type);
+  ui.result.classList.toggle('scan-reference',scanReference);
   const place=(el,block)=>{
     if(!aligned) return;
     const x=Math.max(0,Math.min(result.width,block.x));
@@ -73,6 +75,14 @@ function refreshResult() {
     full.className='full-page-image';
     ui.result.append(full);
     return;
+  }
+  if(scanReference) {
+    const canvas=node('canvas');
+    canvas.className='scan-canvas';
+    canvas.setAttribute('aria-hidden','true');
+    ui.result.append(canvas);
+    syncScanPreview();
+    ui.resultDetails.append(node('p','Đối chiếu theo ảnh scan. Bấm vùng chữ để xem kết quả OCR và sửa. Bật danh sách để rà toàn bộ nội dung sẽ xuất.'));
   }
   const editor=(value,label,onChange,rows=1)=>{
     const input=node('textarea');
@@ -215,6 +225,7 @@ function refreshResult() {
       const first=table.querySelector('textarea');
       if(first) spot(block,first);
     } else if(block.type==='image') {
+      if(scanReference) continue;
       const figure=node('figure');
       figure.append(image(block.data,'image/png',kinds[block.kind]));
       if(!aligned) figure.append(node('figcaption',kinds[block.kind]));
@@ -241,6 +252,13 @@ function refreshResult() {
     details.append(node('summary','Ảnh đối chiếu đính kèm trong Word'),image(result.original,'image/jpeg','Ảnh đối chiếu'));
     ui.resultDetails.append(details);
   }
+}
+function syncScanPreview(){
+  const canvas=ui.result.querySelector('.scan-canvas');
+  if(!canvas||!ui.original.width) return;
+  canvas.width=ui.original.width;
+  canvas.height=ui.original.height;
+  canvas.getContext('2d').drawImage(ui.original,0,0);
 }
 function invalidated() {
   results.clear();
@@ -305,6 +323,7 @@ async function showPage(pageNumber) {
     ui.original.replaceWith(canvas);
     ui.original.width=ui.original.height=0;
     ui.original=canvas;
+    syncScanPreview();
     ui.compare.style.setProperty('--page-ratio',vp.width+' / '+vp.height);
     ui.type.textContent=types[type];
     ui.select.disabled=!!running;
