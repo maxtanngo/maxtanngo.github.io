@@ -63,7 +63,7 @@ function prepareOcr(source) {
   return canvas;
 }
 
-export function localOcr(signal, onProgress) {
+export function localOcr(signal, onProgress=()=>{}) {
   let workerPromise, worker;
   const abort=()=>{ void worker?.terminate().catch(()=>{}); };
   signal.addEventListener('abort',abort,{once:true});
@@ -200,7 +200,7 @@ function deskew(source){
   }};
 }
 
-export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}) {
+export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge,tablesOnly=false}) {
   const {width,height}=page.getViewport({scale:1});
   if(mode==='exact') {
     if(Math.min(width,height)<72 || Math.max(width,height)>1584) {
@@ -231,15 +231,15 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
   try {
     let words=native, grids=[], scale, regions=[];
     if(mode!=='fast') {
-      const needsOcr=type==='scan'||type==='empty'||(mode==='advanced'&&type==='mixed');
+      const needsOcr=type==='scan'||type==='empty'||type==='mixed'&&(mode==='advanced'||tablesOnly);
       scale=await render(page,source,needsOcr?2800:1750,signal);
-      grids=detectGrid(source,scale);
+      grids=detectGrid(source,scale,tablesOnly);
       if(needsOcr) {
         const prepared=mode==='advanced'?prepareOcr(source):source;
         const straight=deskew(prepared);
         try {
           if(!grids.length&&straight.angle&&Math.abs(straight.angle)<=2.5){
-            grids=detectGrid(straight.canvas,scale).map(grid=>{
+            grids=detectGrid(straight.canvas,scale,tablesOnly).map(grid=>{
               const x=(grid.xs[0]+grid.xs.at(-1))/2,y=(grid.ys[0]+grid.ys.at(-1))/2;
               return {...grid,xs:grid.xs.map(value=>straight.restore({x:value,y,w:0,h:0},scale).x),
                 ys:grid.ys.map(value=>straight.restore({x,y:value,w:0,h:0},scale).y)};
@@ -258,6 +258,10 @@ export async function analyzePage(page,{mode,reference,marked,ocr,signal,charge}
           if(straight.canvas!==prepared) straight.canvas.width=straight.canvas.height=0;
           if(prepared!==source) prepared.width=prepared.height=0;
         }
+      }
+      if (tablesOnly) {
+        if(words.length>limits.pageItems) throw new Error('Trang có quá nhiều thành phần chữ.');
+        return {width,height,type,warnings,blocks:reconstruct(words,grids,[],width,{tablesOnly:true})};
       }
       const requested=marked.map(r=>({...r,x:r.x*width,y:r.y*height,w:r.w*width,h:r.h*height,manual:true}));
       const manual=requested.filter(rect=>rect.kind!=='ocr');

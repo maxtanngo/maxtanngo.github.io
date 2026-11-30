@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Xem trước DOCX và lưu PDF bằng trình duyệt.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://maxngo.io.vn/tools/word-to-pdf/ http://127.0.0.1:*/tools/word-to-pdf/ http://localhost:*/tools/word-to-pdf/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Word to PDF MaxNgo</title>
+<link rel="canonical" href="https://maxngo.io.vn/tools/word-to-pdf/">
+<link rel="stylesheet" href="../pdf-to-word/style.css">
+<link rel="stylesheet" href="../pdf-tools/tools.css">
+<script defer src="../pdf-tools/vendor/jszip.min.js"></script>
+<script defer src="../pdf-tools/vendor/docx-preview.min.js"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body><main>
+<div class="screen">
+<nav aria-label="Công cụ PDF">
+<a href="../../cong-cu-marketing/">Công cụ Marketing</a> /
+<a href="../pdf-to-word/">PDF to Word MaxNgo</a> /
+<a href="../pdf-to-excel/">PDF to Excel MaxNgo</a>
+</nav>
+<header><h1>Word to PDF MaxNgo</h1><p>Xem trước DOCX và lưu PDF bằng trình duyệt. Tệp được xử lý trên thiết bị.</p></header>
+<section class="options">
+<label for="file">Tệp DOCX<small>Hỗ trợ DOCX tối đa 20 MB. Hãy so với Word gốc, nhất là ngắt trang, phông thay thế, dấu, chữ ký ảnh và watermark. Khi lưu PDF, tắt đầu và chân trang do trình duyệt thêm.</small></label>
+<input id="file" type="file" accept=".docx">
+<fieldset id="settings" disabled><div class="actions"><button id="convert">Xem trước</button><button id="print" hidden>Lưu PDF / In</button></div></fieldset>
+<p id="status" role="status">Chọn một tệp để bắt đầu.</p>
+</section>
+</div>
+<section id="preview" hidden aria-label="Bản xem trước DOCX"></section>
+</main></body>
+</html>

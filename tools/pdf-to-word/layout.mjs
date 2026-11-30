@@ -71,7 +71,7 @@ function horizontalBoundaries(img) {
   return found.map(line => ({...line,at:(line.begin+line.end)/2}));
 }
 
-export function detectGrid(canvas, scale) {
+export function detectGrid(canvas, scale, tablesOnly=false) {
   const ctx = canvas.getContext('2d',{willReadFrequently:true});
   const sample = document.createElement('canvas');
   const factor = Math.min(1,1500/Math.max(canvas.width,canvas.height));
@@ -87,22 +87,35 @@ export function detectGrid(canvas, scale) {
     if (group) group.push(line); else groups.push([line]);
   }
   sample.width=sample.height=0;
-  return groups.filter(g=>g.length>=3 && g.length<=60).flatMap(group=>{
-    const first=group[0], last=group.at(-1);
-    const dark=(x,y)=>{
-      if (x<0||x>=pixels.width||y<0||y>=pixels.height) return false;
-      const i=(y*pixels.width+x)*4;
-      return Math.max(pixels.data[i],pixels.data[i+1],pixels.data[i+2])<220;
-    };
+  const dark=(x,y)=>{
+    if (x<0||x>=pixels.width||y<0||y>=pixels.height) return false;
+    const i=(y*pixels.width+x)*4;
+    return Math.max(pixels.data[i],pixels.data[i+1],pixels.data[i+2])<220;
+  };
+  const separator=(a,b,painted)=>{
+    let votes=0;
+    for(let step=1;step<=12;step++){
+      if(painted(Math.round(a+(b-a)*step/13))) votes++;
+    }
+    return votes>=10;
+  };
+  const regions=tablesOnly ? groups.flatMap(group=>{
+    const parts=[];
+    for(const line of group){
+      const part=parts.at(-1), previous=part?.at(-1);
+      const connected=previous && [line.left,line.right-1].every(x=>
+        separator(previous.at,line.at,y=>[-2,-1,0,1,2].some(offset=>dark(x+offset,y))));
+      if(connected) part.push(line);
+      else parts.push([line]);
+    }
+    return parts;
+  }) : groups;
+  return regions.filter(g=>g.length>=3 && g.length<=60).flatMap(group=>{
+    const first=group[0];
     const cols=[];
     for(let x=Math.max(0,first.left-4);x<=Math.min(pixels.width-1,first.right+4);x++){
       const segments=group.slice(0,-1).map((line,i)=>{
-        let votes=0;
-        for(let step=1;step<=12;step++){
-          const y=Math.round(line.at+(group[i+1].at-line.at)*step/13);
-          if(dark(x,y)) votes++;
-        }
-        return votes>=10;
+        return separator(line.at,group[i+1].at,y=>dark(x,y));
       });
       const score=segments.filter(Boolean).length;
       if(!score) continue;
@@ -117,8 +130,32 @@ export function detectGrid(canvas, scale) {
        Math.abs(edges[0].at-first.left)>6||Math.abs(edges.at(-1).at-first.right)>6||
        edges[0].score!==group.length-1||edges.at(-1).score!==group.length-1||
        edges.some((edge,i)=>i&&edge.at-edges[i-1].at<8)) return [];
-    const separators=group.slice(0,-1).map((_,i)=>edges.slice(1,-1).map(col=>col.segments[i]));
-    return [{xs:edges.map(v=>v.at/(scale*factor)),ys:group.map(v=>v.at/(scale*factor)),separators}];
+    const boundaries=group.map(line=>({y:line.at,segments:edges.slice(1).map(()=>true)}));
+    if(tablesOnly){
+      for(let i=1;i<group.length;i++){
+        const partial=[];
+        for(let y=Math.ceil(group[i-1].at)+8;y<=group[i].at-8;y++){
+          const segments=edges.slice(1).map((edge,j)=>
+            separator(edges[j].at,edge.at,x=>dark(x,y)));
+          if(!segments.includes(true)||!segments.includes(false)) continue;
+          const prior=partial.at(-1);
+          if(prior&&y-prior.end<=2) {
+            prior.end=y;
+            if(segments.filter(Boolean).length>prior.segments.filter(Boolean).length) Object.assign(prior,{y,segments});
+          } else partial.push({y,end:y,segments});
+        }
+        for(const line of partial){
+          if(line.end-line.y>5 || boundaries.some(other=>Math.abs(other.y-line.y)<8)) continue;
+          boundaries.push(line);
+        }
+      }
+      boundaries.sort((a,b)=>a.y-b.y);
+      if(boundaries.length>60) return [];
+    }
+    const separators=boundaries.slice(0,-1).map((line,i)=>edges.slice(1,-1).map(col=>
+      tablesOnly ? separator(line.y,boundaries[i+1].y,y=>[-1,0,1].some(offset=>dark(col.at+offset,y))) : col.segments[i]));
+    return [{xs:edges.map(v=>v.at/(scale*factor)),ys:boundaries.map(v=>v.y/(scale*factor)),separators,
+      ...(tablesOnly ? {horizontal:boundaries.map(v=>v.segments)} : {})}];
 
   });
 }
@@ -165,24 +202,45 @@ export function formulaRects(words, width, height) {
   }).slice(0,8);
 }
 
-export function reconstruct(words, grids, regions, pageWidth) {
+export function reconstruct(words, grids, regions, pageWidth, {tablesOnly=false}={}) {
   const inside = (word, rect) => overlaps(word,rect) > area(word)*.55;
   const available = words.filter(w=>!w.angled && !regions.some(r=>r.manual && inside(w,r)));
   const unmatched=new Set(available);
   const blocks=[];
-  for (const {xs,ys,separators} of grids) {
+  for (const {xs,ys,separators,horizontal} of grids) {
     const rect={x:xs[0],y:ys[0],w:xs.at(-1)-xs[0],h:ys.at(-1)-ys[0]};
     if (!available.some(w=>inside(w,rect))) continue;
-    const spans=[], aligns=[];
+    const spans=[], aligns=[], confidence=[], cells=[];
+    const covered=Array.from({length:ys.length-1},()=>new Set());
+    const spanEnd=(i,j)=>{
+      let end=j+1;
+      while(end<xs.length-1&&!separators[i][end-1]) end++;
+      return end;
+    };
     const rows=ys.slice(0,-1).map((y,i)=>{
-      const row=[], rowSpans=[], rowAligns=[];
+      const row=[], rowSpans=[], rowAligns=[], rowConfidence=[], rowCells=[];
       for(let j=0;j<xs.length-1;){
-        const x=xs[j];
-        let end=j+1;
-        while(end<xs.length-1 && !separators[i][end-1]) end++;
-        const cell={x,y,w:xs[end]-x,h:ys[i+1]-y};
+        if (covered[i].has(j)) {j++; continue;}
+        const x=xs[j], end=spanEnd(i,j);
+        let bottom=i+1;
+        while(horizontal && bottom<ys.length-1 &&
+          horizontal[bottom].slice(j,end).every(segment=>!segment) &&
+          (j===0 || separators[bottom][j-1]) && spanEnd(bottom,j)===end &&
+          !covered[bottom].has(j)){
+          for(let column=j;column<end;column++) covered[bottom].add(column);
+          bottom++;
+        }
+        const cell={x,y,w:xs[end]-x,h:ys[bottom]-y};
+        if(tablesOnly) rowCells.push({...cell,column:j,rowspan:bottom-i});
         const assigned=[...unmatched].filter(w=>inside(w,cell));
         assigned.forEach(w=>unmatched.delete(w));
+        if (tablesOnly) {
+          const scores=assigned.map(word=>word.confidence).filter(Number.isFinite);
+          rowConfidence.push({
+            score:scores.length ? Math.min(...scores) : null,
+            uncertain:!assigned.length || scores.some(score=>score<80) || assigned.some(word=>word.text.includes('�')),
+          });
+        }
         row.push(lines(assigned).map(join).join('\n'));
         rowSpans.push(end-j);
         const left=Math.min(...assigned.map(w=>w.x))-x;
@@ -192,12 +250,14 @@ export function reconstruct(words, grids, regions, pageWidth) {
       }
       spans.push(rowSpans);
       aligns.push(rowAligns);
+      if(tablesOnly){confidence.push(rowConfidence); cells.push(rowCells);}
       return row;
     });
     const heights=ys.slice(0,-1).map((y,i)=>ys[i+1]-y);
     const sizes=available.filter(word=>inside(word,rect)).map(word=>word.h).sort((a,b)=>a-b);
-    blocks.push({...rect,type:'table',rows,spans,aligns,heights,textSize:sizes[Math.floor(sizes.length/2)],columns:xs.slice(0,-1).map((x,i)=>(xs[i+1]-x)/rect.w)});
+    blocks.push({...rect,type:'table',rows,spans,...(tablesOnly ? {confidence,cells} : {}),aligns,heights,textSize:sizes[Math.floor(sizes.length/2)],columns:xs.slice(0,-1).map((x,i)=>(xs[i+1]-x)/rect.w)});
   }
+  if(tablesOnly) return blocks;
   for (const row of lines([...unmatched])) {
     const x=row[0].x, y=Math.min(...row.map(w=>w.y)), h=Math.max(...row.map(w=>w.h));
     const width=row.at(-1).x+row.at(-1).w-x;

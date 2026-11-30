@@ -1,0 +1,32 @@
+#preview { overflow: auto; }
+#preview .maxngo-docx-wrapper { min-width: max-content; }
+#preview a { pointer-events: none; }
+.source-scroll { max-height: 75vh; overflow: auto; }
+.review-table { min-width: 100%; border-collapse: collapse; }
+.review-table td { padding: .3rem; border: 1px solid var(--border); }
+.review-table input { min-width: 8rem; width: 100%; }
+.review-table label { font-size: .8rem; }
+@media print {
+  html, body, main { margin: 0; padding: 0; max-width: none; background: white; }
+  .screen { display: none !important; }
+  #preview { overflow: visible; padding: 0; }
+  #preview .maxngo-docx-wrapper { display: block; background: white; padding: 0; min-width: 0; }
+  #preview .maxngo-docx-wrapper > section { margin: 0; box-shadow: none; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #preview .maxngo-docx-wrapper > section:last-child { break-after: auto; }
+}
+#preview .word-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 85%;
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  pointer-events: none;
+  z-index: 0;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.review-table textarea { min-width: 8rem; width: 100%; font: inherit; }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nhận diện bảng PDF, đối chiếu với trang gốc và xuất Excel có thể chỉnh sửa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://maxngo.io.vn/tools/pdf-to-excel/ http://127.0.0.1:*/tools/pdf-to-excel/ http://localhost:*/tools/pdf-to-excel/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src blob: data:; font-src blob: data:; worker-src https://maxngo.io.vn/tools/pdf-to-excel/ http://127.0.0.1:*/tools/pdf-to-excel/ http://localhost:*/tools/pdf-to-excel/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/; connect-src https://maxngo.io.vn/tools/pdf-to-excel/ http://127.0.0.1:*/tools/pdf-to-excel/ http://localhost:*/tools/pdf-to-excel/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>PDF to Excel MaxNgo</title>
+<link rel="canonical" href="https://maxngo.io.vn/tools/pdf-to-excel/">
+<link rel="stylesheet" href="../pdf-to-word/style.css">
+<link rel="stylesheet" href="../pdf-tools/tools.css">
+<script defer src="../pdf-tools/vendor/jszip.min.js"></script>
+
+<script type="module" src="app.mjs"></script>
+</head>
+<body><main>
+<div class="screen">
+<nav aria-label="Công cụ PDF">
+<a href="../../cong-cu-marketing/">Công cụ Marketing</a> /
+<a href="../pdf-to-word/">PDF to Word MaxNgo</a> /
+<a href="../word-to-pdf/">Word to PDF MaxNgo</a>
+</nav>
+<header><h1>PDF to Excel MaxNgo</h1><p>Nhận diện bảng PDF, đối chiếu với trang gốc và xuất Excel có thể chỉnh sửa. Tệp được xử lý trên thiết bị.</p></header>
+<section class="options">
+<label for="file">Tệp PDF<small>Hỗ trợ PDF tối đa 50 MB, 40 trang mỗi lượt. Ưu tiên bảng có đường kẻ rõ. Xác nhận kiểu dữ liệu ở từng ô cần chuyển thành số, phần trăm hoặc ngày.</small></label>
+<input id="file" type="file" accept=".pdf,application/pdf">
+<fieldset id="settings" disabled><div class="actions"><button id="convert">Nhận diện bảng</button><button id="cancel" hidden>Hủy</button><button id="export" hidden>Tạo XLSX</button><a id="download" hidden>Tải XLSX</a></div></fieldset>
+<p id="status" role="status">Chọn một tệp để bắt đầu.</p>
+</section>
+</div>
+<section id="compare" hidden aria-label="Đối chiếu bảng">
+<div class="toolbar"><label>Bảng <select id="tables"></select></label><a id="sourcePdf" target="_blank" rel="noopener">Mở PDF gốc</a></div>
+<div class="comparison"><section><h2>Trang gốc</h2><div class="source-scroll"><canvas id="original"></canvas></div></section>
+<section><h2>Ô có thể chỉnh sửa</h2><p id="tableStatus"></p><div id="cells" class="table-editor"></div></section></div>
+</section>
+</main></body>
+</html>
