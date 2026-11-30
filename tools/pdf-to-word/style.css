@@ -24,3 +24,21 @@ h2{font-size:1rem;margin:.4rem 0 .65rem}h2 span{font-weight:400;color:#475678}.c
 .edit-spot:hover,.edit-spot:focus-visible,.edit-spot.active{background:#769aff38;border-color:#335cbb}
 #source.selecting .edit-spot{pointer-events:none}
 .table-controls{margin:.5rem 0}.table-controls button{font-size:.85rem}
+#source,.document-page{aspect-ratio:var(--page-ratio, 3 / 4)}
+#source canvas{height:100%}
+.document-page{padding:0;container-type:inline-size}
+.document-page.empty-page{display:grid;place-content:center;padding:1rem;color:#475678;text-align:center}
+.document-page .positioned{position:absolute;margin:0}
+.document-page>textarea.positioned,.document-page td textarea{
+ min-height:0;padding:0;border:1px solid transparent;border-radius:0;background:transparent;resize:none;
+ line-height:1.05;color:inherit;scrollbar-width:none
+}
+.document-page textarea.warning{color:#91371b}
+.document-page textarea:hover,.document-page textarea:focus-visible{border-color:#769aff;background:#edf4ff;z-index:2;outline-offset:-1px}
+.document-page .table-editor{overflow:hidden}
+.document-page .table-editor table{height:100%;font:inherit}
+.document-page .table-editor td{position:relative;padding:0;vertical-align:middle}
+.document-page .table-editor textarea{position:absolute;inset:0;width:100%;height:100%;font:inherit}
+.document-page .positioned img,.full-page-image{width:100%;height:100%;object-fit:fill}
+.document-page figure{pointer-events:none}
+#resultDetails{font-size:.9rem;color:#475678}

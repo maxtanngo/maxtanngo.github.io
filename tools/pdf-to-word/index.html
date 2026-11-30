@@ -45,9 +45,10 @@
 <label>Trái <input id="left" type="number" min="0" max="100" value="0"></label><label>Trên <input id="top" type="number" min="0" max="100" value="0"></label><label>Rộng <input id="width" type="number" min="1" max="100" value="50"></label><label>Cao <input id="height" type="number" min="1" max="100" value="20"></label><button id="add">Thêm vùng</button>
 </div></details>
 <ol id="regions" aria-label="Vùng đã chọn"></ol>
+<label class="check" id="listOption" hidden><input type="checkbox" id="listView"> Hiện danh sách để sửa chữ dài</label>
 <div class="comparison">
 <section><h2>PDF gốc <span id="type"></span></h2><div id="source"><canvas id="original" aria-label="Ảnh trang PDF"></canvas></div></section>
-<section><h2>Nội dung xuất</h2><div id="result" class="paper">Bấm Phân tích tài liệu để xem và sửa nội dung trước khi xuất.</div></section>
+<section><h2>Nội dung xuất</h2><div id="result" class="paper">Bấm Phân tích tài liệu để xem và sửa nội dung trước khi xuất.</div><div id="resultDetails"></div></section>
 </div>
 </section>
 </main>

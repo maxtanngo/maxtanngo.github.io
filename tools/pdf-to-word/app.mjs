@@ -34,6 +34,21 @@ function refreshResult() {
   previewUrls=[];
   const result=results.get(current);
   ui.result.replaceChildren();
+  ui.resultDetails.replaceChildren();
+  ui.listOption.hidden=!result||!!result.pageImage;
+  const aligned=!ui.listView.checked||!!result?.pageImage;
+  ui.result.classList.toggle('document-page',aligned);
+  ui.result.classList.toggle('empty-page',!result);
+  const place=(el,block)=>{
+    if(!aligned) return;
+    const x=Math.max(0,Math.min(result.width,block.x));
+    const y=Math.max(0,Math.min(result.height,block.y));
+    el.classList.add('positioned');
+    el.style.left=100*x/result.width+'%';
+    el.style.top=100*y/result.height+'%';
+    el.style.width=100*Math.max(0,Math.min(result.width-x,block.width||block.w))/result.width+'%';
+    el.style.height=100*Math.max(0,Math.min(result.height-y,block.h))/result.height+'%';
+  };
   ui.source.querySelectorAll('.edit-spot').forEach(el=>el.remove());
   if(!result) {
     ui.result.textContent='Bấm Phân tích tài liệu để xem và sửa nội dung trước khi xuất.';
@@ -43,7 +58,7 @@ function refreshResult() {
     const list=node('ul');
     list.className='warnings warning';
     result.warnings.forEach(w=>list.append(node('li',w)));
-    ui.result.append(list);
+    ui.resultDetails.append(list);
   }
   const image=(bytes,type,alt)=>{
     const img=node('img');
@@ -54,7 +69,9 @@ function refreshResult() {
     return img;
   };
   if(result.pageImage) {
-    ui.result.append(image(result.pageImage,'image/png','Trang Word toàn khổ'));
+    const full=image(result.pageImage,'image/png','Trang Word toàn khổ');
+    full.className='full-page-image';
+    ui.result.append(full);
     return;
   }
   const editor=(value,label,onChange,rows=1)=>{
@@ -70,9 +87,6 @@ function refreshResult() {
     });
     return input;
   };
-  if(result.blocks.some(block=>block.type==='text'||block.type==='table')) {
-    ui.result.append(node('p','Sửa trực tiếp trong các ô bên dưới. Cả Word và PDF sẽ dùng nội dung đã sửa.'));
-  }
   const spot=(block,input)=>{
     const marker=node('button');
     marker.className='edit-spot';
@@ -163,7 +177,8 @@ function refreshResult() {
       split.addEventListener('click',()=>adjust(false));
       for(const [r,row] of block.rows.entries()) {
         const tr=node('tr');
-        tr.style.height=Math.min(130,block.heights[r]*4/3)+'px';
+        tr.style.height=aligned?(100*block.heights[r]/block.heights.reduce((a,b)=>a+b,0))+'%':
+          Math.min(130,block.heights[r]*4/3)+'px';
         row.forEach((cell,c)=>{
           const td=node('td');
           td.colSpan=block.spans[r][c];
@@ -186,24 +201,37 @@ function refreshResult() {
       table.append(body);
       const frame=node('div');
       frame.className='table-editor';
-      if(block.columns.length>4) table.className='wide-table';
+      if(!aligned&&block.columns.length>4) table.className='wide-table';
       frame.tabIndex=0;
       frame.setAttribute('role','region');
       frame.setAttribute('aria-label','Bảng chỉnh sửa '+(i+1));
       frame.append(table);
-      ui.result.append(actions,frame);
+      if(aligned){
+        place(frame,{...block,h:block.heights.reduce((a,b)=>a+b,0)});
+        frame.style.fontSize=100*(block.textSize||10)/result.width+'cqw';
+      }
+      ui.resultDetails.append(actions);
+      ui.result.append(frame);
       const first=table.querySelector('textarea');
       if(first) spot(block,first);
     } else if(block.type==='image') {
       const figure=node('figure');
-      figure.append(image(block.data,'image/png',kinds[block.kind]),node('figcaption',kinds[block.kind]));
-      if(block.transcription) figure.append(node('p','Chữ viết tay · cần kiểm tra: '+block.transcription));
+      figure.append(image(block.data,'image/png',kinds[block.kind]));
+      if(!aligned) figure.append(node('figcaption',kinds[block.kind]));
+      place(figure,block);
+      if(block.transcription) (aligned?ui.resultDetails:figure).append(node('p','Chữ viết tay · cần kiểm tra: '+block.transcription));
       ui.result.append(figure);
     } else {
       const input=editor(block.text,`Dòng văn bản ${i+1}`,value=>{block.text=value;block.uncertain=value.includes('�');},block.text.length>95?2:1);
       input.classList.toggle('center',block.align==='center');
       input.classList.toggle('strong',block.bold);
       input.classList.toggle('warning',block.uncertain);
+      const extra=Math.max(2,block.h*.13);
+      place(input,{...block,width:block.width+extra,h:block.h*1.22});
+      if(aligned){
+        input.style.fontSize=100*block.h/result.width+'cqw';
+        input.wrap='off';
+      }
       ui.result.append(input);
       spot(block,input);
     }
@@ -211,7 +239,7 @@ function refreshResult() {
   if(result.original) {
     const details=node('details');
     details.append(node('summary','Ảnh đối chiếu đính kèm trong Word'),image(result.original,'image/jpeg','Ảnh đối chiếu'));
-    ui.result.append(details);
+    ui.resultDetails.append(details);
   }
 }
 function invalidated() {
@@ -277,6 +305,7 @@ async function showPage(pageNumber) {
     ui.original.replaceWith(canvas);
     ui.original.width=ui.original.height=0;
     ui.original=canvas;
+    ui.compare.style.setProperty('--page-ratio',vp.width+' / '+vp.height);
     ui.type.textContent=types[type];
     ui.select.disabled=!!running;
     ui.add.disabled=!!running;
@@ -515,6 +544,7 @@ ui.editPage.addEventListener('click',()=>{
   void convert();
 });
 ui.keepPages.addEventListener('change',clearDownload);
+ui.listView.addEventListener('change',refreshResult);
 ui.word.addEventListener('click',()=>void exportDocument('docx'));
 ui.pdf.addEventListener('click',()=>void exportDocument('pdf'));
 ui.file.addEventListener('change',()=>void load(ui.file.files[0]));
