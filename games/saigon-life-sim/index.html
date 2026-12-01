@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SÀI GÒN LIFE SIM 3D — Mô Phỏng Xã Hội Thực Tế TP. Hồ Chí Minh</title>
+  <link rel="canonical" href="https://maxngo.io.vn/games/saigon-life-sim/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Thư viện đồ họa 3D Three.js WebGL (Kèm Fallback 3D nội bộ nếu mất mạng) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. THANH TOP HUD TINH GỌN 1 DÒNG (CHỈ SỐ SINH TỒN, TIỀN MẶT, NGÂN HÀNG, GIỜ SÀI GÒN)
+       ========================================================= -->
+  <header class="saigon-top-hud">
+    <div class="hud-profile-box">
+      <div class="hud-avatar-circle" id="hudPlayerAvatar">👨</div>
+      <div class="hud-profile-text">
+        <h2>
+          <span id="hudPlayerName">Minh Sài Gòn (Nam, 24t)</span>
+        </h2>
+        <div class="hud-sub-meta">
+          <span class="hud-career-badge" id="hudPlayerCareer">🛵 Tài Xế Mới Chạy</span>
+          <span class="hud-location-line" id="hudDistrict">📍 Phố Đi Bộ Nguyễn Huệ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-finance-group">
+      <div class="hud-stat-pill cash" title="Tiền mặt trong ví">
+        <span class="label">💵 Ví:</span>
+        <span class="value" id="hudCash">250.000 đ</span>
+      </div>
+      <div class="hud-stat-pill bank" title="Tiết kiệm ngân hàng (+5%/ngày)">
+        <span class="label">🏦 Bank:</span>
+        <span class="value" id="hudBank">0 đ</span>
+      </div>
+      <div class="hud-stat-pill rep" title="Điểm uy tín xã hội">
+        <span class="label">🌟 Uy tín:</span>
+        <span class="value" id="hudReputation">15 điểm</span>
+      </div>
+      <div class="hud-stat-pill time" title="Thời tiết & Giờ Sài Gòn">
+        <span class="label" id="hudWeather">☀️ Nắng đẹp</span>
+        <span class="value" id="hudClock">Ngày 1 • 19:00</span>
+      </div>
+    </div>
+
+    <div class="hud-bars-group">
+      <div class="hud-bar-item" title="Sức khỏe">
+        <div class="hud-bar-label"><span>❤️ SK</span><span id="valHealth">95%</span></div>
+        <div class="hud-bar-track"><div class="hud-bar-fill health" id="barHealth" style="width:95%"></div></div>
+      </div>
+      <div class="hud-bar-item" title="Năng lượng">
+        <div class="hud-bar-label"><span>⚡ NL</span><span id="valEnergy">95%</span></div>
+        <div class="hud-bar-track"><div class="hud-bar-fill energy" id="barEnergy" style="width:95%"></div></div>
+      </div>
+      <div class="hud-bar-item" title="Độ no bụng">
+        <div class="hud-bar-label"><span>🍛 No</span><span id="valHunger">85%</span></div>
+        <div class="hud-bar-track"><div class="hud-bar-fill hunger" id="barHunger" style="width:85%"></div></div>
+      </div>
+      <div class="hud-bar-item" title="Độ Chill / Tinh thần">
+        <div class="hud-bar-label"><span>😊 Chill</span><span id="valMood">88%</span></div>
+        <div class="hud-bar-track"><div class="hud-bar-fill mood" id="barMood" style="width:88%"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-quick-actions">
+      <button class="btn-hud-action work-cta" id="btnQuickWorkHeader" title="Vào ca làm việc kiếm tiền">💼 Vào Ca</button>
+      <button class="btn-hud-action" id="btnQuickGoodDeedHeader" style="background:linear-gradient(135deg,#e11d48,#f43f5e); border-color:#fda4af;" title="Làm nhiệm vụ việc tốt giúp người dân qua đường, phụ việc để nhận tiền thưởng & Uy tín">💖 Việc Tốt</button>
+      <button class="btn-hud-action" id="btnQuickGeneralStoreHeader" style="background:linear-gradient(135deg,#4f46e5,#7c3aed); border-color:#c4b5fd;" title="Mở Cửa Hàng Tổng Hợp mua Trang phục đa phong cách, Đồ dùng cá nhân & Đồ gia dụng nhà cửa">🛍️ Hàng Tổng Hợp</button>
+      <button class="btn-hud-action rest-cta" id="btnQuickRest" title="Về phòng riêng nghỉ ngơi">🏠 Về Phòng</button>
+      <button class="btn-hud-action" id="btnManualSaveHeader" style="border-color:#34d399; color:#a7f3d0;" title="Lưu tiến trình thủ công ngay lập tức (kèm tự động tạo bản sao lưu dự phòng)">💾 Lưu</button>
+      <button class="btn-hud-action" id="btnToggleBGM" title="Bật/Tắt nhạc nền Lo-fi Sài Gòn">🎵 Nhạc: Tắt</button>
+      <button class="btn-hud-action" id="btnToggleAudio" title="Bật/Tắt hiệu ứng âm thanh">🔊 Âm: Bật</button>
+      <button class="btn-hud-action" id="btnNewCharacter" title="Tạo lại ngoại hình & nghề nghiệp nhân vật 3D">🧑 Đổi NV</button>
+      <button class="btn-hud-action" id="btnToggleHudBars" title="Thu gọn hoặc hiện lại các thanh chỉ số">🔽 Gọn</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. THANH ĐIỀU HƯỚNG CÁC KHU VỰC CHỨC NĂNG CHÍNH (TINH GỌN)
+       ========================================================= -->
+  <nav class="saigon-nav-bar">
+    <div class="nav-tabs-left">
+      <button class="nav-tab-btn active" data-tab="tabDowntown">
+        🏙️ Thế Giới 3D
+      </button>
+      <button class="nav-tab-btn" data-tab="tabCareer">
+        💼 Sự Nghiệp (11 Nghề)
+      </button>
+      <button class="nav-tab-btn" data-tab="tabServices">
+        🍹 Dịch Vụ Sài Gòn
+      </button>
+      <button class="nav-tab-btn" data-tab="tabAssets">
+        🏰 Tài Sản & Bank
+      </button>
+      <button class="nav-tab-btn" data-tab="tabArchitecture">
+        📐 Kiến Trúc Code
+      </button>
+    </div>
+    <div class="nav-right-tools">
+      <div class="subpanel-toggle-strip">
+        <button type="button" class="btn-subpanel-toggle" data-collapse-target="venueSwitcherCollapsible" data-label="Địa Điểm 3D">
+          🔼 Hiện Địa Điểm 3D
+        </button>
+        <button type="button" class="btn-subpanel-toggle" data-collapse-target="crowdListCollapsible" data-label="Cư Dân 3D">
+          🔼 Hiện Cư Dân 3D
+        </button>
+        <button type="button" class="btn-subpanel-toggle active" id="btnToggleRightPanel">
+          💬 Ẩn Chat & Bản Đồ
+        </button>
+      </div>
+      <div class="online-status-pill" id="onlinePlayersCount">
+        🟢 Trực tuyến 3D
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       3. NỘI DUNG CHÍNH (MÀN HÌNH CỐ ĐỊNH, CÁC TAB CUỘN MƯỢT MÀ)
+       ========================================================= -->
+  <main class="saigon-main-container">
+
+    <!-- TAB 1: KHÔNG GIAN 3D SÀI GÒN, MÔ PHỎNG NƠI ĐẾN & TRÒ CHUYỆN ĐÁM ĐÔNG -->
+    <section class="tab-panel active" id="tabDowntown">
+      <div class="downtown-layout-grid" id="downtownMainGrid">
+        <!-- Cột Trái: Khung 3D Tương Tác Trực Quan Nơi Đến & Đám Đông Người 3D Đa Hướng -->
+        <div class="panel-card compact-3d-card">
+          <div class="scene-header compact-scene-header" style="display:none;">
+            <h3 id="sceneDistrictTitle" style="margin:0;">🏙️ Mô Phỏng 3D: Phố Đi Bộ Nguyễn Huệ</h3>
+            <span class="scene-vibe-tag" id="sceneDistrictVibe">Mô phỏng 3D Thời gian thực</span>
+            <p class="scene-desc" id="sceneDistrictDesc" style="display:none;"></p>
+          </div>
+
+          <!-- [TAB PHỤ 1 - CÓ BẬT/ẨN, MẶC ĐỊNH THU GỌN] Thanh Chuyển Đổi Nhanh Không Gian Mô Phỏng 3D Thực Tế -->
+          <div id="venueSwitcherCollapsible" class="collapsible-subpanel is-collapsed">
+            <div class="venue-3d-switcher-bar">
+              <button class="btn-3d-scene-switch active" data-venue="district_street" data-district="nguyen_hue" data-label="Phố Đi Bộ Nguyễn Huệ & UBND TP.HCM (Quận 1)">
+                ⛲ Phố Nguyễn Huệ
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="landmark_binh_thanh" data-label="Khuôn Viên Tòa Tháp Vinhomes Landmark 81 (461.2m)">
+                🏙️ Landmark 81
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="cong_vien_tao_dan" data-label="Công Viên Tao Đàn & Đền Tháp Chăm (Không Gian Xanh)">
+                🌳 Công Viên Tao Đàn
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="nha_tho_duc_ba" data-label="Nhà Thờ Đức Bà & Đường Sách Sài Gòn (Quận 1)">
+                ⛪ Nhà Thờ Đức Bà
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="ben_thanh" data-label="Chợ Bến Thành & Tháp Đồng Hồ Cửa Nam (Quận 1)">
+                🏛️ Chợ Bến Thành
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="bo_song_sai_gon" data-label="Bờ Sông Sài Gòn & Cầu Ba Son (Bến Bạch Đằng)">
+                🌊 Bờ Sông Sài Gòn
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="cau_anh_sao_q7" data-label="Cầu Ánh Sao 7 Màu & Hồ Bán Nguyệt (Quận 7)">
+                🌈 Cầu Ánh Sao Q.7
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="ho_con_rua" data-label="Vòng Xoay Hồ Con Rùa (Quận 3)">
+                🐢 Hồ Con Rùa
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="district_street" data-district="bui_vien" data-label="Phố Đi Bộ Bùi Viện Ban Đêm (Nhộn Nhịp)">
+                🍻 Phố Đêm Bùi Viện
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="venue_home" data-label="🏠 Phòng Ở Cá Nhân (Giường Ngủ, Sofa, TV, Bàn PC, Bếp, Tủ Lạnh)">
+                🏠 Phòng Của Tôi
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="venue_coffee" data-label="Quán Nước & Cà Phê Sài Gòn Thực Tế">
+                ☕ Quán Cà Phê
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="venue_food" data-label="Quán Ăn Cơm Tấm & Ốc Đêm Sài Gòn">
+                🍛 Quán Cơm Tấm / Ốc
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="venue_karaoke" data-label="Phòng Hát Karaoke VIP Sài Gòn">
+                🎤 Karaoke VIP
+              </button>
+              <button class="btn-3d-scene-switch" data-venue="venue_massage" data-label="Tiệm Massage Đá Nóng & Gội Đầu Dưỡng Sinh">
+                💆‍♀️ Massage & Spa
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh Nhiệm Vụ Mô Phỏng Công Việc Trực Quan Ngay Trên Bản Đồ 3D -->
+          <div class="visual-job-3d-banner" id="visualJob3DBanner"></div>
+
+          <!-- Thanh Tương Tác Tinh Gọn Khi Đang Ở BÊN TRONG Quán Nước / Nhà Hàng / Phòng Riêng 3D -->
+          <div class="inside-venue-control-dock" id="insideVenueControlDock"></div>
+
+          <!-- Thanh Gợi Ý Khi Đi Ngang Qua Quán Nước / Tạp Hóa / Quán Nhậu Trên Đường -->
+          <div class="nearby-shop-prompt-bar" id="nearbyShopPromptBar"></div>
+
+          <!-- KHUNG VIEWPORT 3D THẾ GIỚI SÀI GÒN CỐ ĐỊNH TRỰC QUAN -->
+          <div class="saigon-3d-viewport-wrap">
+            <div class="viewport-3d-hud-overlay">
+              <div class="vp-top-left-pills">
+                <div class="venue-3d-badge" id="current3DVenueBanner">
+                  📍 Phố Đi Bộ Nguyễn Huệ (Q.1)
+                </div>
+                <div class="venue-3d-badge traffic-hud-veh-green" id="trafficLightHudBadge">
+                  🚦 Xe: 🟢 XANH (30s) | 🚶 Chờ đèn
+                </div>
+                <div class="venue-3d-badge" id="hudWorldCoords" style="border-color:#10b981; color:#6ee7b7;">
+                  0m
+                </div>
+                <div class="venue-3d-badge" id="hudFpsBadge" style="display:none; border-color:#38bdf8; color:#7dd3fc;">
+                  ⚡ 60 FPS • HIGH
+                </div>
+              </div>
+              <div class="cam-3d-controls">
+                <button class="btn-cam-3d" id="btnToggleRide3D" style="border-color:#fbbf24; color:#fde047;" title="Chỉ hiện ở ngoài đường phố: Lên xe máy tự chạy chậm đều theo tín hiệu đèn giao thông khi không điều khiển">
+                  🛵 Lên Xe Dạo Phố
+                </button>
+                <button class="btn-cam-3d" id="btnToggleBegging3D" style="border-color:#f97316; color:#fed7aa;" title="Chỉ hiện ở ngoài đường phố: Ngồi ăn xin trên vỉa hè khi hết tiền, lâu lâu NPC đi qua sẽ cho vài đồng tiền lẻ">
+                  🥣 Ngồi Ăn Xin
+                </button>
+                <button class="btn-cam-3d" id="btnPedestrianSignal3D" title="Đổi tín hiệu đèn xin qua đường">
+                  🚦 Qua Đường
+                </button>
+                <button class="btn-cam-3d" id="btnStartVisualJob3D" style="background:linear-gradient(135deg,#059669,#10b981); border-color:#34d399;" title="Bắt đầu ca làm việc đúng ngành nghề trên bản đồ 3D">
+                  💼 Ca Làm 3D
+                </button>
+                <button class="btn-cam-3d" id="btnOpenGoodDeeds3D" style="background:linear-gradient(135deg,#e11d48,#f43f5e); border-color:#fda4af;" title="Giúp đỡ người khác làm việc, dẫn cụ già qua đường để được cộng tiền & Uy tín">
+                  💖 Việc Tốt
+                </button>
+                <button class="btn-cam-3d" id="btnOpenGeneralStore3D" style="background:linear-gradient(135deg,#4f46e5,#7c3aed); border-color:#c4b5fd;" title="Mở Cửa Hàng Tổng Hợp mua Trang phục đa phong cách, Đồ dùng cá nhân & Đồ gia dụng nhà cửa">
+                  🛍️ Hàng Tổng Hợp
+                </button>
+                <button class="btn-cam-3d" id="btnToggleLabels3D" title="Bật/Ẩn nhãn tên trên đầu các NPC">
+                  🏷️ Nhãn
+                </button>
+                <button class="btn-cam-3d" id="btnGraphicsQuality3D" title="Chuyển đổi 3 mức đồ họa 3D: Low (Thấp) / Medium (Vừa) / High (Cao)">
+                  ⚙️ Đồ họa: High
+                </button>
+                <button class="btn-cam-3d" id="btnToggleFps3D" title="Bật/Tắt hiển thị thông số tốc độ khung hình FPS thời gian thực">
+                  ⚡ FPS
+                </button>
+                <button class="btn-cam-3d" id="btnToggleExpandViewport3D" title="Mở rộng toàn màn hình 3D">
+                  ⛶
+                </button>
+                <button class="btn-cam-3d" id="btnCamRotateLeft" title="Xoay camera sang trái">⟲</button>
+                <button class="btn-cam-3d" id="btnCamZoomToggle" title="Phóng to / Thu nhỏ góc nhìn">🔍</button>
+                <button class="btn-cam-3d" id="btnCamRotateRight" title="Xoay camera sang phải">⟳</button>
+              </div>
+            </div>
+
+            <div id="saigon3DViewport">
+              <div id="saigon3DLabels"></div>
+            </div>
+          </div>
+
+          <div class="canvas-hint-bar">
+            <span>🎮 Di chuyển: <strong>W, A, S, D</strong> hoặc <strong>Nhấp chuột lên mặt đất 3D</strong> • Trong quán nhấp vào <strong>Ghế ngồi</strong> hoặc <strong>Nhân viên phục vụ</strong> để chọn món!</span>
+          </div>
+
+          <!-- [TAB PHỤ 2 - CÓ BẬT/ẨN, MẶC ĐỊNH THU GỌN] Danh Sách Cư Dân 3D -->
+          <div id="crowdListCollapsible" class="collapsible-subpanel is-collapsed">
+            <div class="subpanel-head-bar">
+              <h4 class="section-subtitle" style="margin:0;">👥 Danh Sách Cư Dân 3D Đang Hoạt Động</h4>
+              <button type="button" class="btn-subpanel-inline" data-collapse-target="crowdListCollapsible" data-label="Cư Dân 3D">🔽 Ẩn</button>
+            </div>
+            <div class="people-crowd-list" id="districtPeopleList" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- Cột Phải: Kênh Chat Trực Tuyến Cộng Đồng & Bản Đồ Di Chuyển Khu Vực (Có Bật/Ẩn Từng Phần) -->
+        <div class="panel-card" id="downtownRightCol">
+          <div class="subpanel-head-bar">
+            <h3 style="margin: 0; font-size:0.98rem;">💬 Trò Chuyện "Sài Gòn Tám Chuyện"</h3>
+            <button type="button" class="btn-subpanel-inline" data-collapse-target="chatBoxCollapsible" data-label="Kênh Trò Chuyện">🔽 Thu gọn</button>
+          </div>
+
+          <div id="chatBoxCollapsible" class="collapsible-subpanel" style="margin-top:8px;">
+            <div class="chat-box-container">
+              <div class="chat-feed-area" id="saigonChatFeed"></div>
+              <div class="quick-chat-chips">
+                <button class="quick-chat-chip" data-msg="Chào anh em Sài Gòn! Mình vừa vào Quán Cà Phê 3D, có ai qua ngồi uống bạc xỉu chung không?">☕ Rủ vào Quán Nước 3D</button>
+                <button class="quick-chat-chip" data-msg="Phố đi bộ Bùi Viện đêm nay nhạc DJ cực cháy, ra quẩy thôi mọi người ơi!">🍻 Rủ ra Phố Đêm Bùi Viện</button>
+                <button class="quick-chat-chip" data-msg="Vừa hoàn thành ca làm việc, tối nay lập hội vào Phòng Karaoke VIP hát xả stress đi!">🎤 Rủ đi hát Karaoke</button>
+                <button class="quick-chat-chip" data-msg="Ở Quận 1 có tiệm massage đá nóng hay gội đầu dưỡng sinh nào êm nhất vậy bà con?">💆‍♀️ Hỏi chỗ Massage êm</button>
+              </div>
+              <div class="chat-input-bar">
+                <input type="text" id="publicChatInput" placeholder="Nhập nội dung trò chuyện cùng mọi người..." />
+                <button id="btnSendPublicChat">Gửi</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="subpanel-head-bar" style="margin-top:14px;">
+            <h4 class="section-subtitle" style="margin:0;">🗺️ Bản Đồ Các Khu Vực Sài Gòn</h4>
+            <button type="button" class="btn-subpanel-inline" data-collapse-target="districtsMapCollapsible" data-label="Bản Đồ Khu Vực">🔽 Thu gọn</button>
+          </div>
+          <div id="districtsMapCollapsible" class="collapsible-subpanel" style="margin-top:8px;">
+            <div class="districts-grid" id="saigonDistrictsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ĐI LÀM KIẾM TIỀN & LỘ TRÌNH THĂNG TIẾN 11 NGÀNH NGHỀ -->
+    <section class="tab-panel" id="tabCareer">
+      <div class="panel-card">
+        <div id="currentCareerDashboard"></div>
+
+        <div class="subpanel-head-bar" style="margin-top:16px;">
+          <h4 class="section-subtitle" style="margin:0;">🔄 Trung Tâm Chuyển Đổi 11 Ngành Nghề Sài Gòn (Bao Gồm Nghề Tự Do)</h4>
+          <button type="button" class="btn-subpanel-inline" data-collapse-target="careerSwitchCollapsible" data-label="Danh Sách 11 Ngành Nghề">🔽 Thu gọn</button>
+        </div>
+        <div id="careerSwitchCollapsible" class="collapsible-subpanel" style="margin-top:10px;">
+          <p class="scene-desc">
+            Khi chuyển sang ngành nghề mới, mô hình Nhân vật 3D của bạn sẽ tự động khoác lên bộ đồng phục đặc trưng của ngành nghề đó!
+          </p>
+          <div class="careers-switch-grid" id="allCareersSwitchGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HỆ THỐNG DỊCH VỤ CÁ NHÂN TP. SÀI GÒN (TỰ ĐỘNG MÔ PHỎNG 3D NƠI ĐẾN) -->
+    <section class="tab-panel" id="tabServices">
+      <div class="panel-card">
+        <div class="subpanel-head-bar">
+          <div>
+            <h3 style="margin:0;">🍹 Thiên Đường Dịch Vụ Cá Nhân TP. Sài Gòn (Mô Phỏng 3D Nơi Đến)</h3>
+          </div>
+          <button type="button" class="btn-subpanel-inline" data-collapse-target="servicesListCollapsible" data-label="Danh Sách Dịch Vụ">🔽 Thu gọn</button>
+        </div>
+
+        <div id="servicesListCollapsible" class="collapsible-subpanel" style="margin-top:10px;">
+          <div class="service-category-tabs" id="serviceCategoryTabs"></div>
+          <div class="services-grid" id="saigonServicesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NHÀ CỬA, PHƯƠNG TIỆN, NGÂN HÀNG & NHẬT KÝ CUỘC SỐNG -->
+    <section class="tab-panel" id="tabAssets">
+      <div class="panel-card">
+        <div class="bank-banner-card">
+          <div>
+            <h3>🏦 Ngân Hàng & Ví Sinh Lời Sài Gòn (Lãi kép +5% mỗi ngày)</h3>
+            <p class="scene-desc" style="margin-bottom:0">
+              Tiền mặt hiện có: <strong id="cashBalanceDisplay" style="color:#34d399">250.000 đ</strong> •
+              Số dư tiết kiệm: <strong id="bankBalanceDisplay" style="color:#38bdf8">0 đ</strong>
+            </p>
+          </div>
+          <div class="bank-actions-row">
+            <button class="btn-bank-op" id="btnDeposit100k">📥 Gửi 100.000đ</button>
+            <button class="btn-bank-op" id="btnDepositAll">📥 Gửi Toàn Bộ Tiền Mặt</button>
+            <button class="btn-bank-op" id="btnWithdraw100k">📤 Rút 100.000đ</button>
+            <button class="btn-bank-op" id="btnWithdrawAll">📤 Rút Toàn Bộ Về Ví</button>
+          </div>
+        </div>
+
+        <div class="subpanel-head-bar" style="margin-top:14px;">
+          <h4 class="section-subtitle" style="margin:0;">🛵 Phương Tiện Đi Lại (Tăng Hệ Số Thu Nhập & Giảm Mệt Mỏi)</h4>
+          <button type="button" class="btn-subpanel-inline" data-collapse-target="vehicleAssetsCollapsible" data-label="Phương Tiện Đi Lại">🔽 Thu gọn</button>
+        </div>
+        <div id="vehicleAssetsCollapsible" class="collapsible-subpanel" style="margin-top:8px;">
+          <div class="assets-grid" id="vehicleAssetsGrid"></div>
+        </div>
+
+        <div class="subpanel-head-bar" style="margin-top:14px;">
+          <h4 class="section-subtitle" style="margin:0;">🏠 Bất Động Sản & Nơi Ở Tại Sài Gòn</h4>
+          <button type="button" class="btn-subpanel-inline" data-collapse-target="housingAssetsCollapsible" data-label="Bất Động Sản">🔽 Thu gọn</button>
+        </div>
+        <div id="housingAssetsCollapsible" class="collapsible-subpanel" style="margin-top:8px;">
+          <div class="assets-grid" id="housingAssetsGrid"></div>
+        </div>
+
+        <div class="subpanel-head-bar" style="margin-top:14px;">
+          <h4 class="section-subtitle" style="margin:0;">📜 Nhật Ký Hành Trình Lập Nghiệp Tại Sài Gòn</h4>
+          <button type="button" class="btn-subpanel-inline" data-collapse-target="lifeLogsCollapsible" data-label="Nhật Ký Hành Trình">🔽 Thu gọn</button>
+        </div>
+        <div id="lifeLogsCollapsible" class="collapsible-subpanel" style="margin-top:8px;">
+          <div class="life-logs-box" id="saigonLifeLogs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SƠ ĐỒ KIẾN TRÚC & TÁCH LUỒNG CODE LOGIC DỄ MỞ RỘNG -->
+    <section class="tab-panel" id="tabArchitecture">
+      <div class="panel-card">
+        <div class="subpanel-head-bar">
+          <h3 style="margin:0;">📐 Sơ Đồ Kiến Trúc & Luồng Code Logic (Modular Clean Architecture)</h3>
+          <button type="button" class="btn-subpanel-inline" data-collapse-target="archContentCollapsible" data-label="Sơ Đồ Kiến Trúc">🔽 Thu gọn</button>
+        </div>
+        <div id="archContentCollapsible" class="collapsible-subpanel" style="margin-top:10px;">
+        <p class="scene-desc">
+          Toàn bộ mã nguồn đã được tách thành các tầng độc lập giao tiếp qua <strong>Event Bus (`window.saigonBus`)</strong> và <strong>State Store (`window.saigonStore`)</strong> giúp bạn chỉnh sửa hoặc thêm Ngành nghề, Địa điểm 3D, Dịch vụ hay NPC mới cực kỳ dễ dàng.
+        </p>
+
+        <div class="arch-flow-schema">[GIAO DIỆN NGƯỜI DÙNG (index.html)]
+       │
+       ├──► (1) Chọn Giới tính, Độ tuổi, Nghề ──► [StateStore: js/core/state-store.js]
+       │                                                   │
+       │                                     Phát sự kiện 'CHARACTER:PROFILE_CHANGED'
+       │                                                   ▼
+       │                                     [HumanBuilder3D: js/engine3d/human-builder-3d.js]
+       │                                     (Dựng khớp xương người 3D theo Nam/Nữ, Tuổi & Áo nghề)
+       │
+       ├──► (2) Chọn Nơi Đến / Dùng Dịch Vụ ────► [StateStore.set3DVenueScene()]
+       │        (Quán nước, Bùi Viện, Karaoke...)          │
+       │                                     Phát sự kiện 'SCENE:CHANGE_3D'
+       │                                                   ▼
+       │                                     [EnvironmentBuilder3D: js/engine3d/environment-builder-3d.js]
+       │                                     (Dựng trực quan Quán Cà phê, Phố đêm Bùi Viện, Phòng Karaoke...)
+       │                                                   +
+       │                                     [WorldRenderer3D: js/engine3d/world-renderer-3D.js]
+       │                                     (Điều khiển AI Đám đông NPC 3D đi lại đa hướng 360 độ)
+       │
+       └──► (3) Đi Làm / Chat Cộng Đồng ────────► [Minigames: js/minigames.js] & [Social: js/social.js]</div>
+
+        <div class="arch-diagram-grid">
+          <div class="arch-layer-card">
+            <span class="arch-file-tag">js/core/event-bus.js</span>
+            <span class="arch-file-tag">js/core/state-store.js</span>
+            <h4>1. Tầng Lõi, Bảo Mật & Lưu Trữ (MaxNgo Core v3.2.0)</h4>
+            <p class="scene-desc">Tập trung <code>SAIGON_CONFIG</code>, bộ lọc chống XSS <code>SaigonSecurity</code>, tự động lưu 30s, Rolling Backup Slot tự khôi phục khi dữ liệu hỏng và tương thích ngược giữa các phiên bản save.</p>
+          </div>
+
+          <div class="arch-layer-card">
+            <span class="arch-file-tag">js/data.js</span>
+            <h4>2. Tầng Cấu Hình Dữ Liệu (Data Config)</h4>
+            <p class="scene-desc">Chứa toàn bộ mảng cấu hình tĩnh: <code>careers</code> (11 nghề gồm Nghề Tự Do), <code>districts</code> (12 khu vực), <code>services</code> (24+ dịch vụ), <code>generalStoreCatalog</code>, <code>npcs</code>, <code>housings</code>, <code>vehicles</code>.</p>
+          </div>
+
+          <div class="arch-layer-card">
+            <span class="arch-file-tag">js/engine3d/three-fallback.js</span>
+            <span class="arch-file-tag">js/engine3d/human-builder-3d.js</span>
+            <span class="arch-file-tag">js/engine3d/environment-builder-3d.js</span>
+            <span class="arch-file-tag">js/engine3d/world-renderer-3d.js</span>
+            <h4>3. Tầng Đồ Họa 3D & Quản Lý Bộ Nhớ (3D Engine Layer)</h4>
+            <p class="scene-desc">Tương thích 100% Safari & Chrome (WebGL + SaigonCanvas3DRenderer 60FPS), 3 mức đồ họa (Low/Medium/High), bộ đếm FPS thời gian thực và <code>disposeObject3D()</code> giải phóng Geometry/Material/Texture tự động.</p>
+          </div>
+
+          <div class="arch-layer-card">
+            <span class="arch-file-tag">js/engine3d/traffic-law-3d.js</span>
+            <span class="arch-file-tag">js/engine3d/job-simulator-3d.js</span>
+            <span class="arch-file-tag">js/minigames.js</span>
+            <span class="arch-file-tag">js/social.js</span>
+            <span class="arch-file-tag">js/game.js</span>
+            <h4>4. Tầng Nghiệp Vụ & Chống Xung Đột Logic (Gameplay Layer)</h4>
+            <p class="scene-desc">Khóa chống nhận thưởng trùng lặp (Idempotency Lock), kiểm soát giới hạn chỉ số <code>[0..100]</code>, chống số dư âm và tự động đồng bộ trạng thái Làm việc / Nghỉ ngơi / Lái xe.</p>
+          </div>
+        </div>
+
+        <div class="arch-layer-card" style="margin:14px 0; border-color:#10b981;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h4 style="margin:0; color:#6ee7b7;">💾 Quản Lý Lưu Trữ, Sao Lưu Dự Phòng & Chẩn Đoán Kỹ Thuật (MaxNgo Foundation)</h4>
+              <p class="scene-desc" style="margin:4px 0 0;" id="saveSystemStatusText">Tự động lưu mỗi 30 giây & khi đóng tab • Có bản sao lưu dự phòng tự động (Rolling Backup Slot).</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-cam-3d" id="btnArchManualSave" style="border-color:#10b981; color:#a7f3d0; padding:6px 12px;">💾 Lưu Thủ Công Ngay</button>
+              <button type="button" class="btn-cam-3d" id="btnArchExportSave" style="border-color:#38bdf8; color:#bae6fd; padding:6px 12px;">📤 Xuất Backup JSON</button>
+              <button type="button" class="btn-cam-3d" id="btnArchImportSave" style="border-color:#f59e0b; color:#fde68a; padding:6px 12px;">📥 Khôi Phục Từ JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="section-subtitle">⚡ Bảng Theo Dõi Luồng Sự Kiện Thời Gian Thực (Live EventBus Trace)</h4>
+        <div class="live-trace-box" id="liveEventTraceList">
+          <div class="trace-row"><span class="trace-event">SYSTEM:READY</span><span class="trace-payload">Hãy thao tác trong game để xem luồng sự kiện chạy thời gian thực tại đây!</span></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       4. MODAL TƯƠNG TÁC MINI-GAME NGHỀ NGHIỆP & TRẢI NGHIỆM DỊCH VỤ
+       ========================================================= -->
+  <div class="saigon-modal-overlay" id="interactiveModal">
+    <div class="saigon-modal-box">
+      <div class="modal-header">
+        <h3 id="interactiveModalTitle">Trải Nghiệm Sài Gòn</h3>
+        <button class="btn-close-modal">✕ Đóng</button>
+      </div>
+      <div id="interactiveModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. MODAL HỘI THOẠI VISUAL NOVEL VỚI CƯ DÂN / NGƯỜI CHƠI 3D
+       ========================================================= -->
+  <div class="saigon-modal-overlay" id="npcDialogueModal">
+    <div class="saigon-modal-box">
+      <div class="modal-header">
+        <h3>💬 Trò Chuyện Cùng Cư Dân 3D Sài Gòn</h3>
+        <button class="btn-close-modal">✕ Đóng</button>
+      </div>
+      <div id="npcDialogueBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. MÀN HÌNH STUDIO TẠO NHÂN VẬT 3D NGƯỜI THẬT (GIỚI TÍNH, ĐỘ TUỔI, NGHỀ NGHIỆP)
+       ========================================================= -->
+  <div class="saigon-modal-overlay active" id="setupOverlay">
+    <div class="saigon-modal-box setup-box">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:1.38rem; color:#38bdf8;">🌆 SÀI GÒN LIFE SIM 3D — TẠO NHÂN VẬT 3D & CHỌN NGÀNH NGHỀ</h2>
+          <p class="scene-desc" style="margin-bottom:0">
+            Tùy chỉnh Nhân vật 3D người thật (Giới tính, Độ tuổi, Màu da) và chọn bất kỳ ngành nghề nào để bắt đầu cuộc sống giữa lòng Sài Gòn!
+          </p>
+        </div>
+        <button class="btn-primary-glow" id="btnContinueSavedGame" style="display:none; background:linear-gradient(135deg,#f59e0b,#d97706);">
+          ▶️ Tiếp Tục Cuộc Sống 3D Đã Lưu
+        </button>
+      </div>
+
+      <!-- KHUNG STUDIO 3D BÊN TRÁI + TÙY CHỈNH GIỚI TÍNH / ĐỘ TUỔI BÊN PHẢI -->
+      <div class="setup-3d-studio-grid">
+        <div class="char-preview-3d-card">
+          <div id="charPreview3DContainer"></div>
+          <div class="preview-3d-caption" id="preview3DCaption">
+            Mô hình 3D: <strong>Nam giới • 24 tuổi</strong>
+          </div>
+        </div>
+
+        <div class="setup-controls-column">
+          <div class="setup-control-box">
+            <div class="setup-field">
+              <label for="setupPlayerName">1. Đặt Tên Nhân Vật Của Bạn Tại Sài Gòn:</label>
+              <input type="text" id="setupPlayerName" value="Minh Sài Gòn" placeholder="Nhập tên nhân vật của bạn..." />
+            </div>
+          </div>
+
+          <div class="setup-control-box">
+            <label style="font-size:0.84rem; font-weight:800; color:#bae6fd;">2. Chọn Giới Tính Nhân Vật 3D:</label>
+            <div class="gender-btn-group">
+              <button type="button" class="gender-pick-btn active" data-gender="male">♂️ Nam Giới (Vai rộng, Dáng nam)</button>
+              <button type="button" class="gender-pick-btn" data-gender="female">♀️ Nữ Giới (Dáng thon, Tóc dài)</button>
+            </div>
+          </div>
+
+          <div class="setup-control-box">
+            <label style="font-size:0.84rem; font-weight:800; color:#bae6fd;">3. Chọn Độ Tuổi Bắt Đầu (18 — 60 tuổi):</label>
+            <div class="age-slider-row">
+              <input type="range" id="setupAgeSlider" min="18" max="60" value="24" />
+              <span class="age-readout-pill" id="setupAgeReadout">24 tuổi</span>
+            </div>
+            <div class="age-preset-group">
+              <button type="button" class="age-preset-btn" data-age="21">⚡ Thanh niên (21 tuổi)</button>
+              <button type="button" class="age-preset-btn" data-age="30">💼 Trưởng thành (30 tuổi)</button>
+              <button type="button" class="age-preset-btn" data-age="48">👑 Trung niên (48 tuổi)</button>
+            </div>
+            <div class="age-group-bonus-note" id="setupAgeGroupBadge">
+              🌟 Nhóm Thanh Niên (18-25): Bước đi nhanh nhẹn, hồi phục Năng lượng +10%
+            </div>
+          </div>
+
+          <div class="setup-control-box">
+            <label style="font-size:0.84rem; font-weight:800; color:#bae6fd;">4. Chọn Sắc Độ Làn Da Người Thật:</label>
+            <div class="skin-btn-group">
+              <button type="button" class="skin-tone-btn" data-skin="#fbe3d3" style="background:#fbe3d3" title="Da trắng hồng"></button>
+              <button type="button" class="skin-tone-btn active" data-skin="#f1c27d" style="background:#f1c27d" title="Da vàng sáng tự nhiên"></button>
+              <button type="button" class="skin-tone-btn" data-skin="#e0ac69" style="background:#e0ac69" title="Da bánh mật khỏe khoắn"></button>
+              <button type="button" class="skin-tone-btn" data-skin="#c68642" style="background:#c68642" title="Da rám nắng phong trần"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <label style="display:block; font-size:0.9rem; font-weight:800; margin-bottom:8px; color:#fbbf24;">
+        5. Chọn Ngành Nghề Để Bắt Đầu Lập Nghiệp (Trang phục Nhân vật 3D sẽ tự động thay đổi theo nghề):
+      </label>
+      <div class="setup-career-grid" id="setupCareerGrid"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:12px;">
+        <button class="btn-primary-glow" id="btnStartSaigonLife" style="font-size:1.05rem; padding:14px 32px;">
+          🚀 Bước Vào Thế Giới 3D Sài Gòn Ngay!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung thông báo Toast góc phải dưới -->
+  <div id="saigonToastContainer"></div>
+
+  <!-- =========================================================
+       7. HỆ THỐNG SCRIPT ĐÃ TÁCH MODULE RÕ RÀNG THEO KIẾN TRÚC
+       ========================================================= -->
+  <!-- Tầng 1: Core EventBus & StateStore -->
+  <script src="js/core/event-bus.js"></script>
+  <script src="js/core/state-store.js"></script>
+
+  <!-- Tầng 2: Cấu hình Dữ liệu & Âm thanh -->
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+
+  <!-- Tầng 3: Bộ Máy Đồ Họa 3D (Nhân vật 3D người thật, Bản đồ vô hạn, Bảng hiệu trực quan, Luật Đèn Giao Thông 30s & Nội thất Quán) -->
+  <script src="js/engine3d/three-fallback.js"></script>
+  <script src="js/engine3d/signboard-generator-3d.js"></script>
+  <script src="js/engine3d/traffic-law-3d.js"></script>
+  <script src="js/engine3d/human-builder-3d.js"></script>
+  <script src="js/engine3d/environment-builder-3d.js"></script>
+  <script src="js/engine3d/job-simulator-3d.js"></script>
+  <script src="js/engine3d/world-renderer-3d.js"></script>
+
+  <!-- Tầng 4: Nghiệp vụ Gameplay, Mini-game, Giao tiếp Xã hội & Điều phối -->
+  <script src="js/minigames.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
