@@ -132,7 +132,7 @@ async function addSheet(doc,sheet,fonts) {
 }
 self.onmessage=async ({data})=>{
   try{
-    const {pages,source,order,rotations}=data;
+    const {pages,source,order,rotations,patches=[]}=data;
     const doc=await PDFDocument.create();
     doc.setCreator('PDF to Word MaxNgo');
     doc.registerFontkit(fontkit);
@@ -162,6 +162,13 @@ self.onmessage=async ({data})=>{
           if(doc.getPageCount()!==previous+1) throw new Error('Trang '+(i+1)+' bị tràn khi xuất. Hãy rút gọn nội dung hoặc tắt giữ trang gốc.');
         }else{
           const page=kept.get(number);
+          for(const patch of patches.filter(item=>item.number===number)){
+            const [x,y]=patch.origin;
+            const angle=Math.atan2(patch.right[1]-y,patch.right[0]-x)*180/Math.PI;
+            page.drawImage(await doc.embedPng(patch.png),{
+              x,y,width:patch.width,height:patch.height,rotate:degrees(angle),
+            });
+          }
           rotate(page,number);
           doc.addPage(page);
         }

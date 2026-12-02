@@ -49,3 +49,24 @@ h2{font-size:1rem;margin:.4rem 0 .65rem}h2 span{font-weight:400;color:#475678}.c
 .scan-reference textarea:hover{border-color:#769aff;background:#edf4ff30}
 .scan-reference textarea:focus{color:#17203b;background:#fff;border-color:#335cbb}
 .scan-reference .table-editor td{border-color:transparent}
+.pdf-editor .options,.pdf-editor #compare{padding:clamp(12px,2vw,20px)}
+.pdf-editor #file{max-width:28rem}
+.pdf-editor .fields{grid-template-columns:minmax(8rem,12rem) minmax(12rem,22rem);gap:8px}
+.pdf-editor .fields input,.pdf-editor .fields select{width:100%}
+.pdf-editor .check{margin:8px 0}
+.pdf-editor .options button,.pdf-editor .toolbar button,.pdf-editor .toolbar select{padding:.34rem .55rem}
+.pdf-editor .toolbar label{display:flex;align-items:center;flex-wrap:wrap}
+.pdf-editor .toolbar input{width:4rem}
+.pdf-editor #hint{margin:.55rem 0}
+.pdf-editor #regions:empty,.pdf-editor #patchWarning:empty,.pdf-editor #exportStatus:empty{display:none}
+#progressGroup{display:flex;align-items:center;gap:.65rem;margin-top:.55rem;font-variant-numeric:tabular-nums}
+#progressGroup progress{height:1rem;flex:1}
+#percent{min-width:3ch;font-weight:650}
+.preserve-exports{margin-top:.9rem}
+.export-note{margin:.4rem 0 .7rem;font-size:.85rem;color:#475678}
+@media(max-width:520px){.pdf-editor .fields{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:960px){
+ .pdf-editor .options{display:grid;grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);column-gap:1rem;align-items:start}
+ .pdf-editor #settings{margin:0}
+ .pdf-editor #status,.pdf-editor #progressGroup{grid-column:1/-1}
+}

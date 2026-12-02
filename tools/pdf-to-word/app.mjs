@@ -1,3 +1,4 @@
+import {editsFor,paintEdit} from './patches.mjs';
 import {analyzePage,classify,limits,localOcr,openPdf,render} from './engine.mjs';
 import {imageRects,pdfWords} from './layout.mjs';
 import * as pdfjs from './vendor/pdf.min.mjs';
@@ -28,18 +29,22 @@ function clearDownload() {
   ui.download.removeAttribute('href');
   ui.previewPdf.hidden=true;
   ui.previewPdf.removeAttribute('href');
+  ui.exportStatus.textContent='';
 }
 function refreshResult() {
   previewUrls.forEach(URL.revokeObjectURL);
   previewUrls=[];
   const result=results.get(current);
+  ui.patchWarning.textContent='';
+  ui.pagePdf.disabled=!!running||!result;
+  ui.allPdf.disabled=!!running||!results.size;
   ui.result.replaceChildren();
   ui.resultDetails.replaceChildren();
   ui.listOption.hidden=!result||!!result.pageImage;
   const aligned=!ui.listView.checked||!!result?.pageImage;
   ui.result.classList.toggle('document-page',aligned);
   ui.result.classList.toggle('empty-page',!result);
-  const scanReference=aligned&&!result?.pageImage&&['scan','empty','mixed'].includes(result?.type);
+  const scanReference=aligned&&!!result&&!result.pageImage;
   ui.result.classList.toggle('scan-reference',scanReference);
   const place=(el,block)=>{
     if(!aligned) return;
@@ -82,7 +87,7 @@ function refreshResult() {
     canvas.setAttribute('aria-hidden','true');
     ui.result.append(canvas);
     syncScanPreview();
-    ui.resultDetails.append(node('p','Đối chiếu theo ảnh scan. Bấm vùng chữ để xem kết quả OCR và sửa. Bật danh sách để rà toàn bộ nội dung sẽ xuất.'));
+    ui.resultDetails.append(node('p','Bấm vùng chữ để sửa. PDF giữ bố cục dùng bản gốc và thay phần hiển thị tại vùng đã sửa.'));
   }
   const editor=(value,label,onChange,rows=1)=>{
     const input=node('textarea');
@@ -94,6 +99,7 @@ function refreshResult() {
       onChange(input.value);
       changed.add(result.number);
       clearDownload();
+      syncScanPreview();
     });
     return input;
   };
@@ -258,13 +264,30 @@ function syncScanPreview(){
   if(!canvas||!ui.original.width) return;
   canvas.width=ui.original.width;
   canvas.height=ui.original.height;
-  canvas.getContext('2d').drawImage(ui.original,0,0);
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(ui.original,0,0);
+  const record=results.get(current);
+  if(!record||!changed.has(current)) return;
+  try {
+    for(const edit of editsFor(record)){
+      const {patch,x,y}=paintEdit(ui.original,record,edit);
+      ctx.drawImage(patch,x,y);
+    }
+    ui.patchWarning.textContent='';
+  } catch(error) {
+    ctx.drawImage(ui.original,0,0);
+    ui.patchWarning.textContent=error.message;
+  }
 }
-function invalidated() {
-  results.clear();
-  changed.clear();
+function invalidated(reset=false) {
+  if(reset){
+    results.clear();
+    changed.clear();
+  }else{
+    for(const number of results.keys()) if(!changed.has(number)) results.delete(number);
+  }
   clearDownload();
-  ui.word.hidden=ui.pdf.hidden=true;
+  ui.word.hidden=ui.pdf.hidden=!results.size;
   refreshResult();
 }
 function showRegions() {
@@ -350,10 +373,11 @@ async function load(file) {
   loading=pdf=undefined;
   stopSelection();
   selections.clear();
-  invalidated();
+  invalidated(true);
   ui.compare.hidden=true;
   ui.settings.disabled=true;
   ui.original.width=ui.original.height=0;
+  ui.progressGroup.hidden=true;
   if(!file) return;
   if(!file.size||file.size>limits.file) {status('Tệp phải có dung lượng từ 1 byte đến 50 MB.',true);return;}
   status('Đang đọc PDF…');
@@ -439,10 +463,14 @@ function packPages(payload,signal,format) {
 function busy(value) {
   for(const input of [ui.file,ui.range,ui.mode,ui.reference,ui.keepPages,ui.editPage,ui.pageEarlier,ui.pageLater,ui.rotate,ui.convert,ui.kind,ui.select,ui.add]) input.disabled=value;
   ui.select.disabled=ui.add.disabled=value||!ui.original.width;
+  ui.page.disabled=value;
+  ui.prev.disabled=value||current<=1;
+  ui.next.disabled=value||current>=pdf?.numPages;
   ui.cancel.hidden=!value;
   ui.word.disabled=ui.pdf.disabled=value;
   ui.result.inert=value;
-  ui.progress.hidden=!value;
+  ui.pagePdf.disabled=value||!results.has(current);
+  ui.allPdf.disabled=value||!results.size;
   showRegions();
 }
 async function convert() {
@@ -450,17 +478,23 @@ async function convert() {
   let selected;
   try {selected=parseRange(ui.range.value,pdf.numPages);}
   catch(error) {status(error.message,true);return;}
-  invalidated();
+  clearDownload();
   stopSelection();
   const controller=running=new AbortController();
   const signal=controller.signal;
   busy(true);
-  ui.progress.max=selected.length+1;
+  ui.progressGroup.hidden=false;
+  const progress=value=>{
+    const percent=Math.min(100,Math.max(Number(ui.progress.value),Math.round(value)));
+    ui.progress.value=percent;
+    ui.percent.textContent=percent+'%';
+  };
   ui.progress.value=0;
+  progress(0);
   let item=0, totalBytes=0, totalChars=0;
   const ocr=localOcr(signal,event=>{
     if(signal.aborted) return;
-    if(event.status==='recognizing text') status('OCR trang '+selected[item]+' · '+Math.round(event.progress*100)+'%');
+    if(event.status==='recognizing text'&&item<selected.length) progress((item+event.progress*.9)/selected.length*100);
   });
   try {
     const pages=[];
@@ -479,18 +513,23 @@ async function convert() {
       }
       if(totalChars>limits.chars) throw new Error('Văn bản vượt hạn mức 1 triệu ký tự. Hãy giảm số trang mỗi lượt.');
       record.number=number;
+      record.baseline=record.blocks.map(block=>block.type==='text'?{text:block.text}:block.type==='table'?{
+        rows:block.rows.map(row=>row.slice()),geometry:JSON.stringify([block.spans,block.columns,block.heights]),
+      }:null);
       pages.push(record);
-      ui.progress.value=++item;
+      progress(++item/selected.length*100);
     }
     for(const page of pages){
+      if(changed.has(page.number)&&results.has(page.number)) continue;
       results.set(page.number,page);
       if(selections.get(page.number)?.length && ui.mode.value!=='fast' && ui.mode.value!=='exact') changed.add(page.number);
     }
     ui.word.hidden=ui.pdf.hidden=false;
-    ui.progress.value=selected.length+1;
-    if(!results.has(current)) navigate(selected[0]); else refreshResult();
-    status('Đã phân tích '+pages.length+' trang. Word xuất các trang đã chọn. Bật giữ trang gốc để xuất PDF đầy đủ.');
+    progress(100);
+    if(!selected.includes(current)) navigate(selected[0]); else refreshResult();
+    status('Đã phân tích '+pages.length+' trang. Xuất PDF giữ bố cục ở dưới phần Nội dung xuất.');
   } catch(error) {
+    ui.progressGroup.hidden=true;
     status(signal.aborted?'Đã hủy chuyển đổi.':'Không chuyển được tệp. '+error.message,!signal.aborted);
   } finally {
     await ocr.close().catch(()=>{});
@@ -498,14 +537,15 @@ async function convert() {
     busy(false);
   }
 }
-async function exportDocument(format) {
+async function exportDocument(format,scope) {
   if(running||!results.size) return;
   const controller=running=new AbortController();
   clearDownload();
   busy(true);
-  ui.progress.removeAttribute('value');
+  ui.exportStatus.textContent='';
   const label=format==='docx'?'Word':'PDF';
   status('Đang tạo '+label+'…');
+  if(scope) ui.exportStatus.textContent='Đang tạo PDF…';
   try {
     const pages=pageOrder.flatMap(number=>results.has(number)?[results.get(number)]:[]);
     const length=pages.reduce((count,page)=>count+page.blocks.reduce((sum,block)=>sum+
@@ -518,20 +558,53 @@ async function exportDocument(format) {
       order:pageOrder,
       rotations:[...rotations],
     };
+    if(scope){
+      payload.order=scope==='page'?[current]:pageOrder.slice();
+      payload.source=await sourceFile.arrayBuffer();
+      payload.pages=[];
+      payload.patches=[];
+      let patchBytes=0;
+      for(const number of payload.order){
+        const record=results.get(number);
+        if(!record||!changed.has(number)) continue;
+        const edits=editsFor(record);
+        if(!edits.length) continue;
+        const page=await pdf.getPage(number);
+        const canvas=node('canvas');
+        const viewport=page.getViewport({scale:1});
+        try {
+          await render(page,canvas,2400,controller.signal);
+          for(const edit of edits){
+            const {patch,x,y,w,h}=paintEdit(canvas,viewport,edit);
+            const sx=viewport.width/canvas.width, sy=viewport.height/canvas.height;
+            const origin=viewport.convertToPdfPoint(x*sx,(y+h)*sy);
+            const right=viewport.convertToPdfPoint((x+w)*sx,(y+h)*sy);
+            const png=patch.toDataURL('image/png');
+            patchBytes+=png.length;
+            if(patchBytes>limits.images) throw new Error('Vùng đã sửa vượt giới hạn bộ nhớ mỗi lượt. Hãy xuất từng trang.');
+            payload.patches.push({number,origin,right,width:w*sx,height:h*sy,png});
+          }
+        } finally {canvas.width=canvas.height=0;page.cleanup();}
+      }
+    }
     const bytes=await packPages(payload,controller.signal,format);
     const type=format==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/pdf';
     downloadUrl=URL.createObjectURL(new Blob([bytes],{type}));
     ui.download.href=downloadUrl;
-    ui.download.download=(fileName||'tai-lieu')+'-MaxNgo.'+format;
+    ui.download.download=(fileName||'tai-lieu')+(scope==='page'?'-trang-'+current:'')+'-MaxNgo.'+format;
     ui.download.textContent='Tải '+(format==='docx'?'DOCX':'PDF');
     ui.download.hidden=false;
     if(format==='pdf'){
       ui.previewPdf.href=downloadUrl;
       ui.previewPdf.hidden=false;
     }
-    status('Đã tạo '+label+' từ nội dung hiện tại của '+pages.length+' trang PDF.');
+    const message='Đã tạo '+label+' · '+(scope?payload.order.length:pages.length)+' trang.';
+    status(message);
+    if(scope) ui.exportStatus.textContent=message;
   } catch(error) {
-    status(controller.signal.aborted?'Đã hủy xuất tệp.':'Không xuất được '+label+'. '+error.message,!controller.signal.aborted);
+    const message=controller.signal.aborted?'Đã hủy xuất tệp.':'Không xuất được '+label+'. '+error.message;
+    status(message,!controller.signal.aborted);
+    if(scope) ui.exportStatus.textContent=message;
   } finally {
     running=undefined;
     busy(false);
@@ -566,10 +639,13 @@ ui.keepPages.addEventListener('change',clearDownload);
 ui.listView.addEventListener('change',refreshResult);
 ui.word.addEventListener('click',()=>void exportDocument('docx'));
 ui.pdf.addEventListener('click',()=>void exportDocument('pdf'));
+ui.pagePdf.addEventListener('click',()=>void exportDocument('pdf','page'));
+ui.allPdf.addEventListener('click',()=>void exportDocument('pdf','all'));
 ui.file.addEventListener('change',()=>void load(ui.file.files[0]));
 ui.convert.addEventListener('click',()=>void convert());
 ui.cancel.addEventListener('click',()=>running?.abort());
-for(const input of [ui.range,ui.reference]) input.addEventListener('input',invalidated);
+ui.range.addEventListener('input',clearDownload);
+ui.reference.addEventListener('input',clearDownload);
 ui.mode.addEventListener('input',()=>{
   const exact=ui.mode.value==='exact';
   ui.exactHint.hidden=!exact;
