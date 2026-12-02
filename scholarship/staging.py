@@ -5,15 +5,8 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from crawl import ROOT, failure, gemini_call, read_json, request, run, workers_ai_call, write_json
+from crawl import ROOT, failure, gemini_call, read_json, read_translation, request, run, workers_ai_call, write_json
 from publish import publish
-
-
-def check_translation(call, row, env):
-    raw = call(row, env)
-    result = json.loads(raw) if isinstance(raw, str) else raw
-    if not isinstance(result.get("translation"), str) or not result["translation"].strip():
-        raise ValueError("Empty translation")
 
 
 def check_worker(snapshot, env):
@@ -54,8 +47,8 @@ def main(env):
 
     passed = True
     for label, operation in (
-        ("Gemini", lambda: check_translation(gemini_call, registry[0], env)),
-        ("Workers AI", lambda: check_translation(workers_ai_call, registry[0], env)),
+        ("Gemini", lambda: read_translation(gemini_call(registry[0], env))),
+        ("Workers AI", lambda: read_translation(workers_ai_call(registry[0], env))),
         ("Worker and D1", lambda: check_worker(snapshot, env)),
     ):
         try:

@@ -6,6 +6,9 @@ const byId = (id) => document.getElementById(id);
 const search = byId("search");
 const dimensions = ["country", "level", "funding"].map((key) => byId(key));
 const status = byId("status");
+const schoolOnly = byId("school");
+const schoolLevels = new Set(["Trung học", "Đại học"]);
+const statusOrder = { open: 0, upcoming: 1, unknown: 2, closed: 3, expired: 3 };
 const savedOnly = byId("saved");
 const results = byId("results");
 const empty = byId("empty");
@@ -69,7 +72,7 @@ function renderCard(item, state) {
   }
 
   const deadline = element("div", null, "deadline");
-  const deadlineLabel = item.closesAt && state === "unknown" ? "Hạn đã ghi nhận" : "Hạn nộp";
+  const deadlineLabel = (item.closesAt || item.deadlineOn) && state === "unknown" ? "Hạn đã ghi nhận" : "Hạn nộp";
   const deadlineValue = item.closesAt
     ? `${dates.format(Date.parse(item.closesAt))} (giờ Việt Nam)`
     : item.deadlineOn?.split("-").reverse().join("/") || "Xem trên trang chính thức";
@@ -120,12 +123,17 @@ function render() {
   const old = !isFresh(data.generatedAt, now) || data.items.some((item) => !isFresh(item.checkedAt, now));
   dataStatus.textContent = `${mode} · Cập nhật ${dates.format(Date.parse(data.generatedAt))} (giờ Việt Nam).`
     + (old ? " Một số nguồn đã quá 72 giờ chưa đối chiếu. Hãy kiểm tra trực tiếp trước khi nộp." : "");
-  const query = folded(search.value);
-  const records = data.items.map((item) => ({ item, state: statusOf(item, now) })).filter(({ item, state }) =>
-    (!query || folded([item.title, item.provider, item.country, item.description].join(" ")).includes(query))
-    && dimensions.every((control) => !control.value || item[control.id] === control.value)
-    && (!status.value || state === status.value)
-    && (!savedOnly.checked || saved.has(item.id)));
+  const terms = folded(search.value).split(/\s+/).filter(Boolean);
+  const records = data.items.map((item) => ({ item, state: statusOf(item, now) })).filter(({ item, state }) => {
+    const searchable = folded([item.title, item.provider, item.country, item.level, item.funding, item.description].join(" "));
+    return terms.every((term) => searchable.includes(term))
+      && dimensions.every((control) => !control.value || item[control.id] === control.value)
+      && (!status.value || state === status.value)
+      && (!schoolOnly.checked || schoolLevels.has(item.level))
+      && (!savedOnly.checked || saved.has(item.id));
+  });
+  records.sort((a, b) => statusOrder[a.state] - statusOrder[b.state]
+    || (a.item.closesAt ?? a.item.deadlineOn ?? "~").localeCompare(b.item.closesAt ?? b.item.deadlineOn ?? "~"));
   results.replaceChildren(...records.map(({ item, state }) => renderCard(item, state)));
   count.textContent = `${records.length} học bổng`;
   empty.hidden = records.length > 0;
@@ -145,9 +153,10 @@ async function start() {
     control.append(...values.map((value) => new Option(value, value)));
   });
   search.addEventListener("input", render);
-  [...dimensions, status, savedOnly].forEach((control) => control.addEventListener("change", render));
+  [...dimensions, status, schoolOnly, savedOnly].forEach((control) => control.addEventListener("change", render));
   byId("reset").addEventListener("click", () => {
     [search, ...dimensions, status].forEach((control) => { control.value = ""; });
+    schoolOnly.checked = false;
     savedOnly.checked = false;
     render();
   });

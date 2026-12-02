@@ -9,9 +9,11 @@ export const labels = {
 };
 const fields = ["title", "provider", "country", "level", "funding", "description"];
 const signals = new Set(["window", "closed", "unknown"]);
-const timestamp = (value) => typeof value === "string"
-  && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)
-  && Number.isFinite(Date.parse(value));
+function timestamp(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString() === value.replace("Z", ".000Z");
+}
 
 function validItem(item) {
   if (!item || typeof item.id !== "string" || !/^[a-z0-9-]{1,100}$/.test(item.id)

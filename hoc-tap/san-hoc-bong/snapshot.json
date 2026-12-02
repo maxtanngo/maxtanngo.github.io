@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-26T04:10:00Z",
+  "generatedAt": "2026-12-02T06:14:00Z",
   "items": [
     {
       "id": "ubc-international-scholars",
@@ -57,6 +57,85 @@
       "signal": "closed",
       "cycle": "Năm học 2027",
       "deadlineOn": "2026-02-27"
+    },
+    {
+      "id": "afs-vietnam-2027",
+      "title": "Học bổng trao đổi học sinh AFS",
+      "provider": "AFS Việt Nam",
+      "country": "Pháp, Đức hoặc Ý",
+      "level": "Trung học",
+      "funding": "Theo chương trình",
+      "url": "https://vietnam.afs.org/en/",
+      "description": "Dành cho học sinh Việt Nam đang học THCS hoặc THPT tại Hà Nội hay TP.HCM, sinh từ 01/01/2010 đến 01/03/2012, có thể giao tiếp tiếng Anh. AFS quyết định nước đến. Xem mục quyền lợi và các khoản gia đình cần chuẩn bị.",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "window",
+      "closesAt": "2027-01-17T16:59:00Z",
+      "cycle": "Đợt trao đổi 2027"
+    },
+    {
+      "id": "uwc-vietnam",
+      "title": "Học bổng UWC Việt Nam",
+      "provider": "Ủy ban Quốc gia UWC Việt Nam",
+      "country": "Nhiều quốc gia",
+      "level": "Trung học",
+      "funding": "Theo nhu cầu tài chính",
+      "url": "https://vn.uwc.org/how-to-apply/",
+      "description": "Lộ trình học Tú tài Quốc tế (IB). Ứng viên là công dân Việt Nam đang sống tại Việt Nam, học lớp 10–12 và đủ 16–18 tuổi khi nhập học. Hồ sơ cần giấy đồng ý của phụ huynh hoặc người giám hộ. Xem hướng dẫn đợt 2027 và kiểm tra hạn trên cổng UWC.",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "unknown",
+      "cycle": "Nhập học 2027"
+    },
+    {
+      "id": "mext-undergraduate-vietnam",
+      "title": "Học bổng Chính phủ Nhật Bản MEXT – Đại học",
+      "provider": "Đại sứ quán Nhật Bản tại Việt Nam",
+      "country": "Nhật Bản",
+      "level": "Đại học",
+      "funding": "Toàn phần",
+      "url": "https://www.vn.emb-japan.go.jp/itpr_ja/mext2027vn.html",
+      "description": "Dành cho thí sinh Việt Nam đã hoặc sắp tốt nghiệp THPT. Gói đại học gồm học phí, sinh hoạt phí và vé máy bay. Trong thông báo, chọn mục Lưu học sinh đại học để xem điều kiện, hồ sơ và lịch thi.",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "closed",
+      "deadlineOn": "2026-05-29",
+      "cycle": "Năm tài chính 2027"
+    },
+    {
+      "id": "pearson-toronto",
+      "title": "Học bổng quốc tế Lester B. Pearson",
+      "provider": "University of Toronto",
+      "country": "Canada",
+      "level": "Đại học",
+      "funding": "Toàn phần",
+      "url": "https://future.utoronto.ca/pearson-scholarships",
+      "description": "Dành cho học sinh quốc tế cuối cấp THPT hoặc mới tốt nghiệp theo điều kiện của đợt. Trường THPT phải đề cử trước khi ứng viên nộp hồ sơ nhập học và hồ sơ học bổng. Gói hỗ trợ gồm học phí, sách, phụ phí và chỗ ở trong bốn năm.",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "closed",
+      "deadlineOn": "2026-11-06",
+      "cycle": "Nhập học tháng 9/2027"
+    },
+    {
+      "id": "asean-undergraduate-nus",
+      "title": "Học bổng ASEAN bậc Đại học – NUS",
+      "provider": "National University of Singapore",
+      "country": "Singapore",
+      "level": "Đại học",
+      "funding": "Học phí và trợ cấp",
+      "url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/asean-undergraduate-scholarship",
+      "description": "Dành cho ứng viên ASEAN, gồm Việt Nam. Hỗ trợ học phí sau trợ cấp và có các khoản sinh hoạt, chỗ ở. NUS xét ứng viên đủ điều kiện qua hồ sơ nhập học. Xem nghĩa vụ làm việc 3 năm theo điều kiện MOE Tuition Grant.",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "unknown"
+    },
+    {
+      "id": "asean-undergraduate-ntu",
+      "title": "Học bổng ASEAN bậc Đại học – NTU",
+      "provider": "Nanyang Technological University",
+      "country": "Singapore",
+      "level": "Đại học",
+      "funding": "Học phí và trợ cấp",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/asean-undergraduate-scholarship",
+      "description": "Dành cho ứng viên ASEAN, gồm Việt Nam. Hỗ trợ học phí sau trợ cấp và có các khoản sinh hoạt, chỗ ở. NTU yêu cầu nộp hồ sơ nhập học trước, rồi nộp đơn học bổng theo hạn của loại bằng THPT. Xem nghĩa vụ làm việc 3 năm theo điều kiện MOE Tuition Grant.",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "unknown"
     }
   ]
 }

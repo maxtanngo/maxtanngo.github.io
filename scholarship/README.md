@@ -24,6 +24,12 @@ python3 scholarship/monitor.py
 
 Đặt `CHROME_BIN` nếu Chrome cài ở đường dẫn khác. Trên macOS, nếu Python từ python.org chưa có bộ CA, cài chứng chỉ của bản Python hoặc dùng `SSL_CERT_FILE=/etc/ssl/cert.pem` nếu tệp đó tồn tại và là bộ CA hệ thống. Giữ xác thực TLS. Mở `scholarship/.local/status.html` để xem nguồn, dịch vụ AI, hàng đợi và bản dịch nháp. Lệnh crawl mặc định cập nhật `.local/state.json` và `.local/snapshot.json`. Lệnh `python3 scholarship/crawl.py --seed` dựng lại bản JSON đi kèm web từ dữ liệu đã đối chiếu trong registry.
 
+## Cập nhật danh mục cho học sinh
+
+Danh mục gồm 10 chương trình, trong đó 8 chương trình ở bậc trung học hoặc đại học. Bộ lọc dành cho học sinh gom hai bậc này. Tìm kiếm khớp từng từ không dấu trong tên, trường, quốc gia, bậc học, tài trợ và mô tả. Danh sách ưu tiên đợt đang mở, sau đó đến đợt sắp mở.
+
+AFS, UWC Việt Nam, MEXT Đại học, Lester B. Pearson, NUS ASEAN và NTU ASEAN dùng `reviewMode: manual`. AFS công bố hạn 23:59 ngày 17/01/2027 (giờ Việt Nam) trên trang tiếng Anh. Trang trả HTTP 403 khi crawler truy cập trực tiếp. Crawler xuất thông tin đã duyệt cùng ngày đối chiếu gốc và bỏ qua tạo bản dịch AI cho các mục này. Khi nguồn công bố đợt mới, cập nhật `reviewed`, mô tả hoặc URL theo thông báo rồi chạy `python3 scholarship/crawl.py --seed`.
+
 ## Luồng dữ liệu
 
 1. Crawler chỉ tải các URL HTTPS đã đăng ký. Nó kiểm tra robots.txt, chặn chuyển hướng tự động và giới hạn thời gian chờ, kích thước tài liệu. Các bộ đọc nhận diện dấu hiệu và hạn theo từng nguồn. Crawler theo dõi thay đổi qua hàm băm văn bản và loại trùng theo ID, URL chuẩn hoặc tên chương trình cùng đơn vị và quốc gia. Nguồn lỗi hạ trạng thái xuống chưa xác nhận và giữ mốc đối chiếu lần trước; các nguồn khác vẫn chạy.

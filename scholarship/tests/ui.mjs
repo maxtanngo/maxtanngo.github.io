@@ -84,10 +84,18 @@ try {
   await evaluate("document.querySelector('#study-filter input[value=toan]').click()");
   assert(await evaluate("document.querySelectorAll('#study-courses > li:not([hidden])').length") < originalCount);
   await evaluate("document.querySelector('a[href=\"./san-hoc-bong/\"]').click()");
-  await eventually(async () => (await count()) === 4, "Scholarship seed did not render");
-  assert.equal(await evaluate("document.querySelectorAll('#results a[href^=\"https://\"]').length"), 4);
+  await eventually(async () => (await count()) === 10, "Scholarship seed did not render");
+  assert.equal(await evaluate("document.querySelectorAll('#results a[href^=\"https://\"]').length"), 10);
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length"), 2);
-  console.log("PASS desktop entry, existing study filter, four official links and two-column layout");
+  console.log("PASS desktop entry, existing study filter, ten official links and two-column layout");
+
+  await evaluate("document.getElementById('school').click()");
+  assert.equal(await count(), 8);
+  await setControl("search", "thpt trao doi", "input");
+  assert.equal(await count(), 1);
+  assert.match(await evaluate("document.querySelector('#results h3').textContent"), /AFS/);
+  await evaluate("document.getElementById('reset').click()");
+  assert.equal(await count(), 10);
 
   await setControl("search", "vuong quoc anh", "input");
   assert.equal(await count(), 1);
