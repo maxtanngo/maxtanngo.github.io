@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "brand": "MaxNgo",
+  "subjects": [
+    {
+      "id": "toan",
+      "name": "Toán",
+      "status": "available"
+    },
+    {
+      "id": "ngu-van",
+      "name": "Tiếng Việt / Ngữ văn",
+      "status": "planned"
+    },
+    {
+      "id": "tieng-anh",
+      "name": "Tiếng Anh",
+      "status": "planned"
+    }
+  ],
+  "semesters": [
+    {
+      "id": 1,
+      "name": "Học kỳ I"
+    },
+    {
+      "id": 2,
+      "name": "Học kỳ II"
+    }
+  ],
+  "collections": [
+    {
+      "id": "toan-hk1",
+      "subject": "toan",
+      "semester": 1,
+      "title": "Tài Liệu Ôn Tập Môn Toán Học Kỳ 1 (Lớp 1 đến Lớp 9)",
+      "url": "/hoc-tap/tai-lieu/toan/hoc-ky-1/",
+      "description": "Sổ tay kiến thức và ba đề tự luyện cho từng lớp, có lời giải để học sinh và phụ huynh đối chiếu.",
+      "status": "published",
+      "scopeNote": "Bộ tuyển chọn theo chủ đề, có đáp án; chưa bao phủ đầy đủ mọi nội dung của học kỳ I. Xem các chủ đề và bản xem trước để chọn phần phù hợp.",
+      "badge": "Tuyển chọn V1"
+    }
+  ],
+  "documents": [
+    {
+      "id": "toan-hk1-lop-1-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 1,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 1",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 81526,
+      "sha256": "199bfb162951077d9eb3ff1c3a9fe81adf21088d89160c5788d324d9242308ba",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-1-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-1/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-1-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 1,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 1",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 92313,
+      "sha256": "bd4de41e436900ab76c8dc7822a6b61cee64d56eebde2bc7cc6d59ecfb7c2e54",
+      "topics": [
+        "Các số từ 0 đến 10",
+        "So sánh số",
+        "Nhận biết hình",
+        "Phép cộng trong phạm vi 10",
+        "Cộng nhiều số và kiểm tra kết quả"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-1-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-1/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-1-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-2-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 2,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 2",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 82661,
+      "sha256": "e5fc7da5a3cfa7e4b42437b73333e53d282d6924a2f0a8f73d35cbaa2cd890cb",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-2-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-2/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-2-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 2,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 2",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 91180,
+      "sha256": "b571c66ff0a5d78d9011fd175e091cabbbd23f11b6e3438428c0aaa05d370b17",
+      "topics": [
+        "Số trong phạm vi 100",
+        "Cộng và trừ không nhớ",
+        "Cộng, trừ qua 10",
+        "Bài toán thêm, bớt, nhiều hơn, ít hơn",
+        "Ki-lô-gam và lít"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-2-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-2/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-2-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-3-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 3,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 3",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 82610,
+      "sha256": "2ceb647d51ac62c800675465c4f3b2d9ceca944ad109d25375ede2c717d4738e",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-3-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-3/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-3-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 3,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 3",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 92536,
+      "sha256": "85efddabab8745fe5aafb7e42da4f7905f27ccd72abdc48f9696505af5ffd1f7",
+      "topics": [
+        "Số tự nhiên và thứ tự",
+        "Nhân, chia và thứ tự tính",
+        "Một phần mấy của một số",
+        "Trung điểm và hình tròn",
+        "Chu vi và bài toán nhiều bước"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-3-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-3/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-3-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-4-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 4,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 4",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 83096,
+      "sha256": "c32f51fb7c0e8ea6add0e457b565ccb7fb2adcc91d3762fd422ba9c7da5fda95",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-4-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-4/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-4-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 4,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 4",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 93346,
+      "sha256": "c3c0c9792684051e149af6af8aacea53cd484e64627bb6f5d829d51784619aec",
+      "topics": [
+        "Số nhiều chữ số và làm tròn",
+        "Lập số và quy luật",
+        "Biểu thức có chữ",
+        "Góc và đơn vị đo",
+        "Giải toán nhiều bước"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-4-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-4/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-4-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-5-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 5,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 5",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 81894,
+      "sha256": "e8b206c7cd54397073a6455ede960eb5b24235ed3a7c9ae6a14ad41fb2c1bc3d",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-5-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-5/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-5-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 5,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 5",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 91206,
+      "sha256": "7683ae856d9c1dcda051e7ad1cb376a8d87de6ddefc0f417c6a72010171c1c6f",
+      "topics": [
+        "Phân số thập phân và hỗn số",
+        "Đọc, viết, so sánh số thập phân",
+        "Đổi đơn vị đo",
+        "Phép tính với số thập phân",
+        "Bài toán đo lường và hình học"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-5-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-5/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-5-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-6-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 6,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 6",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 88722,
+      "sha256": "de09e09c8591443bc4b67c6d05d93472c7e53da6c683021aff97eb34c9b9072c",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-6-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-6/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-6-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 6,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 6",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 105750,
+      "sha256": "1d04760d1e952be22f03561286ca0c37cf7df6058259d28ecb99b53b865ad121",
+      "topics": [
+        "Tập hợp và số tự nhiên",
+        "Lũy thừa và thứ tự tính",
+        "Chia hết, số nguyên tố, ước",
+        "Đếm ước và tổng có quy luật",
+        "Chu vi, diện tích và thực tế"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-6-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-6/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-6-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-7-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 7,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 7",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 82701,
+      "sha256": "c2ab8b71a04563653e545f3aeaa43ec3fd94f80b2a15c5df89b53407b97735a7",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-7-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-7/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-7-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 7,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 7",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 104304,
+      "sha256": "d7b68e2a42043cb2dcd14e16aee77ddec56536d074257b9757056fb9d241c075",
+      "topics": [
+        "Số hữu tỉ và điều kiện xác định",
+        "Phép tính và phương trình hữu tỉ",
+        "Lũy thừa, dãy số và giá trị nguyên",
+        "Làm tròn, số thực và căn bậc hai",
+        "Góc, song song và tam giác"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-7-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-7/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-7-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-8-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 8,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 8",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 83467,
+      "sha256": "15cf5ca9edf79c5c75986e93e766edbe13faeb1b6e955e73f29360542649506d",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-8-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-8/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-8-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 8,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 8",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 7,
+      "questions": 10,
+      "bytes": 102549,
+      "sha256": "f0dd6dc8ebbf7ea4adb738bc54ae0f4a46009e17a4665d2e832c5ca4850b43b6",
+      "topics": [
+        "Đơn thức, đa thức và bậc",
+        "Hằng đẳng thức đáng nhớ",
+        "Phân tích thành nhân tử và tìm x",
+        "Tứ giác và dấu hiệu nhận biết",
+        "Chứng minh và bài toán hình học"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-8-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-8/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-8-so-tay/trang-007.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-9-ba-de",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 9,
+      "kind": "ba-de",
+      "title": "Ba đề tự luyện ôn tập Toán lớp 9",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 5,
+      "questions": 18,
+      "bytes": 84503,
+      "sha256": "c75ec3a7f20c8bb6659470127614c0ec10aca55cd1338374f93090a4d1a9d1cc",
+      "topics": [
+        "Đề tự luyện 01",
+        "Đề tự luyện 02",
+        "Đề tự luyện 03"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-9-ba-de/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-9/ba-de/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-ba-de/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-ba-de/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-ba-de/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-ba-de/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-ba-de/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-ba-de/trang-005.jpg"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "toan-hk1-lop-9-so-tay",
+      "subject": "toan",
+      "semester": 1,
+      "grade": 9,
+      "kind": "so-tay",
+      "title": "Sổ tay ôn tập Toán lớp 9",
+      "collectionId": "toan-hk1",
+      "version": "1.0",
+      "updated": "2026-12-02",
+      "pages": 8,
+      "questions": 12,
+      "bytes": 107059,
+      "sha256": "152177dcd94626061eac4ffca683a2a5f4c4a5ff4809f8b7622eb2665a58d4df",
+      "topics": [
+        "Phương trình và hệ bậc nhất",
+        "Lập hệ từ tình huống",
+        "Phương trình tích, phân thức và bất phương trình",
+        "Bất đẳng thức và cực trị",
+        "Tỉ số lượng giác và tam giác vuông",
+        "Kiểm tra tính hợp lý của mô hình"
+      ],
+      "scope": "Ôn tập theo chủ đề; bộ tuyển chọn V1, chưa bao phủ đầy đủ mọi nội dung của học kỳ I.",
+      "pdf": "/hoc-tap/tai-lieu/files/toan-hk1-lop-9-so-tay/v1.0.pdf",
+      "reader": "/hoc-tap/tai-lieu/toan/hoc-ky-1/lop-9/so-tay/",
+      "cover": "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/bia.svg",
+      "previews": [
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-001.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-002.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-003.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-004.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-005.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-006.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-007.jpg",
+        "/hoc-tap/tai-lieu/media/toan-hk1-lop-9-so-tay/trang-008.jpg"
+      ],
+      "status": "published"
+    }
+  ],
+  "featuredCollectionId": "toan-hk1"
+}
