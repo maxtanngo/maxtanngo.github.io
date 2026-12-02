@@ -70,3 +70,16 @@ h2{font-size:1rem;margin:.4rem 0 .65rem}h2 span{font-weight:400;color:#475678}.c
  .pdf-editor #settings{margin:0}
  .pdf-editor #status,.pdf-editor #progressGroup{grid-column:1/-1}
 }
+
+.usage-note{margin:0 0 18px;padding:.75rem 1rem;border-inline-start:3px solid var(--border);background:#fff;color:#475678;font-size:.9rem}
+.usage-note p{margin:0}
+.usage-note p+p{margin-top:.3rem}
+.change-review{margin-top:1rem;border:1px solid var(--border);border-radius:8px;padding:.65rem .8rem}
+.change-review summary{cursor:pointer;font-weight:650}
+.change-review ol{margin:.5rem 0 0;padding-left:1.4rem}
+.change-review li{padding:.55rem 0;border-top:1px solid var(--border)}
+.change-review li p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.change-review li button{font-size:.85rem;padding:.25rem .45rem}
+.split-files li{padding:.6rem 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.split-files label{margin:.4rem 0}
+.split-files input{width:min(100%,20rem)}

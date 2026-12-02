@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tách các trang cần dùng hoặc gộp nhiều tệp PDF ngay trong trình duyệt.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Tách và Gộp PDF MaxNgo</title>
+<link rel="canonical" href="https://maxngo.io.vn/tools/pdf-split-merge/">
+<link rel="stylesheet" href="../pdf-to-word/style.css">
+<script defer src="../pdf-to-word/vendor/pdf-lib.min.js"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body><main>
+<nav><a href="../../cong-cu-marketing/">Công cụ Marketing</a> / <a href="../pdf-to-word/">PDF to Word MaxNgo</a></nav>
+<header><h1>Tách và Gộp PDF MaxNgo</h1><p>Chọn trang cần giữ từ một tệp hoặc ghép các trang từ nhiều tệp. Tệp được xử lý trên thiết bị.</p></header>
+<section class="options" aria-label="Thiết lập tệp PDF">
+<label for="file">Tệp PDF <small>Tối đa 20 tệp, tổng dung lượng 50 MB và 300 trang.</small></label>
+<input id="file" type="file" multiple accept=".pdf,application/pdf">
+<ol id="files" class="split-files"></ol>
+<div class="actions"><button id="convert" disabled>Tạo PDF</button><a id="download" hidden>Tải PDF</a></div>
+<p id="status" role="status">Chọn một hoặc nhiều tệp PDF để bắt đầu.</p>
+<p><small>Trang xuất giữ khổ và hướng gốc. Mục lục, liên kết nội bộ, biểu mẫu tương tác và chữ ký số của tài liệu có thể không được chuyển sang tệp mới.</small></p>
+</section>
+<aside class="usage-note" aria-label="Lưu ý sử dụng">
+<p><strong>Lưu ý sử dụng.</strong> Công cụ được phát triển để hỗ trợ học tập và làm việc. Chỉ xử lý tài liệu bạn có quyền sử dụng. Không dùng công cụ để giả mạo tài liệu, gian lận hoặc vi phạm quyền của người khác. Hãy đối chiếu kết quả với bản gốc trước khi sử dụng hoặc chia sẻ.</p>
+<p><a href="../../privacy/">Chính sách quyền riêng tư</a></p>
+</aside>
+</main></body>
+</html>

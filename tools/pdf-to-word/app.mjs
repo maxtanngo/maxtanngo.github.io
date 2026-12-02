@@ -1,3 +1,4 @@
+import {reviewEntries} from './review.mjs';
 import {editsFor,paintEdit} from './patches.mjs';
 import {analyzePage,classify,limits,localOcr,openPdf,render} from './engine.mjs';
 import {imageRects,pdfWords} from './layout.mjs';
@@ -31,7 +32,45 @@ function clearDownload() {
   ui.previewPdf.removeAttribute('href');
   ui.exportStatus.textContent='';
 }
+function refreshReview() {
+  const items=[];
+  const order=pageOrder.filter(number=>changed.has(number));
+  for(const number of order){
+    const record=results.get(number);
+    if(!record) continue;
+    for(const entry of reviewEntries(record)){
+      const item=node('li');
+      const title=node('button','Trang '+number+' · '+entry.label);
+      title.type='button';
+      title.disabled=!!running;
+      const focus=()=>[...ui.result.querySelectorAll('textarea[data-edit-key]')].find(input=>input.dataset.editKey===entry.key)?.focus();
+      title.addEventListener('click',()=>{
+        if(current!==number) navigate(number);
+        focus();
+      });
+      const undo=node('button','Hoàn tác vùng này');
+      undo.type='button';
+      undo.disabled=!!running;
+      undo.addEventListener('click',()=>{
+        entry.undo();
+        if(!reviewEntries(record).length && !selections.get(number)?.length) changed.delete(number);
+        clearDownload();
+        if(current===number) refreshResult();
+        else refreshReview();
+        ui.reviewSummary.focus();
+      });
+      const before=node('p','Trước: '+(entry.before||'(trống)'));
+      const after=node('p','Sau: '+(entry.after||'(trống)'));
+      item.append(title,before,after,undo);
+      items.push(item);
+    }
+  }
+  ui.reviewList.replaceChildren(...items);
+  ui.reviewSummary.textContent='Rà soát trước khi xuất · '+items.length+' thay đổi';
+  ui.reviewEmpty.hidden=items.length>0;
+}
 function refreshResult() {
+  refreshReview();
   previewUrls.forEach(URL.revokeObjectURL);
   previewUrls=[];
   const result=results.get(current);
@@ -100,6 +139,7 @@ function refreshResult() {
       changed.add(result.number);
       clearDownload();
       syncScanPreview();
+      refreshReview();
     });
     return input;
   };
@@ -199,6 +239,7 @@ function refreshResult() {
           const td=node('td');
           td.colSpan=block.spans[r][c];
           const input=editor(cell,`Bảng ${i+1}, hàng ${r+1}, ô ${c+1}`,value=>{row[c]=value;},Math.max(1,cell.split('\n').length));
+          input.dataset.editKey=[i,r,c].join(':');
           input.classList.toggle('warning',cell.includes('�'));
           input.classList.toggle('center',block.aligns?.[r]?.[c]==='center');
           input.addEventListener('focus',()=>{
@@ -240,6 +281,7 @@ function refreshResult() {
       ui.result.append(figure);
     } else {
       const input=editor(block.text,`Dòng văn bản ${i+1}`,value=>{block.text=value;block.uncertain=value.includes('�');},block.text.length>95?2:1);
+      input.dataset.editKey=String(i);
       input.classList.toggle('center',block.align==='center');
       input.classList.toggle('strong',block.bold);
       input.classList.toggle('warning',block.uncertain);
@@ -469,6 +511,8 @@ function busy(value) {
   ui.cancel.hidden=!value;
   ui.word.disabled=ui.pdf.disabled=value;
   ui.result.inert=value;
+  ui.review.inert=value;
+  refreshReview();
   ui.pagePdf.disabled=value||!results.has(current);
   ui.allPdf.disabled=value||!results.size;
   showRegions();
@@ -513,8 +557,8 @@ async function convert() {
       }
       if(totalChars>limits.chars) throw new Error('Văn bản vượt hạn mức 1 triệu ký tự. Hãy giảm số trang mỗi lượt.');
       record.number=number;
-      record.baseline=record.blocks.map(block=>block.type==='text'?{text:block.text}:block.type==='table'?{
-        rows:block.rows.map(row=>row.slice()),geometry:JSON.stringify([block.spans,block.columns,block.heights]),
+      record.baseline=record.blocks.map(block=>block.type==='text'?{text:block.text,uncertain:block.uncertain}:block.type==='table'?{
+        rows:block.rows.map(row=>row.slice()),aligns:block.aligns?.map(row=>row.slice()),geometry:JSON.stringify([block.spans,block.columns,block.heights]),
       }:null);
       pages.push(record);
       progress(++item/selected.length*100);
