@@ -199,6 +199,8 @@ def validate_registry(rows):
             continue
         if "feedUrl" in row and row["feedUrl"] != "https://hanoi.mfa.gov.sg/mission-updates/":
             raise ValueError("Unregistered discovery feed")
+        if row.get("reviewMode", "automatic") not in {"automatic", "manual"}:
+            raise ValueError("Invalid review mode")
         validate_evidence(row["reviewed"])
         parse_date(row["reviewed"]["checkedAt"])
         ids.add(row["id"])
@@ -262,6 +264,16 @@ def failure(exc):
     return f"http-{exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
 
 
+def read_translation(raw):
+    value = json.loads(raw) if isinstance(raw, str) else raw
+    if not isinstance(value, dict) or set(value) != {"translation"}:
+        raise ValueError("Invalid translation")
+    result = value["translation"]
+    if not isinstance(result, str) or not 1 <= len(result.strip()) <= 500:
+        raise ValueError("Invalid translation")
+    return result.strip()
+
+
 def process_queue(sources, state, env, now):
     providers = []
     if env.get("GEMINI_TIER") == "free-unbilled" and env.get("GEMINI_API_KEY"):
@@ -279,11 +291,7 @@ def process_queue(sources, state, env, now):
                 continue
             budget -= 1
             try:
-                raw = call(sources[identifier], env)
-                value = json.loads(raw) if isinstance(raw, str) else raw
-                result = value["translation"]
-                if set(value) != {"translation"} or not isinstance(result, str) or not 1 <= len(result.strip()) <= 500:
-                    raise ValueError("Invalid translation")
+                result = read_translation(call(sources[identifier], env))
             except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
                 reason = failure(exc)
                 if isinstance(exc, (HTTPError, OSError)):
@@ -294,7 +302,7 @@ def process_queue(sources, state, env, now):
                 job["lastAttemptAt"] = iso(now)
                 continue
             state["translations"][identifier] = {"revision": job["revision"], "provider": name,
-                                                     "draft": result.strip()}
+                                                     "draft": result}
             state["ai"][name] = "ok"
             del state["queue"][identifier]
             break
@@ -308,12 +316,24 @@ def run(registry, state, now, env, seed=False, fetch=fetch_source):
     items = []
     for identifier, source in sources.items():
         record = state["sources"].setdefault(identifier, {})
+        if not seed:
+            # Older state records lack registryUrl. Only reuse those from the same
+            # URL, or an announcement discovered by the registered ASEAN feed.
+            registry_url = record.get("registryUrl")
+            if registry_url is None and not source.get("feedUrl"):
+                registry_url = record.get("url")
+            if registry_url is not None and registry_url != source["url"]:
+                record.clear()
+            record["registryUrl"] = source["url"]
         evidence = source["reviewed"].copy()
         public_url = source["url"]
         for key in ("checkedAt", "opensAt", "closesAt"):
             if key in evidence:
                 evidence[key] = iso(parse_date(evidence[key]))
-        if not seed:
+        if not seed and source.get("reviewMode") == "manual":
+            record["health"] = "manual-review"
+            state["queue"].pop(identifier, None)
+        elif not seed:
             try:
                 if identifier == "asean-scholarship-vietnam" and source.get("feedUrl"):
                     try:

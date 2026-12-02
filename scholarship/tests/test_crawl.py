@@ -13,7 +13,8 @@ import publish
 import monitor
 
 NOW = datetime(2026, 11, 26, 5, tzinfo=timezone.utc)
-ROWS = crawl.read_json(crawl.ROOT / "sources.json", [])
+REGISTRY = crawl.read_json(crawl.ROOT / "sources.json", [])
+ROWS = REGISTRY[:4]
 PAGES = {
     ROWS[3]["feedUrl"]: "<main>No newer announcements.</main>",
     ROWS[0]["url"]: "<main><h1>International Scholars</h1><p>We have extended the deadline to apply, and you now have until December 2nd, 2026, at 12:00PM PCT (Pacific Time) to apply to UBC and submit your International Scholars Program application.</p><p>Applications for the September 2027 are now open.</p></main>",
@@ -32,6 +33,22 @@ def over_quota():
 
 
 class CrawlerTest(unittest.TestCase):
+    def test_manual_reviews_are_preserved_without_external_calls(self):
+        manual = [row for row in REGISTRY if row.get("reviewMode") == "manual"]
+        self.assertEqual(len(manual), 6)
+
+        def unexpected_fetch(url):
+            self.fail(f"Unexpected fetch: {url}")
+
+        state = {}
+        snapshot = crawl.run(manual, state, datetime(2026, 12, 2, 7, tzinfo=timezone.utc), ENV,
+                             fetch=unexpected_fetch)
+        items = {item["id"]: item for item in snapshot["items"]}
+        self.assertEqual(items["pearson-toronto"]["deadlineOn"], "2026-11-06")
+        self.assertEqual(items["afs-vietnam-2027"]["closesAt"], "2027-01-17T16:59:00Z")
+        self.assertFalse(state["queue"])
+        self.assertTrue(all(row["health"] == "manual-review" for row in state["sources"].values()))
+
     def test_extracts_only_verified_signals_and_normalizes_timezones(self):
         snapshot = crawl.run(ROWS, {}, NOW, {}, fetch=PAGES.__getitem__)
         ubc, chevening, australia, singapore = snapshot["items"]
@@ -100,6 +117,29 @@ class CrawlerTest(unittest.TestCase):
         self.assertEqual(second[0]["checkedAt"], crawl.iso(NOW))
         self.assertEqual(second[1]["signal"], "closed")
         self.assertEqual(state["sources"][ROWS[0]["id"]]["health"], "OSError")
+
+    def test_registry_url_change_drops_old_evidence_even_when_fetch_fails(self):
+        state = {}
+        crawl.run(ROWS, state, NOW, {}, fetch=PAGES.__getitem__)
+        source = ROWS[0]
+        state["sources"][source["id"]].pop("registryUrl")
+        replacement = {**source, "url": source["url"] + "new/",
+                       "reviewed": {"signal": "unknown", "checkedAt": crawl.iso(NOW)}}
+
+        def unavailable(url):
+            raise OSError("Source unavailable")
+
+        item, = crawl.run([replacement], state, NOW, {}, fetch=unavailable)["items"]
+        self.assertEqual(item["url"], replacement["url"])
+        self.assertEqual(item["signal"], "unknown")
+        self.assertNotIn("closesAt", item)
+
+    def test_translation_validation_used_by_crawler_and_staging(self):
+        self.assertEqual(crawl.read_translation('{"translation": "  Bản dịch  "}'), "Bản dịch")
+        for value in (None, [], {}, {"translation": " "}, {"translation": "x" * 501},
+                      {"translation": "Bản dịch", "other": "unexpected"}):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                crawl.read_translation(value)
 
     def test_operator_view_escapes_untrusted_draft(self):
         content = monitor.render({"translations": {"source": {

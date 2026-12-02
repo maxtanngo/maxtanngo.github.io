@@ -5,7 +5,9 @@ import { test } from "node:test";
 import worker from "../worker.mjs";
 import { folded, loadSnapshot, statusOf, validSnapshot } from "../../hoc-tap/san-hoc-bong/model.mjs";
 
-const seed = JSON.parse(readFileSync(new URL("../../hoc-tap/san-hoc-bong/snapshot.json", import.meta.url)));
+const bundled = JSON.parse(readFileSync(new URL("../../hoc-tap/san-hoc-bong/snapshot.json", import.meta.url)));
+// Keep the original reviewed records as a legacy fixture as the bundled catalog grows.
+const seed = { ...bundled, generatedAt: "2026-11-26T04:10:00Z", items: bundled.items.slice(0, 4) };
 const schema = readFileSync(new URL("../migrations/0001_public_snapshot.sql", import.meta.url), "utf8");
 const secret = "unit-test-token-xxxxxxxxxxxxxxxx";
 const origin = "http://127.0.0.1:8000";
@@ -26,6 +28,19 @@ function database() {
 const environment = () => ({ DB: database(), CLOUDFLARE_TIER: "workers-free",
   SITE_ORIGIN: origin, INGEST_TOKEN: secret });
 
+test("expanded catalog is compatible with D1 and includes the AFS deadline", async () => {
+  assert.equal(bundled.items.length, 10);
+  assert(validSnapshot(bundled));
+  const afs = bundled.items.find((item) => item.id === "afs-vietnam-2027");
+  const now = Date.parse("2026-12-02T07:00:00Z");
+  assert.equal(statusOf(afs, now), "open");
+  assert.equal(statusOf(afs, Date.parse("2027-01-17T16:59:00Z")), "expired");
+  const env = environment();
+  assert.equal((await send(bundled, env)).status, 200);
+  const response = await worker.fetch(new Request(url), env);
+  assert.deepEqual(await response.json(), bundled);
+});
+
 test("date statuses, stale signals, and accent insensitive search", () => {
   assert(validSnapshot(seed));
   const [ubc, chevening, australia, singapore] = seed.items;
@@ -38,6 +53,16 @@ test("date statuses, stale signals, and accent insensitive search", () => {
   assert.equal(statusOf(ubc, Date.parse("2026-11-30T00:00:00Z")), "unknown");
   assert.equal(statusOf(ubc, Date.parse("2026-12-02T19:00:00Z")), "expired");
   assert.equal(folded("Đại học"), "dai hoc");
+});
+
+test("impossible calendar dates are rejected by the frontend and Worker", async () => {
+  const impossible = { ...seed, items: [{ ...seed.items[0], deadlineOn: "2026-02-30" }] };
+  const midnight = { ...seed, generatedAt: "2026-11-26T24:00:00Z" };
+  const env = environment();
+  for (const snapshot of [impossible, midnight]) {
+    assert.equal(validSnapshot(snapshot), false);
+    assert.equal((await send(snapshot, env)).status, 422);
+  }
 });
 
 test("D1 migration, authenticated write, CORS read, idempotency and old-write guard", async () => {

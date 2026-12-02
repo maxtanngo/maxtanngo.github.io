@@ -8,8 +8,8 @@
   <meta name="description" content="Tìm, lọc và lưu học bổng quốc tế. Đối chiếu hạn nộp và điều kiện trên trang chính thức.">
   <link rel="canonical" href="https://maxngo.io.vn/hoc-tap/san-hoc-bong/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=campus">
-  <script type="module" src="./app.mjs?v=campus"></script>
+  <link rel="stylesheet" href="./style.css?v=opportunities">
+  <script type="module" src="./app.mjs?v=opportunities"></script>
 </head>
 <body>
   <header class="top"><nav class="shell" aria-label="Điều hướng">
@@ -24,7 +24,7 @@
     </header>
     <section aria-label="Tìm và lọc học bổng" class="controls">
       <label class="search">Tìm học bổng
-        <input type="search" id="search" placeholder="Tên chương trình, trường hoặc quốc gia">
+        <input type="search" id="search" placeholder="Ví dụ: trao đổi THPT, ASEAN Singapore">
       </label>
       <div class="filters">
         <label>Quốc gia <select id="country"><option value="">Tất cả</option></select></label>
@@ -37,6 +37,7 @@
         </select></label>
       </div>
       <div class="actions">
+        <label class="saved"><input type="checkbox" id="school"> Dành cho học sinh THCS, THPT và người chuẩn bị vào đại học</label>
         <label class="saved"><input type="checkbox" id="saved"> Chỉ xem mục đã lưu</label>
         <button type="button" id="reset">Xóa bộ lọc</button>
       </div>
