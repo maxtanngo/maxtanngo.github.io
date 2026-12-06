@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Giảm dung lượng PDF, phù hợp với tài liệu scan.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://maxngo.io.vn/tools/pdf-compress/ http://127.0.0.1:*/tools/pdf-compress/ http://localhost:*/tools/pdf-compress/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src blob: data:; font-src blob: data:; worker-src https://maxngo.io.vn/tools/pdf-compress/ http://127.0.0.1:*/tools/pdf-compress/ http://localhost:*/tools/pdf-compress/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/; connect-src https://maxngo.io.vn/tools/pdf-compress/ http://127.0.0.1:*/tools/pdf-compress/ http://localhost:*/tools/pdf-compress/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Nén PDF MaxNgo</title>
+<link rel="canonical" href="https://maxngo.io.vn/tools/pdf-compress/">
+<link rel="stylesheet" href="../pdf-to-word/style.css">
+<link rel="stylesheet" href="../pdf-tools/page-utils.css">
+<script defer src="../pdf-to-word/vendor/pdf-lib.min.js"></script>
+<script type="module" src="../pdf-tools/page-utils.mjs"></script>
+</head>
+<body data-tool="compress"><main class="pdf-utility">
+<nav><a href="../../cong-cu-marketing/">Công cụ Marketing</a> / <a href="../pdf-to-word/">PDF to Word MaxNgo</a></nav>
+<header><h1>Nén PDF MaxNgo</h1><p>Giảm dung lượng PDF, phù hợp với tài liệu scan. Tệp được xử lý trên thiết bị.</p></header>
+<section class="options" aria-label="Thiết lập công cụ">
+
+<label for="file"><span id="fileLabel">Tệp PDF</span><small>Tổng dung lượng đầu vào tối đa 50 MB.</small></label>
+<input id="file" type="file" disabled accept=".pdf,application/pdf">
+<fieldset id="options"><div class="fields"><label>Mức nén <select id="quality"><option value="clear">Ưu tiên độ rõ</option><option value="balanced" selected>Cân bằng</option><option value="small">Ưu tiên dung lượng</option></select></label></div></fieldset>
+<p><small>Bản nén chuyển trang thành ảnh. Văn bản tìm kiếm được, liên kết, biểu mẫu và chữ ký số sẽ không được giữ trong bản nén. Tối đa 40 trang.</small></p>
+<ol id="pageList" class="page-list"></ol>
+<div class="actions"><button id="convert" disabled>Tạo tệp</button><button id="cancel" hidden>Hủy</button><a id="download" hidden>Tải tệp</a></div>
+<p id="status" role="status">Chọn tệp để bắt đầu.</p>
+<div id="progressGroup" hidden><progress id="progress" max="100" value="0" aria-label="Tiến trình xử lý"></progress><output id="percent" for="progress">0%</output></div>
+</section>
+<aside class="usage-note" aria-label="Lưu ý sử dụng">
+<p><strong>Lưu ý sử dụng.</strong> Công cụ được phát triển để hỗ trợ học tập và làm việc. Chỉ xử lý tài liệu bạn có quyền sử dụng. Không dùng công cụ để giả mạo tài liệu, gian lận hoặc vi phạm quyền của người khác. Hãy đối chiếu kết quả với bản gốc trước khi sử dụng hoặc chia sẻ.</p>
+<p><a href="../../privacy/">Chính sách quyền riêng tư</a></p>
+</aside>
+</main></body>
+</html>

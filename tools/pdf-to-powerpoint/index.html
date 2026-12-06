@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chuyển mỗi trang PDF thành một slide PowerPoint ngay trong trình duyệt.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://maxngo.io.vn/tools/pdf-to-powerpoint/ http://127.0.0.1:*/tools/pdf-to-powerpoint/ http://localhost:*/tools/pdf-to-powerpoint/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src blob: data:; font-src blob: data:; worker-src https://maxngo.io.vn/tools/pdf-to-powerpoint/ http://127.0.0.1:*/tools/pdf-to-powerpoint/ http://localhost:*/tools/pdf-to-powerpoint/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/; connect-src https://maxngo.io.vn/tools/pdf-to-powerpoint/ http://127.0.0.1:*/tools/pdf-to-powerpoint/ http://localhost:*/tools/pdf-to-powerpoint/ https://maxngo.io.vn/tools/pdf-tools/ http://127.0.0.1:*/tools/pdf-tools/ http://localhost:*/tools/pdf-tools/ https://maxngo.io.vn/tools/pdf-to-word/ http://127.0.0.1:*/tools/pdf-to-word/ http://localhost:*/tools/pdf-to-word/; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>PDF to PowerPoint MaxNgo</title>
+<link rel="canonical" href="https://maxngo.io.vn/tools/pdf-to-powerpoint/">
+<link rel="stylesheet" href="../pdf-to-word/style.css">
+<script defer src="../pdf-tools/vendor/jszip.min.js"></script>
+<script defer src="vendor/pptxgen.min.js"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body><main>
+<nav><a href="../../cong-cu-marketing/">Công cụ Marketing</a> / <a href="../pdf-to-word/">PDF to Word MaxNgo</a></nav>
+<header><h1>PDF to PowerPoint MaxNgo</h1><p>Chuyển mỗi trang PDF thành một slide ảnh, kể cả PDF scan. Tệp được xử lý trên thiết bị.</p></header>
+<section class="options" aria-label="Thiết lập chuyển đổi">
+<label for="file">Tệp PDF <small>Tối đa 50 MB, 300 trang. Xuất tối đa 40 slide mỗi lượt.</small></label>
+<input id="file" type="file" disabled accept=".pdf,application/pdf">
+<fieldset id="settings" disabled>
+<div class="fields">
+<label>Trang cần xuất<input id="range" maxlength="350" placeholder="Tất cả hoặc ví dụ 1–3, 5"></label>
+<label>Khổ slide<select id="layout"><option value="LAYOUT_WIDE">Ngang 16:9</option><option value="LAYOUT_4X3">Ngang 4:3</option></select></label>
+</div>
+<p><small>Trang PDF được căn giữa và giữ tỷ lệ. Bạn có thể di chuyển hoặc đổi kích thước ảnh trong PowerPoint. Chữ và bảng trên ảnh không chỉnh sửa riêng được.</small></p>
+<div class="actions"><button id="convert">Tạo PowerPoint</button><button id="cancel" hidden>Hủy</button><a id="download" hidden>Tải PPTX</a></div>
+</fieldset>
+<p id="status" role="status">Chọn một tệp PDF để bắt đầu.</p>
+<div id="progressGroup" hidden><progress id="progress" max="100" value="0" aria-label="Tiến trình tạo PowerPoint"></progress><output id="percent" for="progress">0%</output></div>
+</section>
+<aside class="usage-note" aria-label="Lưu ý sử dụng">
+<p><strong>Lưu ý sử dụng.</strong> Công cụ được phát triển để hỗ trợ học tập và làm việc. Chỉ xử lý tài liệu bạn có quyền sử dụng. Không dùng công cụ để giả mạo tài liệu, gian lận hoặc vi phạm quyền của người khác. Hãy đối chiếu kết quả với bản gốc trước khi sử dụng hoặc chia sẻ.</p>
+<p><a href="../../privacy/">Chính sách quyền riêng tư</a></p>
+</aside>
+</main></body>
+</html>
