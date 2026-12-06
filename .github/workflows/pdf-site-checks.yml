@@ -1,0 +1,22 @@
+name: Kiểm tra trang chủ và công cụ PDF
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra metadata, tài nguyên và liên kết
+        run: python3 scripts/check-pdf-release.py
+      - name: Kiểm tra cú pháp JavaScript của công cụ PDF
+        run: |
+          find tools -maxdepth 2 -type f \( -path 'tools/pdf-*/*.mjs' -o -path 'tools/image-pdf/*.mjs' -o -path 'tools/word-to-pdf/*.mjs' \) -exec sh -c 'for file do node --check "$file" || exit 1; done' sh {} +
+          node --check assets/site-navigation.js

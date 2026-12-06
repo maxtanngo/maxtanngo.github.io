@@ -1,2 +1,9 @@
 body.pdf-hub-page{margin:0;background:#151e17;color:#f4f6ef;font:16px/1.5 system-ui,sans-serif}
 .pdf-hub-page main>p:last-child a{color:#c9f465}
+
+.pdf-guide{max-width:790px}
+.pdf-guide ol{padding-left:1.5rem}
+.pdf-guide li{margin:.7rem 0}
+.pdf-guide-action{display:inline-block;border-radius:7px;background:#244db7;color:white;padding:.55rem .85rem;text-decoration:none;font-weight:650}
+.pdf-guide-index{padding-block:24px 12px}
+.pdf-guide-index h2{margin-top:0}
