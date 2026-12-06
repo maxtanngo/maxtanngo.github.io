@@ -1,5 +1,5 @@
-// Optional HTTPS URLs supplied by the owner after staging validation.
+// GitHub Actions publishes the verified snapshot to the scholarship-data branch.
 export const config = {
   workerUrl: "",
-  snapshotUrl: "",
+  snapshotUrl: "https://raw.githubusercontent.com/maxtanngo/maxtanngo.github.io/scholarship-data/snapshot.json",
 };
