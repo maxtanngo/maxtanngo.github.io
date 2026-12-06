@@ -31,6 +31,11 @@ td,th{text-align:left;padding:.65rem;border:1px solid #d3deef;overflow-wrap:anyw
         ["Nguồn", "Tình trạng", "Lỗi danh mục tin", "Lần thử gần nhất", "Thay đổi gần nhất"],
         ((name, row.get("health", "—"), row.get("feedError", "—"), row.get("attemptedAt", "—"), row.get("changedAt", "—"))
          for name, row in sources.items()),
+    ) + "</section><section><h2>Theo dõi danh mục</h2>" + table(
+        ["Nguồn", "Tình trạng", "Lần thử gần nhất", "Lần đọc thành công", "Cần rà soát", "Thông báo ứng viên"],
+        ((name, row.get("health", "—"), row.get("attemptedAt", "—"), row.get("checkedAt", "—"),
+          "Có" if row.get("pending") else "—", row.get("candidateUrl", "—"))
+         for name, row in state.get("watch", {}).items()),
     ) + "</section><section><h2>Dịch vụ AI</h2>" + table(
         ["Dịch vụ", "Trạng thái"], state.get("ai", {}).items(),
     ) + f"</section><section><h2>Hàng đợi ({len(queue)})</h2>" + table(

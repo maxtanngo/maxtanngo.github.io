@@ -85,7 +85,7 @@ try {
   assert(await evaluate("document.querySelectorAll('#study-courses > li:not([hidden])').length") < originalCount);
   await evaluate("document.querySelector('a[href=\"./san-hoc-bong/\"]').click()");
   await eventually(async () => (await count()) === 10, "Scholarship seed did not render");
-  assert.equal(await evaluate("document.querySelectorAll('#results a[href^=\"https://\"]').length"), 10);
+  assert.equal(await evaluate("document.querySelectorAll('#results .official-source').length"), 10);
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length"), 2);
   console.log("PASS desktop entry, existing study filter, ten official links and two-column layout");
 
@@ -129,6 +129,13 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { mobile: true, width: 360, height: 780, deviceScaleFactor: 2 });
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length"), 1);
   assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"), true);
+  await evaluate("document.getElementById('school').click()");
+  assert.equal(await count(), 8);
+  await evaluate("document.querySelector('[data-save=ubc-international-scholars]').click()");
+  await evaluate("document.getElementById('saved').click()");
+  assert.equal(await count(), 1);
+  await send("Page.reload");
+  await eventually(() => evaluate("document.querySelector('[data-save=ubc-international-scholars]')?.getAttribute('aria-pressed') === 'true'"), "Mobile save did not survive reload");
   assert.deepEqual(errors, []);
   console.log("PASS mobile 360 px layout, no horizontal overflow or JavaScript exceptions");
 } finally {

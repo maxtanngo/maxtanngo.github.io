@@ -32,7 +32,7 @@ test("expanded catalog is compatible with D1 and includes the AFS deadline", asy
   assert.equal(bundled.items.length, 10);
   assert(validSnapshot(bundled));
   const afs = bundled.items.find((item) => item.id === "afs-vietnam-2027");
-  const now = Date.parse("2026-12-02T07:00:00Z");
+  const now = Date.parse(afs.checkedAt);
   assert.equal(statusOf(afs, now), "open");
   assert.equal(statusOf(afs, Date.parse("2027-01-17T16:59:00Z")), "expired");
   const env = environment();
@@ -110,4 +110,21 @@ test("stale D1 backup reconciliation and invalid or oversized JSON fallback", as
   const bad = (x) => x === url ? new Response("x".repeat(100_000)) : Response.json(seed);
   assert.equal((await loadSnapshot(options, bad, now)).source, "snapshot");
   await assert.rejects(loadSnapshot(options, () => new Response("bad"), now));
+});
+
+test("validated deadline offsets, due-day precision, review warnings and distinct editions", () => {
+  const original = bundled.items[0];
+  const snapshot = (items) => ({ ...bundled, items });
+  const base = { ...original, programId: original.id };
+  assert(validSnapshot(snapshot([base])));
+  const wrongZone = { ...base, deadlines: [{ ...base.deadlines[0], offsetMinutes: 60 }] };
+  assert.equal(validSnapshot(snapshot([wrongZone])), false);
+  const exact = base.deadlines[0];
+  assert.equal(validSnapshot(snapshot([{ ...base, deadlines: [{ ...exact, date: "2026-12-02" }] }])), false);
+  assert.equal(validSnapshot(snapshot([base, { ...base, id: "duplicate" }])), false);
+  assert(validSnapshot(snapshot([base, { ...base, id: "second-cycle", cycle: "2028" }])));
+  const now = Date.parse("2026-11-26T05:00:00Z");
+  assert.equal(statusOf({ ...base, reviewPending: true, eligibilityVN: "unknown" }, now), "unknown");
+  assert.equal(statusOf({ ...base, archived: true }, now), "closed");
+  assert.equal(statusOf(base, Date.parse(base.closesAt)), "expired");
 });

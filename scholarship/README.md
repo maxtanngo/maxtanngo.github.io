@@ -30,6 +30,13 @@ Danh mục gồm 10 chương trình, trong đó 8 chương trình ở bậc trun
 
 AFS, UWC Việt Nam, MEXT Đại học, Lester B. Pearson, NUS ASEAN và NTU ASEAN dùng `reviewMode: manual`. AFS công bố hạn 23:59 ngày 17/01/2027 (giờ Việt Nam) trên trang tiếng Anh. Trang trả HTTP 403 khi crawler truy cập trực tiếp. Crawler xuất thông tin đã duyệt cùng ngày đối chiếu gốc và bỏ qua tạo bản dịch AI cho các mục này. Khi nguồn công bố đợt mới, cập nhật `reviewed`, mô tả hoặc URL theo thông báo rồi chạy `python3 scholarship/crawl.py --seed`.
 
+## Theo dõi nguồn và duyệt kỳ tuyển
+
+- `catalog.json` chứa nguồn chính thức ưu tiên. `watch` kiểm tra thay đổi trang. `manual` là nguồn cần con người đối chiếu vì lỗi truy cập hoặc cấu trúc nguồn. Lượt tự động tối đa 10 trang theo danh mục, ưu tiên nguồn có kỳ đang tuyển đã xác nhận mỗi ngày, còn lại theo vòng tuần. Mỗi trang có một lần thử mỗi lượt, kiểm tra robots.txt trước, giới hạn 15 giây cho mỗi yêu cầu mạng và có khoảng nghỉ giữa các yêu cầu cùng máy chủ trong lượt.
+- Lịch chính dùng `refresh.py`. Chạy thử tại máy bằng `python3 scholarship/refresh.py --state /tmp/maxngo-state.json --out /tmp/maxngo-snapshot.json`. Chạy lại với cùng state để theo dõi các nguồn đến hạn. `--force` bỏ qua lịch đến hạn nhưng vẫn giữ giới hạn 10 trang và ưu tiên nguồn chưa kiểm tra. Trang vận hành đọc state bằng `monitor.py --state`.
+- Dấu vân tay trang thay đổi, link thông báo ASEAN mới và lỗi truy cập được đưa vào hàng rà. Các bộ đọc UBC, Chevening và DFAT chỉ làm mới dữ kiện khớp kỳ và hạn đã duyệt. Đổi hạn hoặc sang kỳ mới cần cập nhật `sources.json` sau khi kiểm tra thông báo. State giữ kỳ cũ theo mã chương trình + kỳ tuyển, với ID tách riêng cho kỳ mới. Giữ state giữa các lượt để giữ lịch sử. Snapshot công khai ưu tiên kỳ hiện tại và tối đa 55 thẻ tổng cộng. AI của crawler cũ vẫn dùng được cho bản dịch nháp riêng. Lịch chính không gọi AI.
+- Tại **Actions → MaxNgo Scholarship data → Run workflow**, chọn **preview** để chạy thử trên nhánh có bản cập nhật. Preview dùng tệp tạm trên runner và ghi tóm tắt. Chế độ công khai yêu cầu `scholarship-data` cùng cờ `SCHOLARSHIP_ENABLED`. Chỉ cấu hình URL Worker và JSON từ xa sau khi kiểm tra Worker mới trên D1 staging, quyền ghi nhánh và fallback. Triển khai Worker có schema mới trước khi bật ghi vào Worker. Website tiếp tục dùng snapshot đi kèm nếu cấu hình chưa có hoặc nguồn từ xa lỗi.
+
 ## Luồng dữ liệu
 
 1. Crawler chỉ tải các URL HTTPS đã đăng ký. Nó kiểm tra robots.txt, chặn chuyển hướng tự động và giới hạn thời gian chờ, kích thước tài liệu. Các bộ đọc nhận diện dấu hiệu và hạn theo từng nguồn. Crawler theo dõi thay đổi qua hàm băm văn bản và loại trùng theo ID, URL chuẩn hoặc tên chương trình cùng đơn vị và quốc gia. Nguồn lỗi hạ trạng thái xuống chưa xác nhận và giữ mốc đối chiếu lần trước; các nguồn khác vẫn chạy.
@@ -69,7 +76,7 @@ AFS, UWC Việt Nam, MEXT Đại học, Lester B. Pearson, NUS ASEAN và NTU ASE
 
 ## Theo dõi và giới hạn
 
-Workflow chạy lúc 01:23 và 13:23 UTC, tương ứng 08:23 và 20:23 giờ Việt Nam, phụ thuộc lịch GitHub Actions. Để xem chi tiết vận hành, tải `state.json` từ nhánh dữ liệu và chạy `python3 scholarship/monitor.py --state /path/to/state.json`. State trên nhánh public chứa mã nguồn đã đăng ký, dấu thời gian, tình trạng và bản dịch từ mô tả chương trình công khai. Không đưa hồ sơ, dữ liệu cá nhân, hay khóa vào registry, snapshot hoặc state. Khi nguồn đổi tổ chức trang, kiểm tra thông báo gốc và cập nhật bộ đọc cùng test.
+Workflow chạy lúc 01:23 UTC, tương ứng 08:23 giờ Việt Nam, phụ thuộc lịch GitHub Actions. Để xem chi tiết vận hành, tải `state.json` từ nhánh dữ liệu và chạy `python3 scholarship/monitor.py --state /path/to/state.json`. State trên nhánh public chứa mã nguồn đã đăng ký, dấu thời gian, tình trạng và bản dịch từ mô tả chương trình công khai. Không đưa hồ sơ, dữ liệu cá nhân, hay khóa vào registry, snapshot hoặc state. Khi nguồn đổi tổ chức trang, kiểm tra thông báo gốc và cập nhật bộ đọc cùng test.
 
 Chi phí dịch vụ dự kiến là **0 USD** khi dùng các gói miễn phí đã xác nhận và còn hạn mức. Mỗi lượt chạy gọi tối đa bốn lệnh AI ngắn. Workers Free có 10.000 Neurons AI mỗi ngày. D1 Free có 5 triệu dòng đọc và 100.000 dòng ghi mỗi ngày, với các giới hạn cấp tài khoản. Khi các hạn mức bị chạm, queue hoặc snapshot dự phòng tiếp tục phục vụ. GitHub Actions dùng runner tiêu chuẩn cho kho công khai.
 

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "sg-moe",
+    "country": "Singapore",
+    "level": "Trung học",
+    "url": "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarship/vietnam",
+    "mode": "watch",
+    "priority": 1
+  },
+  {
+    "id": "sg-embassy",
+    "country": "Singapore",
+    "level": "Trung học",
+    "url": "https://hanoi.mfa.gov.sg/mission-updates/",
+    "mode": "watch",
+    "priority": 1
+  },
+  {
+    "id": "afs",
+    "country": "Đức",
+    "level": "Trao đổi",
+    "url": "https://vietnam.afs.org/en/",
+    "mode": "manual",
+    "priority": 1
+  },
+  {
+    "id": "afs-fr",
+    "country": "Pháp",
+    "level": "Trao đổi",
+    "url": "https://vietnam.afs.org/chuong-trinh-trao-doi-tai-phap/",
+    "mode": "manual",
+    "priority": 1
+  },
+  {
+    "id": "uwc",
+    "country": "Nhiều quốc gia",
+    "level": "Trung học",
+    "url": "https://vn.uwc.org/how-to-apply/",
+    "mode": "watch",
+    "priority": 1
+  },
+  {
+    "id": "afs-kakehashi",
+    "country": "Nhật Bản",
+    "level": "Trao đổi",
+    "url": "https://afs.org/asia-kakehashi/",
+    "mode": "manual",
+    "priority": 1
+  },
+  {
+    "id": "mext",
+    "country": "Nhật Bản",
+    "level": "Đại học",
+    "url": "https://www.vn.emb-japan.go.jp/itpr_ja/mext2027vn.html",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "jasso",
+    "country": "Nhật Bản",
+    "level": "Đại học",
+    "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "kyoto",
+    "country": "Nhật Bản",
+    "level": "Đại học",
+    "url": "https://www.iup.kyoto-u.ac.jp/",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "gks",
+    "country": "Hàn Quốc",
+    "level": "Đại học",
+    "url": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "kaist",
+    "country": "Hàn Quốc",
+    "level": "Đại học",
+    "url": "https://admission.kaist.ac.kr/intl-undergraduate/financial-aid/scholarships",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "ubc",
+    "country": "Canada",
+    "level": "Đại học",
+    "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "pearson",
+    "country": "Canada",
+    "level": "Đại học",
+    "url": "https://future.utoronto.ca/pearson-scholarships",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "york",
+    "country": "Canada",
+    "level": "Đại học",
+    "url": "https://futurestudents.yorku.ca/financing-your-degree/scholarships-bursaries",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "waterloo",
+    "country": "Canada",
+    "level": "Đại học",
+    "url": "https://uwaterloo.ca/future-students/financing/scholarships",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "nus",
+    "country": "Singapore",
+    "level": "Đại học",
+    "url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/asean-undergraduate-scholarship",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "ntu",
+    "country": "Singapore",
+    "level": "Đại học",
+    "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/asean-undergraduate-scholarship",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "smu",
+    "country": "Singapore",
+    "level": "Đại học",
+    "url": "https://admissions.smu.edu.sg/financial-matters/financial-aid",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "ucl",
+    "country": "Vương quốc Anh",
+    "level": "Đại học",
+    "url": "https://www.ucl.ac.uk/scholarships/ucl-global-undergraduate-scholarship",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "oxford",
+    "country": "Vương quốc Anh",
+    "level": "Đại học",
+    "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-support/reach-oxford-scholarship",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "cambridge",
+    "country": "Vương quốc Anh",
+    "level": "Đại học",
+    "url": "https://www.cambridgetrust.org/scholarship/cambridge-trust-global-impact-scholarship/",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "yale",
+    "country": "Hoa Kỳ",
+    "level": "Đại học",
+    "url": "https://admissions.yale.edu/international",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "mit",
+    "country": "Hoa Kỳ",
+    "level": "Đại học",
+    "url": "https://sfs.mit.edu/undergraduate-students/types-of-aid/mit-scholarship/",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "harvard",
+    "country": "Hoa Kỳ",
+    "level": "Đại học",
+    "url": "https://college.harvard.edu/financial-aid",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "princeton",
+    "country": "Hoa Kỳ",
+    "level": "Đại học",
+    "url": "https://admission.princeton.edu/financial-aid",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "monash",
+    "country": "Úc",
+    "level": "Đại học",
+    "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "melbourne",
+    "country": "Úc",
+    "level": "Đại học",
+    "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-undergraduate-scholarship",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "anu",
+    "country": "Úc",
+    "level": "Đại học",
+    "url": "https://study.anu.edu.au/scholarships/find-scholarship/anu-chancellors-international-scholarship",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "hungary",
+    "country": "Hungary",
+    "level": "Đại học",
+    "url": "https://stipendiumhungaricum.hu/partners/",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "turkiye",
+    "country": "Thổ Nhĩ Kỳ",
+    "level": "Đại học",
+    "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "aalto",
+    "country": "Phần Lan",
+    "level": "Đại học",
+    "url": "https://www.aalto.fi/en/admission-services/aalto-university-scholarships-for-international-students",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "icdf",
+    "country": "Đài Loan",
+    "level": "Đại học",
+    "url": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31562&mp=2",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "hku",
+    "country": "Hồng Kông",
+    "level": "Đại học",
+    "url": "https://admissions.hku.hk/fees-and-scholarships/scholarships",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "hkust",
+    "country": "Hồng Kông",
+    "level": "Đại học",
+    "url": "https://join.hkust.edu.hk/fees-and-scholarships",
+    "mode": "watch",
+    "priority": 2
+  },
+  {
+    "id": "nyuad",
+    "country": "Các Tiểu vương quốc Ả Rập Thống nhất",
+    "level": "Đại học",
+    "url": "https://nyuad.nyu.edu/en/admissions/undergraduate/financial-support.html",
+    "mode": "manual",
+    "priority": 2
+  },
+  {
+    "id": "chevening",
+    "country": "Vương quốc Anh",
+    "level": "Thạc sĩ",
+    "url": "https://www.chevening.org/scholarship/vietnam/",
+    "mode": "watch",
+    "priority": 3
+  },
+  {
+    "id": "dfat",
+    "country": "Úc",
+    "level": "Thạc sĩ",
+    "url": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships-opening-and-closing-dates",
+    "mode": "watch",
+    "priority": 3
+  }
+]

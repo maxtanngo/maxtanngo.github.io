@@ -37,7 +37,7 @@ function element(tag, text, className) {
 
 function renderCard(item, state) {
   const card = element("li", null, "card");
-  const details = cardDetails.get(item.id);
+  const details = cardDetails.get(item.programId ?? item.id);
   if (details) {
     const figure = element("figure", null, "campus");
     const photo = element("img");
@@ -71,18 +71,42 @@ function renderCard(item, state) {
     content.append(note);
   }
 
+  const eligibility = item.eligibilityVN === "confirmed"
+    ? "Người Việt đủ điều kiện về quốc tịch" : "Chưa xác nhận điều kiện quốc tịch Việt Nam";
+  content.append(element("p", eligibility, "card-note"));
+  if (item.reviewPending) {
+    content.append(element("p", "Nguồn cần rà soát. Các mốc bên dưới là thông tin đã đối chiếu trước đó.", "card-note"));
+  }
+  for (const [label, value] of [["Quốc tịch", item.nationality], ["Yêu cầu", item.requirements], ["Tài trợ gồm", item.coverage]]) {
+    if (!value) continue;
+    const note = element("p", null, "card-note");
+    note.append(element("strong", label), document.createTextNode(value));
+    content.append(note);
+  }
+
   const deadline = element("div", null, "deadline");
   const deadlineLabel = (item.closesAt || item.deadlineOn) && state === "unknown" ? "Hạn đã ghi nhận" : "Hạn nộp";
   const deadlineValue = item.closesAt
     ? `${dates.format(Date.parse(item.closesAt))} (giờ Việt Nam)`
     : item.deadlineOn?.split("-").reverse().join("/") || "Xem trên trang chính thức";
-  deadline.append(element("span", deadlineLabel), element("strong", deadlineValue));
+  const deadlineKinds = { scholarship: "Hạn học bổng", admission: "Hạn nhập học", nomination: "Hạn đề cử" };
+  if (item.deadlines?.length) {
+    for (const entry of item.deadlines) {
+      const value = entry.at
+        ? `${dates.format(Date.parse(entry.at))} (giờ Việt Nam) · ${entry.local.replace("T", " ")} ${entry.zone}`
+        : entry.date.split("-").reverse().join("/");
+      deadline.append(element("span", deadlineKinds[entry.kind]), element("strong", value));
+    }
+  } else {
+    deadline.append(element("span", deadlineLabel), element("strong", deadlineValue));
+  }
   deadline.append(element("small", `Đối chiếu nguồn · ${dates.format(Date.parse(item.checkedAt))}`));
   content.append(deadline);
 
   const actions = element("div", null, "card-actions");
   const link = element("a", "Xem nguồn chính thức ↗");
   link.href = item.url;
+  link.className = "official-source";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   const save = element("button", "Lưu học bổng");
@@ -109,7 +133,15 @@ function renderCard(item, state) {
       updateSave();
     }
   });
-  actions.append(link, save);
+  actions.append(link);
+  if (item.applyUrl && !item.archived && state !== "expired" && state !== "closed") {
+    const apply = element("a", "Cổng nộp hồ sơ ↗");
+    apply.href = item.applyUrl;
+    apply.target = "_blank";
+    apply.rel = "noopener noreferrer";
+    actions.append(apply);
+  }
+  actions.append(save);
   content.append(actions);
   card.append(content);
   return card;

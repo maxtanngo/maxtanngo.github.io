@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from time import sleep
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -44,7 +45,7 @@ def request(url, payload=None, headers=None, limit=LIMIT, method=None):
         return data.decode("utf-8", errors="replace")
 
 
-def fetch_source(url):
+def fetch_source(url, *, page_delay=0):
     parts = urlsplit(url)
     robots_url = f"{parts.scheme}://{parts.netloc}/robots.txt"
     robots = RobotFileParser(robots_url)
@@ -56,6 +57,8 @@ def fetch_source(url):
     else:
         if not robots.can_fetch(USER_AGENT, url):
             raise ValueError("robots.txt disallows crawling")
+    if page_delay:
+        sleep(page_delay)
     return request(url)
 
 
@@ -364,7 +367,9 @@ def run(registry, state, now, env, seed=False, fetch=fetch_source):
                     state["queue"][identifier] = {"revision": revision, "attempts": 0}
             else:
                 state["queue"].pop(identifier, None)
-        items.append({**{key: source[key] for key in PUBLIC_FIELDS}, **evidence, "url": public_url})
+        details = {key: source[key] for key in ("eligibilityVN", "nationality", "requirements",
+                                                   "coverage", "deadlines", "applyUrl") if key in source}
+        items.append({**{key: source[key] for key in PUBLIC_FIELDS}, **details, **evidence, "url": public_url})
     if not seed:
         process_queue(sources, state, env, now)
     return {"schema": 1, "generatedAt": iso(now), "items": items}

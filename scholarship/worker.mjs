@@ -7,6 +7,8 @@ const writeSQL = `INSERT INTO public_snapshot (id, generated_at, body) VALUES (1
 const publicKeys = new Set([
   "id", "title", "provider", "country", "level", "funding", "url", "description",
   "signal", "checkedAt", "opensAt", "closesAt", "deadlineOn", "cycle",
+  "programId", "eligibilityVN", "nationality", "requirements", "coverage", "deadlines",
+  "applyUrl", "reviewPending", "archived",
 ]);
 
 async function authorized(auth, secret) {

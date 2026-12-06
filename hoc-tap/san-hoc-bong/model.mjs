@@ -15,6 +15,31 @@ function timestamp(value) {
   return Number.isFinite(time) && new Date(time).toISOString() === value.replace("Z", ".000Z");
 }
 
+const deadlineKinds = new Set(["scholarship", "admission", "nomination"]);
+
+function validDeadline(entry) {
+  if (!entry || !deadlineKinds.has(entry.kind)) return false;
+  if (Object.keys(entry).some((key) => !["kind", "date", "at", "local", "zone", "offsetMinutes"].includes(key))) return false;
+  if (entry.date !== undefined) {
+    return Object.keys(entry).length === 2 && typeof entry.date === "string"
+      && timestamp(entry.date + "T00:00:00Z");
+  }
+  return timestamp(entry.at) && typeof entry.local === "string" && timestamp(entry.local + ":00Z")
+    && typeof entry.zone === "string" && entry.zone.trim() && entry.zone.length <= 100
+    && Number.isInteger(entry.offsetMinutes) && entry.offsetMinutes >= -720 && entry.offsetMinutes <= 840
+    && Date.parse(entry.local + ":00Z") - entry.offsetMinutes * 60_000 === Date.parse(entry.at);
+}
+
+function publicUrl(value) {
+  try {
+    const url = new URL(value);
+    return typeof value === "string" && value.length <= 500 && url.protocol === "https:"
+      && !url.username && !url.password && !url.port && !url.search && !url.hash;
+  } catch {
+    return false;
+  }
+}
+
 function validItem(item) {
   if (!item || typeof item.id !== "string" || !/^[a-z0-9-]{1,100}$/.test(item.id)
       || !fields.every((field) => typeof item[field] === "string" && item[field].trim() && item[field].length <= 500)
@@ -25,20 +50,23 @@ function validItem(item) {
       || (item.deadlineOn !== undefined && (typeof item.deadlineOn !== "string"
         || !timestamp(item.deadlineOn + "T00:00:00Z")))
       || (item.signal === "window" && !item.closesAt)) return false;
-  try {
-    const url = new URL(item.url);
-    return url.protocol === "https:" && !url.username && !url.password && !url.port
-      && !url.search && !url.hash && item.url.length <= 500;
-  } catch {
-    return false;
-  }
+  if (item.programId !== undefined && (typeof item.programId !== "string" || !/^[a-z0-9-]{1,100}$/.test(item.programId))) return false;
+  if (item.eligibilityVN !== undefined && !["confirmed", "unknown"].includes(item.eligibilityVN)) return false;
+  if (["reviewPending", "archived"].some((key) => item[key] !== undefined && typeof item[key] !== "boolean")) return false;
+  if (["nationality", "requirements", "coverage"].some((key) =>
+    item[key] !== undefined && (typeof item[key] !== "string" || !item[key].trim() || item[key].length > 500))) return false;
+  if (item.deadlines !== undefined && (!Array.isArray(item.deadlines) || item.deadlines.length > 8
+    || !item.deadlines.every(validDeadline))) return false;
+  return publicUrl(item.url) && (item.applyUrl == null || publicUrl(item.applyUrl));
 }
 
 export function validSnapshot(snapshot) {
   return snapshot?.schema === 1 && timestamp(snapshot.generatedAt) && Array.isArray(snapshot.items)
     && snapshot.items.length > 0 && snapshot.items.length <= 100
     && snapshot.items.every((item) => validItem(item) && item.checkedAt <= snapshot.generatedAt)
-    && new Set(snapshot.items.map((item) => item.id)).size === snapshot.items.length;
+    && new Set(snapshot.items.map((item) => item.id)).size === snapshot.items.length
+    && new Set(snapshot.items.map((item) => JSON.stringify([item.programId ?? item.id, item.cycle ?? ""])))
+      .size === snapshot.items.length;
 }
 
 export function isFresh(value, now = Date.now()) {
@@ -47,9 +75,10 @@ export function isFresh(value, now = Date.now()) {
 }
 
 export function statusOf(item, now = Date.now()) {
-  if (item.closesAt && now >= Date.parse(item.closesAt) && item.signal !== "closed") return "expired";
+  if (item.archived || item.signal === "closed") return "closed";
+  if (item.closesAt && now >= Date.parse(item.closesAt)) return "expired";
+  if (item.reviewPending) return "unknown";
   if (!isFresh(item.checkedAt, now)) return "unknown";
-  if (item.signal === "closed") return "closed";
   if (item.signal !== "window") return "unknown";
   return item.opensAt && now < Date.parse(item.opensAt) ? "upcoming" : "open";
 }
