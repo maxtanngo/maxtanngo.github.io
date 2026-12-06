@@ -59,7 +59,7 @@ function library() {
     const card = element('article', undefined, 'card');
     const start = link('Mở bài luyện', '#thi');
     start.onclick = () => { selectedPractice = paper; if (location.hash === '#thi') render(); };
-    card.append(element('h3', paper.title), element('p', paper.questions.length + ' câu · ' + paper.duration / 60 + ' phút'), start);
+    card.append(element('h3', paper.title), element('p', 'MaxNgo tự biên soạn', 'status'), element('p', paper.questions.length + ' câu · ' + paper.duration / 60 + ' phút'), start);
     choices.append(card);
   }
   const query = view.querySelector('#query');
@@ -79,8 +79,8 @@ function library() {
         element('h3', source.title), element('p', source.owner), link('Mở trang nguồn ↗', source.url));
       if (source.rights === 'link-only') card.append(element('p', 'Đang chờ giấy phép sử dụng · Chỉ dẫn nguồn', 'status'));
       if (source.paperMatches?.length) {
-        card.append(element('p', 'Mã đề đã ghép nguồn đáp án · ' + source.paperMatches.map(paper => paper.code).join(', ')),
-          link('Mở bảng đáp án chính thức ↗', source.answerCandidate));
+        card.append(element('p', 'Mã đề đã ghép nguồn đáp án · ' + source.paperMatches.map(paper => paper.code).join(', ')));
+        if (source.answerCandidate) card.append(link('Mở bảng đáp án chính thức ↗', source.answerCandidate));
       }
       return card;
     }));
@@ -165,7 +165,7 @@ function questionReview(question, index, state) {
   article.append(element('h3', 'Câu ' + (index + 1) + ' · ' + question.topic),
     element('p', question.prompt), element('p', 'Bài làm của bạn · ' + display),
     element('p', mark === null ? 'Tự luận · Tự đối chiếu lời giải' : mark + '/' + question.max + ' điểm'),
-    element('p', question.explanation));
+    element('p', question.explanation, 'worked-solution'));
   return article;
 }
 function practiceSelect(current, onChange) {
@@ -181,7 +181,7 @@ function practiceSelect(current, onChange) {
 function exam() {
   const active = state && !state.result;
   const practice = active ? findPractice(state.practiceId) : selectedPractice;
-  heading(practice.title, 'Bài luyện tự biên soạn · Thang điểm của bài luyện');
+  heading(practice.title, 'MaxNgo tự biên soạn · Thang điểm của bài luyện');
   const actions = element('div', undefined, 'actions');
   if (!active) {
     view.append(practiceSelect(practice, paper => { selectedPractice = paper; render(); }));
@@ -220,7 +220,7 @@ function exam() {
     updateAttempt();
     render();
   }, true));
-  const help = element('p');
+  const help = element('p', undefined, 'worked-solution');
   help.setAttribute('role', 'status');
   if (!timed) {
     actions.append(button('Gợi ý', () => { help.textContent = tutor(question, 'hint'); }, true),
@@ -301,7 +301,7 @@ function tutorView() {
   let paper = selectedPractice;
   const panel = element('section', undefined, 'panel');
   const prompt = element('p');
-  const answer = element('p');
+  const answer = element('p', undefined, 'worked-solution');
   answer.setAttribute('role', 'status');
   const selected = () => paper.questions[Number(select.value)];
   function update() { prompt.textContent = selected().prompt; answer.textContent = ''; }
@@ -321,7 +321,7 @@ function tutorView() {
     const token = ++request;
     const question = selected();
     if (publicRelease) {
-      answer.textContent = 'Biên soạn · ' + tutor(question, action);
+      answer.textContent = 'MaxNgo tự biên soạn · ' + tutor(question, action);
       return;
     }
     answer.textContent = 'Đang lấy hướng dẫn…';
@@ -331,7 +331,7 @@ function tutorView() {
       const result = await response.json();
       if (token === request) answer.textContent = (result.mode === 'model' ? 'AI · ' : 'Biên soạn · ') + result.text;
     } catch {
-      if (token === request) answer.textContent = 'Biên soạn · ' + tutor(question, action);
+      if (token === request) answer.textContent = 'MaxNgo tự biên soạn · ' + tutor(question, action);
     }
   }
   actions.append(button('Gợi ý', () => ask('hint')),
