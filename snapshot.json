@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-06T23:36:42Z",
+  "items": [
+    {
+      "id": "ubc-international-scholars",
+      "title": "UBC International Scholars Program",
+      "provider": "University of British Columbia",
+      "country": "Canada",
+      "level": "Đại học",
+      "funding": "Theo nhu cầu tài chính",
+      "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "description": "Học bổng cho sinh viên quốc tế có thành tích học tập tốt, thể hiện năng lực lãnh đạo và cần hỗ trợ tài chính. Hỏi trường phổ thông về việc đề cử.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Ứng viên quốc tế cần giấy phép du học Canada.",
+      "requirements": "Thành tích cao, nhu cầu tài chính đáng kể, đề cử của trường và nhận xét của giáo viên.",
+      "coverage": "Mức hỗ trợ được xét theo nhu cầu tài chính.",
+      "deadlines": [
+        {
+          "kind": "scholarship",
+          "at": "2026-12-02T19:00:00Z",
+          "zone": "PCT (UTC−7)",
+          "local": "2026-12-02T12:00",
+          "offsetMinutes": -420
+        },
+        {
+          "kind": "admission",
+          "at": "2026-12-02T19:00:00Z",
+          "zone": "PCT (UTC−7)",
+          "local": "2026-12-02T12:00",
+          "offsetMinutes": -420
+        }
+      ],
+      "applyUrl": "https://you.ubc.ca/applying-ubc/how-to-apply/",
+      "checkedAt": "2026-11-26T04:10:00Z",
+      "signal": "window",
+      "closesAt": "2026-12-02T19:00:00Z",
+      "cycle": "Nhập học tháng 9/2027",
+      "programId": "ubc-international-scholars",
+      "reviewPending": true
+    },
+    {
+      "id": "chevening-vietnam",
+      "title": "Chevening Việt Nam",
+      "provider": "Chevening",
+      "country": "Vương quốc Anh",
+      "level": "Thạc sĩ",
+      "funding": "Toàn phần",
+      "url": "https://www.chevening.org/scholarship/vietnam/",
+      "description": "Chương trình của Chính phủ Anh dành cho ứng viên Việt Nam theo học các khóa thạc sĩ đủ điều kiện tại Vương quốc Anh.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Ứng viên Việt Nam theo diện Chevening Việt Nam.",
+      "requirements": "Theo điều kiện Chevening và yêu cầu từng khóa thạc sĩ đủ điều kiện.",
+      "coverage": "Học phí và hỗ trợ chi phí sinh hoạt, đi lại theo điều kiện chương trình.",
+      "deadlines": [],
+      "applyUrl": "https://www.chevening.org/apply/",
+      "checkedAt": "2026-11-26T04:10:00Z",
+      "signal": "closed",
+      "cycle": "2027–2028",
+      "programId": "chevening-vietnam"
+    },
+    {
+      "id": "australia-awards-vietnam",
+      "title": "Australia Awards Việt Nam",
+      "provider": "Bộ Ngoại giao và Thương mại Úc",
+      "country": "Úc",
+      "level": "Thạc sĩ",
+      "funding": "Toàn phần",
+      "url": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships-opening-and-closing-dates",
+      "description": "Học bổng Chính phủ Úc dành cho ứng viên Việt Nam. Đối chiếu dòng Việt Nam trên lịch chính thức và hồ sơ hướng dẫn của từng đợt.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Ứng viên Việt Nam theo hồ sơ quốc gia của chương trình.",
+      "requirements": "Kiểm tra nhóm ứng viên, kinh nghiệm và điều kiện tiếng Anh trong hướng dẫn đợt tuyển.",
+      "coverage": "Học phí, vé khứ hồi và trợ cấp sinh hoạt theo điều kiện đợt 2027.",
+      "deadlines": [
+        {
+          "kind": "scholarship",
+          "at": "2026-04-30T04:00:00Z",
+          "zone": "AEST (UTC+10)",
+          "local": "2026-04-30T14:00",
+          "offsetMinutes": 600
+        }
+      ],
+      "applyUrl": "https://oasis.dfat.gov.au/",
+      "checkedAt": "2026-11-26T04:10:00Z",
+      "signal": "window",
+      "opensAt": "2026-01-31T22:00:00Z",
+      "closesAt": "2026-04-30T04:00:00Z",
+      "cycle": "Đợt nộp hồ sơ 2026",
+      "programId": "australia-awards-vietnam"
+    },
+    {
+      "id": "asean-scholarship-vietnam",
+      "title": "ASEAN Scholarship cho Việt Nam",
+      "provider": "Bộ Giáo dục Singapore (MOE)",
+      "country": "Singapore",
+      "level": "Trung học",
+      "funding": "Toàn phần",
+      "url": "https://hanoi.mfa.gov.sg/mission-updates/aseanscholarshipay2027/",
+      "description": "Học bổng do Bộ Giáo dục Singapore quản lý, từ Secondary 3 đến Pre-University 2. Gói hỗ trợ gồm học phí, chỗ ở và trợ cấp.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Học sinh Việt Nam.",
+      "requirements": "Đợt 2027 xét học sinh lớp 8–10 theo tiêu chí của Bộ Giáo dục Singapore.",
+      "coverage": "Học phí, chỗ ở và trợ cấp theo thông báo.",
+      "deadlines": [
+        {
+          "kind": "scholarship",
+          "date": "2026-02-27"
+        }
+      ],
+      "applyUrl": "https://go.gov.sg/as-vietnam",
+      "checkedAt": "2026-11-26T04:10:00Z",
+      "signal": "closed",
+      "cycle": "Năm học 2027",
+      "deadlineOn": "2026-02-27",
+      "programId": "asean-scholarship-vietnam",
+      "reviewPending": true
+    },
+    {
+      "id": "afs-vietnam-2027",
+      "title": "Học bổng trao đổi học sinh AFS",
+      "provider": "AFS Việt Nam",
+      "country": "Pháp, Đức hoặc Ý",
+      "level": "Trung học",
+      "funding": "Theo chương trình",
+      "url": "https://vietnam.afs.org/en/",
+      "description": "Dành cho học sinh Việt Nam đang học THCS hoặc THPT tại Hà Nội hay TP.HCM, sinh từ 01/01/2010 đến 01/03/2012, có thể giao tiếp tiếng Anh. AFS quyết định nước đến. Xem mục quyền lợi và các khoản gia đình cần chuẩn bị.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Quốc tịch Việt Nam; đang học tại Hà Nội hoặc TP.HCM.",
+      "requirements": "Đang học THCS hoặc THPT, chưa tốt nghiệp THPT, sinh từ 01/01/2010 đến 01/03/2012 và có thể giao tiếp tiếng Anh.",
+      "coverage": "Phạm vi học bổng và chi phí gia đình xem tại mục quyền lợi AFS.",
+      "deadlines": [
+        {
+          "kind": "scholarship",
+          "at": "2027-01-17T16:59:00Z",
+          "zone": "Giờ Việt Nam (UTC+7)",
+          "local": "2027-01-17T23:59",
+          "offsetMinutes": 420
+        }
+      ],
+      "applyUrl": "https://application.afs.org/Vietnam/s/applynowregister",
+      "checkedAt": "2026-12-06T16:14:44Z",
+      "signal": "window",
+      "closesAt": "2027-01-17T16:59:00Z",
+      "cycle": "Đợt trao đổi 2027",
+      "programId": "afs-vietnam-2027"
+    },
+    {
+      "id": "uwc-vietnam",
+      "title": "Học bổng UWC Việt Nam",
+      "provider": "Ủy ban Quốc gia UWC Việt Nam",
+      "country": "Nhiều quốc gia",
+      "level": "Trung học",
+      "funding": "Theo nhu cầu tài chính",
+      "url": "https://vn.uwc.org/how-to-apply/",
+      "description": "Lộ trình học Tú tài Quốc tế (IB). Ứng viên là công dân Việt Nam đang sống tại Việt Nam, học lớp 10–12 và đủ 16–18 tuổi khi nhập học. Hồ sơ cần giấy đồng ý của phụ huynh hoặc người giám hộ. Xem hướng dẫn đợt 2027 và kiểm tra hạn trên cổng UWC.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Công dân Việt Nam đang sống tại Việt Nam.",
+      "requirements": "Đang học lớp 10–12, 16–18 tuổi khi nhập học và cần đồng ý của phụ huynh hoặc người giám hộ.",
+      "coverage": "Có thể hỗ trợ toàn phần hoặc một phần theo nhu cầu.",
+      "deadlines": [],
+      "applyUrl": "https://apply.uwc.org/",
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "unknown",
+      "cycle": "Nhập học 2027",
+      "programId": "uwc-vietnam"
+    },
+    {
+      "id": "mext-undergraduate-vietnam",
+      "title": "Học bổng Chính phủ Nhật Bản MEXT – Đại học",
+      "provider": "Đại sứ quán Nhật Bản tại Việt Nam",
+      "country": "Nhật Bản",
+      "level": "Đại học",
+      "funding": "Toàn phần",
+      "url": "https://www.vn.emb-japan.go.jp/itpr_ja/mext2027vn.html",
+      "description": "Dành cho thí sinh Việt Nam đã hoặc sắp tốt nghiệp THPT. Gói đại học gồm học phí, sinh hoạt phí và vé máy bay. Trong thông báo, chọn mục Lưu học sinh đại học để xem điều kiện, hồ sơ và lịch thi.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Quốc tịch Việt Nam theo thông báo MEXT của Đại sứ quán.",
+      "requirements": "Đã hoặc sắp tốt nghiệp THPT và đáp ứng điều kiện độ tuổi của đợt.",
+      "coverage": "Học phí, sinh hoạt phí, vé máy bay.",
+      "deadlines": [
+        {
+          "kind": "scholarship",
+          "date": "2026-05-29"
+        }
+      ],
+      "applyUrl": null,
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "closed",
+      "deadlineOn": "2026-05-29",
+      "cycle": "Năm tài chính 2027",
+      "programId": "mext-undergraduate-vietnam"
+    },
+    {
+      "id": "pearson-toronto",
+      "title": "Học bổng quốc tế Lester B. Pearson",
+      "provider": "University of Toronto",
+      "country": "Canada",
+      "level": "Đại học",
+      "funding": "Toàn phần",
+      "url": "https://future.utoronto.ca/pearson-scholarships",
+      "description": "Dành cho học sinh quốc tế cuối cấp THPT hoặc mới tốt nghiệp theo điều kiện của đợt. Trường THPT phải đề cử trước khi ứng viên nộp hồ sơ nhập học và hồ sơ học bổng. Gói hỗ trợ gồm học phí, sách, phụ phí và chỗ ở trong bốn năm.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Ứng viên quốc tế cần giấy phép du học; học sinh Việt Nam thuộc nhóm quốc tế.",
+      "requirements": "Trường THPT đề cử; đáp ứng điều kiện tốt nghiệp và nhập học tháng 9/2027.",
+      "coverage": "Học phí, sách, phụ phí và chỗ ở trong bốn năm.",
+      "deadlines": [
+        {
+          "kind": "nomination",
+          "date": "2026-10-09"
+        },
+        {
+          "kind": "admission",
+          "date": "2026-10-16"
+        },
+        {
+          "kind": "scholarship",
+          "date": "2026-11-06"
+        }
+      ],
+      "applyUrl": null,
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "closed",
+      "deadlineOn": "2026-11-06",
+      "cycle": "Nhập học tháng 9/2027",
+      "programId": "pearson-toronto"
+    },
+    {
+      "id": "asean-undergraduate-nus",
+      "title": "Học bổng ASEAN bậc Đại học – NUS",
+      "provider": "National University of Singapore",
+      "country": "Singapore",
+      "level": "Đại học",
+      "funding": "Học phí và trợ cấp",
+      "url": "https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/asean-undergraduate-scholarship",
+      "description": "Dành cho ứng viên ASEAN, gồm Việt Nam. Hỗ trợ học phí sau trợ cấp và có các khoản sinh hoạt, chỗ ở. NUS xét ứng viên đủ điều kiện qua hồ sơ nhập học. Xem nghĩa vụ làm việc 3 năm theo điều kiện MOE Tuition Grant.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Công dân ASEAN, bao gồm Việt Nam; trừ Singapore.",
+      "requirements": "Thành tích THPT và lãnh đạo; xét qua hồ sơ tuyển sinh đại học.",
+      "coverage": "Học phí sau MOE Tuition Grant, trợ cấp sinh hoạt, chỗ ở và máy tính.",
+      "deadlines": [],
+      "applyUrl": null,
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "unknown",
+      "cycle": "Chưa xác nhận kỳ tuyển",
+      "programId": "asean-undergraduate-nus"
+    },
+    {
+      "id": "asean-undergraduate-ntu",
+      "title": "Học bổng ASEAN bậc Đại học – NTU",
+      "provider": "Nanyang Technological University",
+      "country": "Singapore",
+      "level": "Đại học",
+      "funding": "Học phí và trợ cấp",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/asean-undergraduate-scholarship",
+      "description": "Dành cho ứng viên ASEAN, gồm Việt Nam. Hỗ trợ học phí sau trợ cấp và có các khoản sinh hoạt, chỗ ở. NTU yêu cầu nộp hồ sơ nhập học trước, rồi nộp đơn học bổng theo hạn của loại bằng THPT. Xem nghĩa vụ làm việc 3 năm theo điều kiện MOE Tuition Grant.",
+      "eligibilityVN": "confirmed",
+      "nationality": "Công dân ASEAN, bao gồm Việt Nam; trừ Singapore.",
+      "requirements": "Kết quả tương đương lớp 12, thành tích ngoại khóa và năng lực lãnh đạo.",
+      "coverage": "Học phí sau Tuition Grant, trợ cấp sinh hoạt, chỗ ở và máy tính.",
+      "deadlines": [],
+      "applyUrl": null,
+      "checkedAt": "2026-12-02T06:14:00Z",
+      "signal": "unknown",
+      "cycle": "Chưa xác nhận kỳ tuyển",
+      "programId": "asean-undergraduate-ntu"
+    }
+  ]
+}
