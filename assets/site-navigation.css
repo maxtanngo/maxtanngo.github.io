@@ -37,7 +37,7 @@ body.maxngo-has-navigation .site-header{display:none}
 body.maxngo-home #autofb-home-title{font:800 clamp(28px,4vw,48px)/1.14 var(--serif);letter-spacing:-.04em;margin:19px 0 22px;color:#eff4ee}
 body.maxngo-home #autofb-home-title span{color:#c8f36b}
 .maxngo-home #tools,.maxngo-home #responsible-use{scroll-margin-top:86px}
-@media(max-width:960px){
+@media(max-width:1120px){
  .maxngo-bar{min-height:64px;padding-block:9px}
  .maxngo-header[data-ready] .maxngo-menu-toggle{display:inline-flex;align-items:center}
  .maxngo-header[data-ready] .maxngo-menu{position:absolute;top:100%;left:0;right:0;display:none;background:#151e17;border-bottom:1px solid #455146;padding:10px 16px;max-height:calc(100dvh - 64px);overflow:auto}
@@ -47,3 +47,16 @@ body.maxngo-home #autofb-home-title span{color:#c8f36b}
  .maxngo-header:not([data-ready]) .maxngo-menu{flex-wrap:wrap}
 }
 @media(max-width:680px){.maxngo-editorial-inner{grid-template-columns:minmax(0,1fr)}}
+
+.maxngo-home-actions{display:flex;flex-wrap:wrap;gap:10px}
+.maxngo-home-actions .maxngo-pdf-action{border:1px solid #829775;color:#f4f6ef;background:#1e2a20}
+.maxngo-home-actions .maxngo-pdf-action:hover{background:#2e3e30;border-color:#c9f465}
+.pdf-hub{padding-block:clamp(30px,6vw,72px)}
+.pdf-hub h1{max-width:18ch}
+.pdf-hub .pdf-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pdf-hub .pdf-hub-grid h2{margin:0 0 10px}
+.pdf-hub .maxngo-entry:first-of-type{border-top:1px solid #455146}
+.pdf-hub .maxngo-entry{padding-inline:10px}
+.pdf-hub .pdf-hub-sample{margin-top:36px}
+.pdf-hub .pdf-hub-sample a{color:#c9f465}
+@media(max-width:820px){.pdf-hub .pdf-hub-grid{grid-template-columns:1fr;gap:22px}}
