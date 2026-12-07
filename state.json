@@ -55,7 +55,8 @@
       "checkedAt": "2026-11-26T04:10:00Z",
       "signal": "closed",
       "cycle": "2027–2028",
-      "programId": "chevening-vietnam"
+      "programId": "chevening-vietnam",
+      "reviewPending": true
     },
     "australia-awards-vietnam|Đợt nộp hồ sơ 2026": {
       "id": "australia-awards-vietnam",
@@ -85,7 +86,8 @@
       "opensAt": "2026-01-31T22:00:00Z",
       "closesAt": "2026-04-30T04:00:00Z",
       "cycle": "Đợt nộp hồ sơ 2026",
-      "programId": "australia-awards-vietnam"
+      "programId": "australia-awards-vietnam",
+      "reviewPending": true
     },
     "asean-scholarship-vietnam|Năm học 2027": {
       "id": "asean-scholarship-vietnam",
@@ -379,13 +381,34 @@
       "health": "manual-review",
       "pending": true
     },
-    "cambridge": {},
-    "yale": {},
+    "cambridge": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "8311152ab6dfea2685b696fe4d875edadb4f7ec133e416ece90d3ab5813176a8",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
+    "yale": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "2b3bec1c3e4144915720cab735ea9209bdaeb87ef4496c477cf08b2a62809937",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
     "mit": {
       "health": "manual-review",
       "pending": true
     },
-    "harvard": {},
+    "harvard": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "9d37daf0a6058c9a69ba23b732158bf841058273357bf95f3b2f839716f8bc49",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
     "princeton": {
       "health": "manual-review",
       "pending": true
@@ -398,8 +421,22 @@
       "health": "manual-review",
       "pending": true
     },
-    "anu": {},
-    "hungary": {},
+    "anu": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "db97edf718ab80c769b4389ed2615103846fc26442795a26d418c1dc22642daa",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
+    "hungary": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "1f4ddb6208d1a87048dc635df6745ac5a2394de0cf7435c6fd0da62fa937035b",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
     "turkiye": {
       "health": "manual-review",
       "pending": true
@@ -412,13 +449,35 @@
       "health": "manual-review",
       "pending": true
     },
-    "hku": {},
-    "hkust": {},
+    "hku": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "cbf719a37f846cfac888edfa3d1194626bb7186d12ed2313f42d6e5b24c39776",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
+    "hkust": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "changedAt": "2026-12-07T09:59:52Z",
+      "pending": true,
+      "health": "read",
+      "fingerprint": "1ef5850394b13696aa9d781cc7e352173e4f5046838cd7967326284dc39a9d85",
+      "checkedAt": "2026-12-07T09:59:52Z"
+    },
     "nyuad": {
       "health": "manual-review",
       "pending": true
     },
-    "chevening": {},
-    "dfat": {}
+    "chevening": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "health": "TimeoutError",
+      "pending": true
+    },
+    "dfat": {
+      "attemptedAt": "2026-12-07T09:59:52Z",
+      "health": "TimeoutError",
+      "pending": true
+    }
   }
 }

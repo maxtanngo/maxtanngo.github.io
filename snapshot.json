@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T23:36:42Z",
+  "generatedAt": "2026-12-07T09:59:52Z",
   "items": [
     {
       "id": "ubc-international-scholars",
@@ -57,7 +57,8 @@
       "checkedAt": "2026-11-26T04:10:00Z",
       "signal": "closed",
       "cycle": "2027–2028",
-      "programId": "chevening-vietnam"
+      "programId": "chevening-vietnam",
+      "reviewPending": true
     },
     {
       "id": "australia-awards-vietnam",
@@ -87,7 +88,8 @@
       "opensAt": "2026-01-31T22:00:00Z",
       "closesAt": "2026-04-30T04:00:00Z",
       "cycle": "Đợt nộp hồ sơ 2026",
-      "programId": "australia-awards-vietnam"
+      "programId": "australia-awards-vietnam",
+      "reviewPending": true
     },
     {
       "id": "asean-scholarship-vietnam",
