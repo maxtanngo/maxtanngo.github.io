@@ -3,6 +3,21 @@ const verificationBase = 'https://app-na2.hubspot.com/academy/achievements/';
 
 const certificationGroups = [
   {
+    title: 'Lập trình & Công nghệ',
+    credentials: [
+      {
+        title: 'Crash Course on Python',
+        imageUrl: '/about/crash-course-on-python.jpg',
+        imageAlt: 'Chứng chỉ Crash Course on Python do Google cấp qua Coursera cho Tan Thanh Ngo',
+        imageWidth: 792,
+        imageHeight: 612,
+        verificationUrl: 'https://coursera.org/verify/I5RZ47X5SYQ2',
+        verificationProvider: 'Coursera',
+        issuer: 'Google · Coursera · 08/12/2026',
+      },
+    ],
+  },
+  {
     title: 'Digital Marketing & Sales',
     credentials: [
       {
@@ -35,21 +50,23 @@ function element(tag, text) {
   return node;
 }
 
-function createCard({ title, badge, verification }) {
+function createCard({ title, badge, verification, imageUrl, imageAlt, imageWidth = 666, imageHeight = 355, verificationUrl, verificationProvider = 'HubSpot Academy', issuer }) {
   const item = element('li');
   const image = element('img');
-  image.src = badgeBase + badge + '.png';
-  image.alt = 'Huy hiệu HubSpot Academy — ' + title;
-  image.width = 666;
-  image.height = 355;
+  image.src = imageUrl || badgeBase + badge + '.png';
+  image.alt = imageAlt || 'Huy hiệu HubSpot Academy — ' + title;
+  image.width = imageWidth;
+  image.height = imageHeight;
   image.loading = 'lazy';
 
   const link = element('a', 'Xác thực ↗');
-  link.href = verificationBase + verification;
+  link.href = verificationUrl || verificationBase + verification;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.setAttribute('aria-label', 'Xác thực ' + title + ' trên HubSpot Academy (mở tab mới)');
-  item.append(image, element('h4', title), link);
+  link.setAttribute('aria-label', 'Xác thực ' + title + ' trên ' + verificationProvider + ' (mở tab mới)');
+  item.append(image, element('h4', title));
+  if (issuer) item.append(element('p', issuer));
+  item.append(link);
   return item;
 }
 

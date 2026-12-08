@@ -45,6 +45,12 @@
   overflow-wrap: anywhere;
 }
 
+.about-certifications li p {
+  margin: 0 0 0.5rem;
+  color: rgba(240, 246, 242, 0.72);
+  font-size: 0.875rem;
+}
+
 .about-certifications a {
   display: inline-flex;
   align-items: center;
