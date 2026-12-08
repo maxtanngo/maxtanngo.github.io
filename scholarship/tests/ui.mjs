@@ -77,6 +77,15 @@ try {
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { mobile: false, width: 1365, height: 900, deviceScaleFactor: 1 });
+  await send("Page.navigate", { url: base + "/" });
+  await eventually(() => evaluate("location.pathname === '/' && document.querySelector('.maxngo-shortcuts a')"), "Homepage shortcuts did not load");
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.maxngo-shortcuts a')].map(a => a.getAttribute('href'))"), [
+    "/hoc-tap/tai-lieu/toan/hoc-ky-1/", "/hoc-tap/maxngo-edu/#thi", "/hoc-tap/san-hoc-bong/", "/pdf/",
+  ]);
+  assert.equal(await evaluate("document.querySelectorAll('h1').length"), 1);
+  await evaluate("document.querySelector('.maxngo-shortcuts a[href=\"/pdf/\"]').click()");
+  await eventually(() => evaluate("location.pathname === '/pdf/' && document.querySelector('.maxngo-pdf-nav[aria-current=page]')"), "PDF active navigation did not load");
+  console.log("PASS homepage shortcuts and PDF navigation");
   await send("Page.navigate", { url: base + "/hoc-tap/" });
   await eventually(() => evaluate("location.pathname === '/hoc-tap/' && document.querySelector('#study-filter-count')?.textContent"), "Study page did not load");
   assert(await evaluate("document.querySelector('a[href*=maxngo-edu]') !== null"));
@@ -89,8 +98,17 @@ try {
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length"), 2);
   console.log("PASS desktop entry, existing study filter, ten official links and two-column layout");
 
+  assert.equal(await evaluate("document.getElementById('filter-panel').hidden"), true);
+  assert.equal(await evaluate("document.querySelector('.maxngo-learning').getAttribute('aria-current')"), "location");
+  await evaluate("document.getElementById('filter-toggle').click()");
+  assert.equal(await evaluate("document.getElementById('filter-toggle').getAttribute('aria-expanded')"), "true");
   await evaluate("document.getElementById('school').click()");
   assert.equal(await count(), 8);
+  assert.equal(await evaluate("document.getElementById('active-filters').innerText"), "Dành cho học sinh");
+  await evaluate("document.getElementById('filter-toggle').click()");
+  assert.equal(await evaluate("document.getElementById('filter-panel').hidden"), true);
+  assert.equal(await evaluate("document.getElementById('active-filters').innerText"), "Dành cho học sinh");
+  await evaluate("document.getElementById('filter-toggle').click()");
   await setControl("search", "thpt trao doi", "input");
   assert.equal(await count(), 1);
   assert.match(await evaluate("document.querySelector('#results h3').textContent"), /AFS/);
@@ -129,6 +147,13 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { mobile: true, width: 360, height: 780, deviceScaleFactor: 2 });
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length"), 1);
   assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"), true);
+  assert.equal(await evaluate("document.getElementById('filter-panel').hidden"), true);
+  assert(await evaluate("document.querySelector('#results li').getBoundingClientRect().top < innerHeight"));
+  await evaluate("document.querySelector('.maxngo-menu-toggle').click()");
+  assert.equal(await evaluate("document.querySelector('.maxngo-menu-toggle').getAttribute('aria-expanded')"), "true");
+  await evaluate("document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))");
+  assert.equal(await evaluate("document.querySelector('.maxngo-menu-toggle').getAttribute('aria-expanded')"), "false");
+  await evaluate("document.getElementById('filter-toggle').click()");
   await evaluate("document.getElementById('school').click()");
   assert.equal(await count(), 8);
   await evaluate("document.querySelector('[data-save=ubc-international-scholars]').click()");

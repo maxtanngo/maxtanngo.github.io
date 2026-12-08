@@ -147,11 +147,39 @@ function renderCard(item, state) {
   return card;
 }
 
+const filterToggle = byId("filter-toggle");
+const filterPanel = byId("filter-panel");
+
+filterToggle.addEventListener("click", () => {
+  filterPanel.hidden = !filterPanel.hidden;
+  filterToggle.setAttribute("aria-expanded", String(!filterPanel.hidden));
+});
+
+filterPanel.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  filterToggle.click();
+  filterToggle.focus();
+});
+
+function renderActiveFilters() {
+  const selected = [
+    ...dimensions.map((control) => control.value),
+    status.value && status.selectedOptions[0].textContent,
+    schoolOnly.checked && "Dành cho học sinh",
+    savedOnly.checked && "Đã lưu",
+  ].filter(Boolean);
+  const active = byId("active-filters");
+  active.replaceChildren(...selected.map((value) => element("li", value)));
+  active.hidden = selected.length === 0;
+  byId("filter-count").textContent = selected.length ? String(selected.length) : "";
+}
+
 function render() {
   if (!dataset) return;
   const { source, data } = dataset;
   const now = Date.now();
-  const mode = source === "live" ? "Cơ sở dữ liệu" : "Bản dữ liệu dự phòng";
+  const mode = source === "seed" ? "Bản dữ liệu dự phòng" : "Dữ liệu học bổng";
+  renderActiveFilters();
   const old = !isFresh(data.generatedAt, now) || data.items.some((item) => !isFresh(item.checkedAt, now));
   dataStatus.textContent = `${mode} · Cập nhật ${dates.format(Date.parse(data.generatedAt))} (giờ Việt Nam).`
     + (old ? " Một số nguồn đã quá 72 giờ chưa đối chiếu. Hãy kiểm tra trực tiếp trước khi nộp." : "");
@@ -176,6 +204,7 @@ async function start() {
   try {
     dataset = await loadSnapshot(config);
   } catch {
+    count.textContent = "";
     dataStatus.textContent = "Chưa tải được danh sách học bổng. Hãy tải lại trang sau.";
     return;
   }
