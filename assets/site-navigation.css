@@ -60,3 +60,71 @@ body.maxngo-home #autofb-home-title span{color:#c8f36b}
 .pdf-hub .pdf-hub-sample{margin-top:36px}
 .pdf-hub .pdf-hub-sample a{color:#c9f465}
 @media(max-width:820px){.pdf-hub .pdf-hub-grid{grid-template-columns:1fr;gap:22px}}
+
+/* Shared controls for the homepage, learning hub, PDF hub and scholarships. */
+.maxngo-core {
+ --maxngo-control-radius: 9px;
+ --maxngo-accent: #c9f465;
+ --maxngo-focus: #38712d;
+}
+.maxngo-core .maxngo-header { font: 650 16px/1.4 system-ui, sans-serif; }
+.maxngo-core .maxngo-menu a,
+.maxngo-core .maxngo-menu summary,
+.maxngo-core .maxngo-menu-toggle { min-height: 44px; border-radius: var(--maxngo-control-radius); }
+.maxngo-core .maxngo-menu a.maxngo-learning { background: transparent; color: #e0e7dc; font-weight: 620; }
+.maxngo-core .maxngo-menu a:hover { background: #273327; color: #fff; }
+.maxngo-core .maxngo-menu a:is([aria-current="page"], [aria-current="location"]) {
+ background: var(--maxngo-accent); color: #172015; box-shadow: none; font-weight: 750;
+}
+.maxngo-core .maxngo-button {
+ display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+ min-height: 44px; padding: .45rem .85rem; border: 1px solid #819575;
+ border-radius: var(--maxngo-control-radius); background: #233025;
+ color: #f4f6ef; font: 700 .875rem/1.25 system-ui, sans-serif;
+ text-decoration: none; cursor: pointer;
+}
+.maxngo-core .maxngo-button:hover { background: #334631; }
+.maxngo-core :is(.maxngo-button, .maxngo-entry, .maxngo-text-link, .study-main .button):focus-visible {
+ outline: 2px solid var(--maxngo-accent); outline-offset: 3px;
+}
+.maxngo-core .study-main .button { min-height: 44px; border-radius: var(--maxngo-control-radius); }
+.maxngo-core .maxngo-entry { border-radius: var(--maxngo-control-radius); }
+.maxngo-core .pdf-hub .maxngo-entry { min-height: 56px; }
+
+.maxngo-home .maxngo-editorial-inner {
+ display: block; padding-block: clamp(30px, 5vw, 65px);
+}
+.maxngo-home .maxngo-editorial h1 { max-width: 24ch; }
+.maxngo-home .maxngo-editorial p { margin-bottom: 0; }
+.maxngo-shortcuts, .maxngo-featured {
+ width: min(1170px, calc(100% - 40px)); margin-inline: auto;
+}
+.maxngo-shortcuts { margin-block: 22px 32px; }
+.study-main .maxngo-shortcuts { width: 100%; }
+.maxngo-shortcuts ul, .maxngo-product-grid {
+ display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.maxngo-shortcuts ul { list-style: none; padding: 0; margin: 0; }
+.study-main .maxngo-shortcuts ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.maxngo-shortcuts .maxngo-entry {
+ height: 100%; min-height: 82px; padding: 12px; border: 1px solid #455146;
+ background: #151e17; color: #f4f6ef;
+}
+.maxngo-shortcuts .maxngo-entry:hover { background: #223026; border-color: #829775; }
+.maxngo-featured { padding-block: 10px 30px; scroll-margin-top: 90px; }
+.maxngo-featured h2 { margin: 0 0 14px; font-size: clamp(22px, 3vw, 29px); }
+.maxngo-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.maxngo-product-grid article {
+ display: grid; grid-template-columns: minmax(90px,28%) minmax(0,1fr);
+ align-items: center; gap: 14px; padding: 14px;
+ background: #151e17; border: 1px solid #455146; border-radius: 12px;
+}
+.maxngo-product-grid img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; }
+.maxngo-product-grid h3 { margin: 0; font-size: 19px; }
+.maxngo-product-grid p { margin: 4px 0 10px; color: #b8c6b9; font-size: 14px; }
+.maxngo-text-link { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: 8px; color: var(--maxngo-accent); }
+.maxngo-home #video-auto-fb { scroll-margin-top: 86px; }
+@media(max-width: 760px) {
+ .maxngo-shortcuts ul, .study-main .maxngo-shortcuts ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .maxngo-product-grid { grid-template-columns: 1fr; }
+}
