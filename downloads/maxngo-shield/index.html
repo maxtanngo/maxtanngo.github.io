@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tải MAXNGO SHIELD — Diệt Virus, Dọn Rác &amp; Bảo Mật Local-First | MaxNgo AI</title>
+  <meta name="description" content="Tải MAXNGO SHIELD siêu nhẹ (~21 MB) cho macOS &amp; Windows: diệt virus kép ClamAV + YARA, dọn rác an toàn Smart Whitelist, lá chắn giám sát thời gian thực 100% cục bộ.">
+  <link rel="canonical" href="https://maxngo.io.vn/downloads/maxngo-shield/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAXNGO SHIELD — Diệt Virus · Dọn Rác An Toàn · Bảo Mật Chủ Động">
+  <meta property="og:description" content="Ứng dụng bảo mật Local-First siêu nhẹ chạy độc lập không cần Python/Homebrew, tự động cập nhật dữ liệu virus ở lần mở đầu tiên.">
+  <meta property="og:url" content="https://maxngo.io.vn/downloads/maxngo-shield/">
+  <meta property="og:image" content="https://maxngo.io.vn/downloads/maxngo-shield/maxngo-shield-cover.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=20261113">
+  <script defer src="/assets/site-navigation.js?v=20261113"></script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0e172a;
+      --surface-2: #122038;
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(34, 211, 238, 0.14), transparent 46%),
+        radial-gradient(ellipse at 85% 15%, rgba(16, 185, 129, 0.12), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .shield-wrap {
+      width: min(1040px, calc(100% - 32px));
+      margin: 24px auto 64px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .hero {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(8, 20, 34, 0.96));
+      padding: clamp(22px, 4vw, 40px);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #060b16;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #67e8f9;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 8px 0 12px;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin: 0 0 20px;
+    }
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .spec-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+    }
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-dl:hover { transform: translateY(-1px); }
+    .btn-mac {
+      background: linear-gradient(135deg, #22d3ee, #10b981);
+      color: #04131c;
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.3);
+    }
+    .btn-win {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .btn-win-pending {
+      background: rgba(15, 23, 42, 0.7);
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      cursor: default;
+    }
+    .btn-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+    .hero-media {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      background: #060c18;
+    }
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 34px 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .feature-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #fff;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .guide-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .guide-box h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    .guide-box ol {
+      padding-left: 20px;
+      margin: 12px 0 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .guide-box li { margin-bottom: 10px; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #67e8f9;
+    }
+    .note-box {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      font-size: 13px;
+      color: #bae6fd;
+    }
+  </style>
+</head>
+<body class="maxngo-has-navigation">
+  <header class="maxngo-header">
+    <div class="maxngo-bar">
+      <a href="/" class="maxngo-brand" aria-label="MaxNgo AI trang chủ"><span aria-hidden="true">M.</span>MaxNgo AI</a>
+      <button class="maxngo-menu-toggle" type="button" aria-controls="maxngo-navigation" aria-expanded="false">Menu</button>
+      <nav class="maxngo-menu" id="maxngo-navigation" aria-label="Điều hướng chính">
+        <a href="/hoc-tap/" class="maxngo-learning">Học Tập</a>
+        <details class="maxngo-group">
+          <summary>Công Cụ Marketing</summary>
+          <div class="maxngo-submenu">
+            <a href="/cong-cu-marketing/">Tất cả công cụ marketing</a>
+            <a href="/auto-fb/">Auto FB</a>
+            <a href="/dichvideo-pro/">Dịch Video Pro</a>
+            <a href="/tools/pdf-to-word/">PDF to Word MaxNgo</a>
+            <a href="/tools/word-to-pdf/">Word to PDF MaxNgo</a>
+            <a href="/tools/pdf-to-excel/">PDF to Excel MaxNgo</a>
+          </div>
+        </details>
+        <a href="/du-lich/">Gợi ý Du Lịch</a>
+        <a href="/games/">Game</a>
+        <a href="/downloads/" aria-current="page">Tải Về</a>
+        <a href="/guides/">Hướng Dẫn</a>
+        <a href="/about/">Về MaxNgo AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shield-wrap">
+    <a class="back-link" href="/downloads/">← Quay lại danh sách Tải Về</a>
+
+    <section class="hero">
+      <div>
+        <div class="brand-row">
+          <img class="brand-logo" src="./maxngo-shield-mark.png" alt="Logo MAXNGO SHIELD">
+          <span class="pill">Local-First Security · v0.1.0</span>
+        </div>
+        <h1>MAXNGO SHIELD</h1>
+        <p class="hero-desc">
+          Ứng dụng <strong>Diệt Virus kép (ClamAV + YARA)</strong>, <strong>Dọn Rác An Toàn</strong> và
+          <strong>Lá Chắn Bảo Mật Chủ Động</strong> siêu nhẹ (~21 MB), chạy độc lập ngay không cần cài Python hay Homebrew.
+        </p>
+
+        <div class="specs-row">
+          <span class="spec-chip">macOS ~21.3 MB</span>
+          <span class="spec-chip">Không cần Python / Homebrew</span>
+          <span class="spec-chip">Tự cập nhật DB virus lần đầu</span>
+          <span class="spec-chip">100% Xử lý cục bộ</span>
+        </div>
+
+        <div class="dl-actions">
+          <a class="btn-dl btn-mac" href="./MAXNGO-SHIELD-macOS.zip" download>
+            <span>⬇</span>
+            <span>
+              Tải bản macOS (.zip)
+              <span class="btn-sub">Apple Silicon · Độc lập · ~21.3 MB</span>
+            </span>
+          </a>
+          <span class="btn-dl btn-win-pending" title="Đang chờ build từ máy Windows hoặc GitHub Actions">
+            <span>🪟</span>
+            <span>
+              Bản Windows (.zip)
+              <span class="btn-sub">Sắp phát hành (build_windows.ps1)</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="./maxngo-shield-cover.jpg" width="1200" height="675" alt="Giao diện tổng quan ứng dụng MAXNGO SHIELD">
+      </div>
+    </section>
+
+    <h2 class="section-title">Công dụng &amp; Tính năng nổi bật</h2>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-badge">ClamAV + YARA Engine</span>
+        <h3>1. Diệt Virus Kép &amp; Vùng Cách Ly An Toàn</h3>
+        <p>
+          Kết hợp nhận diện hành vi siêu nhanh của <strong>YARA</strong> cùng kho chữ ký hàng triệu mẫu mã độc của
+          <strong>ClamAV</strong>. Tự động tải cơ sở dữ liệu bảo mật ngay ở lần mở đầu tiên và cách ly mã hóa tệp nghi ngờ (có thể khôi phục nguyên vẹn khi cần).
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-badge">Smart Whitelist &amp; Dry-Run</span>
+        <h3>2. Dọn Rác Chuyên Sâu Không Xóa Nhầm</h3>
+        <p>
+          Luôn phân tích trước (Dry-Run) dung lượng có thể thu hồi. Tích hợp danh sách trắng thông minh bảo vệ tuyệt đối
+          <strong>Cookies, mật khẩu trình duyệt, tệp .env, khóa SSH</strong> và thư mục dự án lập trình đang hoạt động.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-badge">Real-Time Watchdog</span>
+        <h3>3. Lá Chắn Chủ Động &amp; Kiểm Tra An Toàn OS</h3>
+        <p>
+          Giám sát thư mục Downloads và Startup theo thời gian thực để chặn mã độc ngay khi vừa tải về. Chấm điểm bảo mật hệ thống (Tường lửa, mã hóa ổ đĩa, ứng dụng khởi động, cổng mạng mở) hoàn toàn không cần quyền quản trị <code>sudo</code>.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-badge">Siêu Nhẹ · 100% Riêng Tư</span>
+        <h3>4. Chạy Độc Lập &amp; Bảo Vệ Quyền Riêng Tư</h3>
+        <p>
+          Đóng gói siêu gọn (~21 MB) không nhúng nặng sẵn DB 200 MB. Toàn bộ quá trình quét và dọn rác diễn ra 100% trên máy của bạn — tuyệt đối không gửi tệp cá nhân lên máy chủ bên ngoài.
+        </p>
+      </article>
+    </div>
+
+    <section class="guide-box">
+      <h2>Hướng dẫn cài đặt nhanh trên macOS</h2>
+      <ol>
+        <li>Tải tệp <code>MAXNGO-SHIELD-macOS.zip</code> và nhấp đúp để giải nén ra ứng dụng <strong>MAXNGO SHIELD.app</strong>.</li>
+        <li>Kéo thả <strong>MAXNGO SHIELD.app</strong> vào thư mục <code>Applications</code> (Ứng dụng).</li>
+        <li>Lần mở đầu tiên, nhấp chuột phải vào ứng dụng chọn <strong>Open (Mở)</strong> (nếu macOS hỏi xác nhận ứng dụng tải ngoài App Store).</li>
+        <li>Ứng dụng sẽ tự động khởi tạo thư mục dữ liệu tại <code>~/Library/Application Support/MaxNgoShield</code> và <strong>tự động tải cơ sở dữ liệu virus ClamAV + luật YARA lần đầu</strong> trong nền.</li>
+      </ol>
+      <div class="note-box">
+        <strong>Lưu ý cho nhà phát triển &amp; người dùng Windows:</strong> Bộ mã nguồn đã kèm sẵn kịch bản 1-chạm <code>scripts/build_windows.ps1</code> và workflow GitHub Actions tự động đóng gói <code>MAXNGO-SHIELD-Windows.zip</code>. Bản Windows sẽ được gắn nút tải trực tiếp ngay tại trang này sau khi xuất bản từ máy Windows.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
