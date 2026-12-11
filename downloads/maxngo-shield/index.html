@@ -146,15 +146,18 @@
       box-shadow: 0 10px 28px rgba(34, 211, 238, 0.3);
     }
     .btn-win {
-      background: rgba(30, 41, 59, 0.9);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      color: #04131c;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.28);
     }
-    .btn-win-pending {
-      background: rgba(15, 23, 42, 0.7);
-      color: #94a3b8;
-      border: 1px dashed rgba(148, 163, 184, 0.35);
-      cursor: default;
+    .btn-win-setup {
+      background: rgba(30, 41, 59, 0.92);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .btn-win-setup:hover {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: rgba(30, 41, 59, 1);
     }
     .btn-sub {
       display: block;
@@ -297,6 +300,7 @@
 
         <div class="specs-row">
           <span class="spec-chip">macOS ~21.3 MB</span>
+          <span class="spec-chip">Windows ~37.9 MB (.zip) / ~28.8 MB (.exe)</span>
           <span class="spec-chip">Không cần Python / Homebrew</span>
           <span class="spec-chip">Tự cập nhật DB virus lần đầu</span>
           <span class="spec-chip">100% Xử lý cục bộ</span>
@@ -310,13 +314,20 @@
               <span class="btn-sub">Apple Silicon · Độc lập · ~21.3 MB</span>
             </span>
           </a>
-          <span class="btn-dl btn-win-pending" title="Đang chờ build từ máy Windows hoặc GitHub Actions">
+          <a class="btn-dl btn-win" href="./MAXNGO-SHIELD-Windows.zip" download>
+            <span>⬇</span>
+            <span>
+              Tải bản Windows (.zip)
+              <span class="btn-sub">Windows 10/11 x64 · Portable · ~37.9 MB</span>
+            </span>
+          </a>
+          <a class="btn-dl btn-win-setup" href="./MAXNGO-SHIELD-Windows-Setup.exe" download>
             <span>🪟</span>
             <span>
-              Bản Windows (.zip)
-              <span class="btn-sub">Sắp phát hành (build_windows.ps1)</span>
+              Bộ cài đặt Windows (.exe)
+              <span class="btn-sub">Windows 10/11 x64 · NSIS Setup · ~28.8 MB</span>
             </span>
-          </span>
+          </a>
         </div>
       </div>
 
@@ -370,8 +381,15 @@
         <li>Lần mở đầu tiên, nhấp chuột phải vào ứng dụng chọn <strong>Open (Mở)</strong> (nếu macOS hỏi xác nhận ứng dụng tải ngoài App Store).</li>
         <li>Ứng dụng sẽ tự động khởi tạo thư mục dữ liệu tại <code>~/Library/Application Support/MaxNgoShield</code> và <strong>tự động tải cơ sở dữ liệu virus ClamAV + luật YARA lần đầu</strong> trong nền.</li>
       </ol>
+      <h2 style="margin-top: 24px;">Hướng dẫn cài đặt nhanh trên Windows 10/11 (x64)</h2>
+      <ol>
+        <li><strong>Bản Portable (.zip):</strong> Tải <code>MAXNGO-SHIELD-Windows.zip</code> (~37.9 MB), nhấp chuột phải chọn <strong>Extract All (Giải nén tất cả)</strong>, rồi chạy <strong>MAXNGO SHIELD.exe</strong> (không cần cài đặt).</li>
+        <li><strong>Bản Bộ cài đặt (.exe):</strong> Tải <code>MAXNGO-SHIELD-Windows-Setup.exe</code> (~28.8 MB) và nhấp đúp để cài vào máy có biểu tượng ngoài Desktop &amp; Start Menu.</li>
+        <li>Nếu Windows SmartScreen hiện cảnh báo ứng dụng mới chưa ký chứng chỉ số, bấm <strong>More info (Thông tin thêm)</strong> → <strong>Run anyway (Vẫn chạy)</strong>.</li>
+        <li>Ứng dụng tự lưu dữ liệu cục bộ tại <code>%LocalAppData%\MaxNgoShield</code> và tự động cập nhật CSDL virus ClamAV + luật YARA qua HTTPS ở lần mở đầu tiên.</li>
+      </ol>
       <div class="note-box">
-        <strong>Lưu ý cho nhà phát triển &amp; người dùng Windows:</strong> Bộ mã nguồn đã kèm sẵn kịch bản 1-chạm <code>scripts/build_windows.ps1</code> và workflow GitHub Actions tự động đóng gói <code>MAXNGO-SHIELD-Windows.zip</code>. Bản Windows sẽ được gắn nút tải trực tiếp ngay tại trang này sau khi xuất bản từ máy Windows.
+        <strong>Chạy độc lập hoàn toàn:</strong> Cả bản macOS và Windows đã đóng gói sẵn lõi Python (YARA + Watchdog) và công cụ ClamAV — bạn không cần cài Python, Rust hay cấu hình dòng lệnh.
       </div>
     </section>
   </main>
