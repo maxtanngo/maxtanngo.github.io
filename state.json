@@ -268,17 +268,17 @@
   },
   "watch": {
     "sg-moe": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "health": "ValueError",
       "pending": true
     },
     "sg-embassy": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "changedAt": "2026-12-06T23:36:42Z",
       "pending": true,
       "health": "read",
       "fingerprint": "7dbe92fdebe9344d8c7d2fadffa135ac94166a6ea21e7061a5a850ffc573b4aa",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "afs": {
       "health": "manual-review",
@@ -289,7 +289,7 @@
       "pending": true
     },
     "uwc": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "health": "ValueError",
       "pending": true
     },
@@ -302,72 +302,72 @@
       "pending": true
     },
     "jasso": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "changedAt": "2026-12-06T23:36:42Z",
       "pending": true,
       "health": "read",
       "fingerprint": "db4efdbe18ed96e96ea97dc551138b9fdbf2ffad6c4c0106d59b225e9b339d45",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "kyoto": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "changedAt": "2026-12-06T23:36:42Z",
       "pending": true,
       "health": "read",
       "fingerprint": "2565a189e1b1ddb1b98316c8adafb76247c8ee90508217f720e6c5f180cde43a",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "gks": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "changedAt": "2026-12-06T23:36:42Z",
       "pending": true,
       "health": "read",
       "fingerprint": "9613035df05abc61fe12bc612dcd6802cffd6f3aa86694af499d719d6ababfde",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "kaist": {
       "health": "manual-review",
       "pending": true
     },
     "ubc": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "changedAt": "2026-12-06T23:36:42Z",
       "pending": true,
       "health": "read",
       "fingerprint": "e68c9a006299f229fd8f5bdc4d4915f21396c9fe435fe2d30df043edfd849444",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "pearson": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
       "changedAt": "2026-12-06T23:36:42Z",
       "pending": true,
       "health": "read",
       "fingerprint": "61606e93f5cbdc3a59f00cb78316bfb250ef07c811b1a3a079fe59bdc5061aa8",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "york": {
       "health": "manual-review",
       "pending": true
     },
     "waterloo": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
-      "changedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
+      "changedAt": "2026-12-13T14:36:04Z",
       "pending": true,
       "health": "read",
-      "fingerprint": "bf5eeb260ab77bec5aa5e552d0a0cbd68060d8526e5108fdfa7bfafae1755f89",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "fingerprint": "5913daf9672bf3de4cbc8dc2f40feb2a8bebd19492126d612452b6bbec4dedfc",
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "nus": {
       "health": "manual-review",
       "pending": true
     },
     "ntu": {
-      "attemptedAt": "2026-12-06T23:36:42Z",
-      "changedAt": "2026-12-06T23:36:42Z",
+      "attemptedAt": "2026-12-13T14:36:04Z",
+      "changedAt": "2026-12-13T14:36:04Z",
       "pending": true,
       "health": "read",
-      "fingerprint": "3683abdf6acfd6407cfb5b5d43737ae18c99e05abf05a4dd46f45387d4448dca",
-      "checkedAt": "2026-12-06T23:36:42Z"
+      "fingerprint": "7f38fd4a096ff66c08d3de3b5712049ed475884acd1c5c923a8c4b6015e9bbb3",
+      "checkedAt": "2026-12-13T14:36:04Z"
     },
     "smu": {
       "health": "manual-review",
