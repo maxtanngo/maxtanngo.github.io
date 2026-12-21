@@ -382,7 +382,7 @@
       "pending": true
     },
     "cambridge": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "changedAt": "2026-12-07T09:59:52Z",
       "pending": true,
       "health": "ValueError",
@@ -390,24 +390,24 @@
       "checkedAt": "2026-12-07T09:59:52Z"
     },
     "yale": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
-      "changedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
+      "changedAt": "2026-12-21T07:27:16Z",
       "pending": true,
       "health": "read",
-      "fingerprint": "c7b3717802042586f0b40bb2c1f398143f887d0dd8a70b35f73c64d44fa34a4c",
-      "checkedAt": "2026-12-14T15:54:15Z"
+      "fingerprint": "085830eb33741cb863f021523a39b67bb821593bad70ddee8f7784fa36fa7733",
+      "checkedAt": "2026-12-21T07:27:16Z"
     },
     "mit": {
       "health": "manual-review",
       "pending": true
     },
     "harvard": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "changedAt": "2026-12-07T09:59:52Z",
       "pending": true,
       "health": "read",
       "fingerprint": "9d37daf0a6058c9a69ba23b732158bf841058273357bf95f3b2f839716f8bc49",
-      "checkedAt": "2026-12-14T15:54:15Z"
+      "checkedAt": "2026-12-21T07:27:16Z"
     },
     "princeton": {
       "health": "manual-review",
@@ -422,20 +422,20 @@
       "pending": true
     },
     "anu": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "changedAt": "2026-12-07T09:59:52Z",
       "pending": true,
       "health": "read",
       "fingerprint": "db97edf718ab80c769b4389ed2615103846fc26442795a26d418c1dc22642daa",
-      "checkedAt": "2026-12-14T15:54:15Z"
+      "checkedAt": "2026-12-21T07:27:16Z"
     },
     "hungary": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "changedAt": "2026-12-14T15:54:15Z",
       "pending": true,
       "health": "read",
       "fingerprint": "955d9aa1eefc29f8c747c7b2aec1354025369265e923a00cbb6fa60aa6794d3d",
-      "checkedAt": "2026-12-14T15:54:15Z"
+      "checkedAt": "2026-12-21T07:27:16Z"
     },
     "turkiye": {
       "health": "manual-review",
@@ -450,32 +450,32 @@
       "pending": true
     },
     "hku": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "changedAt": "2026-12-07T09:59:52Z",
       "pending": true,
       "health": "read",
       "fingerprint": "cbf719a37f846cfac888edfa3d1194626bb7186d12ed2313f42d6e5b24c39776",
-      "checkedAt": "2026-12-14T15:54:15Z"
+      "checkedAt": "2026-12-21T07:27:16Z"
     },
     "hkust": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "changedAt": "2026-12-07T09:59:52Z",
       "pending": true,
       "health": "read",
       "fingerprint": "1ef5850394b13696aa9d781cc7e352173e4f5046838cd7967326284dc39a9d85",
-      "checkedAt": "2026-12-14T15:54:15Z"
+      "checkedAt": "2026-12-21T07:27:16Z"
     },
     "nyuad": {
       "health": "manual-review",
       "pending": true
     },
     "chevening": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "health": "TimeoutError",
       "pending": true
     },
     "dfat": {
-      "attemptedAt": "2026-12-14T15:54:15Z",
+      "attemptedAt": "2026-12-21T07:27:16Z",
       "health": "TimeoutError",
       "pending": true
     }
